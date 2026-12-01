@@ -3,7 +3,7 @@
 - Tipo: estrategia
 - Revisada: 2026-11-16
 - Estado: vigente
-- Relacionadas: `rag-visual-vs-texto`, `contexto-en-agentes`; `backlog.json` o `referencia.json`: `txtai`; `catalog.json`: `fast-grep`, `cocoindex`
+- Relacionadas: `rag-visual-vs-texto`, `contexto-en-agentes`; `backlog.json` o `referencia.json`: `txtai`, `rag-anything`; `catalog.json`: `fast-grep`, `cocoindex`
 
 ## En una línea
 Cuando un RAG devuelve documentos «relevantes» pero la respuesta sale mal, el problema suele estar en cómo se recupera, no en el modelo. Combinar búsqueda por palabras clave (BM25) y búsqueda por significado (vectores) y fusionar sus rankings (RRF) cubre lo que cada una pierde por separado.
@@ -35,3 +35,6 @@ Fuente: post de un tercero y README de `VectifyAI/PageIndex` (MIT, 40.455 estrel
 - **Un límite que señalan los comentarios:** el árbol puede llevar al modelo a una sola sección y perder una excepción o definición en otra; la ruta clara no garantiza evidencia completa. Probar con preguntas que combinan varias secciones.
 - **No verificado:** el 98,7 % en FinanceBench es de su propia corrida y solo en finanzas; con un modelo local no hay medición.
 - **Uso razonable:** combinar ambos (palabras clave o vectores para encontrar el documento, árbol para navegar dentro del que importa). Ver `backlog.json` o `referencia.json`: `pageindex`.
+
+## RAG multimodal con vector + grafo a la vez
+`HKUDS/RAG-Anything` (MIT, 25.271 estrellas, README completo leído el 2026-12-01) indexa texto, tablas, audio y video en un almacén vectorial y de grafo simultáneamente, y ofrece cuatro modos de consulta (`hybrid`, `local`, `global`, `naive`); `hybrid` es el que usan todos sus ejemplos. Un post de un tercero le atribuyó un modo "mix" por defecto que no existe en el proyecto (verificado contra el README completo): revisar siempre la fuente primaria antes de repetir el nombre de una función o modo que da un post. Candidato para cuando haga falta indexar una reunión grabada (audio + video) junto con sus documentos, no solo texto. Ver `backlog.json`: `rag-anything`.
