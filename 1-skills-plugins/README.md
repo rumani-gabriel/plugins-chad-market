@@ -36,3 +36,4 @@ Repositorios externos que traen skills o plugins. **No están instalados ni copi
 | `wshobson-agents` | referencia.json · `reference_only` | https://github.com/wshobson/agents | Coleccion de 94 plugins (202 agentes, 185 skills, 105 comandos) para varias herramientas; para OpenCode… |
 | `rust-anything` | referencia.json · `reference_only` | https://github.com/erkamyaman/rust-anything | Migra una app (CLI, servidor o libreria en TypeScript, Python, C, Go, Ruby o Java) a Rust pieza por pieza:… |
 | `fast-anything` | referencia.json · `reference_only` | https://github.com/EL4CTEO/fast-anything | Hermano de rust-anything (otro autor): perfila una aplicacion en Python, Node, Ruby, Java, Go, PHP, C, C++ u… |
+| `claude-bughunter` | backlog.json · `needs_isolated_vm` | https://github.com/elementalsouls/Claude-BugHunter | 85 skills de búsqueda de vulnerabilidades web (ofensivas: solo con autorización, en VM aislada) |
