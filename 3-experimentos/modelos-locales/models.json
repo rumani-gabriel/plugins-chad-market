@@ -367,6 +367,31 @@
         "leer la NVIDIA Open Model License completa antes de cualquier uso mas alla de pruebas personales",
         "comparar contra Pipecat Voice Reader (en este mismo archivo) y voicestudio/kittentts para el lado de voz de Jarvis"
       ]
+    },
+    {
+      "name": "Haru-4B",
+      "repo": "https://huggingface.co/higurashi-ai/Haru-4B",
+      "family": "Higurashi (base Qwen 3.5 4B segun el post; la ficha no declara base_model). Codigo: https://github.com/higurashi-ai/Haru",
+      "modality": "voz a voz, full-duplex (escucha y habla a la vez, un cuadro cada 133 ms)",
+      "status": "to_test",
+      "verified": {
+        "checked_at": "2026-12-03",
+        "license": "Apache-2.0 (pesos, segun la ficha de Hugging Face)",
+        "params": "5,27 B segun safetensors de Hugging Face (el post dice ~5B con las partes de audio)",
+        "created": "2026-11-12",
+        "format": "safetensors; GGUF de la comunidad (sakasegawa/Haru-4B-GGUF: F16, Q8_0, Q6_K, Q5_K, Q4_K)",
+        "source": "post leido en navegador; ficha y API de Hugging Face"
+      },
+      "what_it_does": "Modelo de dialogo hablado full-duplex: en cada cuadro de 133 ms toma el audio del usuario y produce su propio audio y texto, sumados en una sola posicion del modelo de lenguaje, asi que escuchar y hablar no se esperan. Decide solo cuando seguir escuchando, interrumpir o asentir. Una tarjeta de texto fija el personaje y un clip corto (3 s a 3 min) fija la voz.",
+      "why_for_the_lab": "Es el primer candidato full-duplex que la ficha declara con ESPANOL entre sus 9 idiomas oficiales (ingles, espanol, portugues, aleman, frances, chino, japones, ruso y coreano): PersonaPlex y Pipecat Voice Reader, en este mismo archivo, son solo ingles. La ficha pide unos 12 GB de GPU NVIDIA, justo lo que tiene la 3060, y es Apache-2.0 sin licencia aparte para los pesos.",
+      "runs_with": "Codigo propio en Python (pip install -e ./haru; python -m haru.server con demo web en localhost:8998). Tambien MLX (solo Mac) y un plugin para vLLM-Omni (Linux). Los GGUF de la comunidad son para speech.cpp, no para llama-server; no verifique speech.cpp en Windows.",
+      "caveats": "Es un modelo BASE para investigacion: la propia ficha dice que no sigue instrucciones como un asistente ni es fuente confiable de datos, y el autor del post dice que pierde el hilo. Que conserve el uso de herramientas de Qwen no esta verificado (lo pregunta un comentario). 12 GB de GPU es lo que dice la ficha: en la 3060 no queda lugar para el modelo de llama-server al mismo tiempo. '40 millones de horas y 160 idiomas' de preentrenamiento sale del post, no lo encontre en la ficha. Segun el post, bajar de 8 bits en el GGUF rompe la calidad (sin medicion propia). Las pruebas del post se hicieron en una RTX Pro 6000, no en hardware como el del lab. La clonacion de voz solo con voces propias o con permiso.",
+      "to_test": [
+        "correr la demo web con auriculares y microfono con cable (la ficha avisa que Bluetooth suma 100 ms o mas) y medir VRAM con nvidia-smi",
+        "probar en espanol: si sostiene una conversacion corta y como maneja una interrupcion",
+        "probar en parlantes abiertos: un comentario advierte que sin cancelacion de eco el modelo puede tomar su propia voz como una interrupcion",
+        "comparar contra PersonaPlex-7B y contra la cadena voz-a-texto + Qwen + texto-a-voz (voicestudio, kittentts) para el lado de voz de Jarvis"
+      ]
     }
   ]
 }
