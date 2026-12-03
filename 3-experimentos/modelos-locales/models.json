@@ -392,6 +392,30 @@
         "probar en parlantes abiertos: un comentario advierte que sin cancelacion de eco el modelo puede tomar su propia voz como una interrupcion",
         "comparar contra PersonaPlex-7B y contra la cadena voz-a-texto + Qwen + texto-a-voz (voicestudio, kittentts) para el lado de voz de Jarvis"
       ]
+    },
+    {
+      "name": "Higgs TTS 3 (4B)",
+      "repo": "https://huggingface.co/bosonai/higgs-tts-3-4b",
+      "family": "Boson AI. La version nueva, Higgs TTS 3.1, es SOLO API alojada (paga, compatible con el SDK de OpenAI); lo unico con pesos descargables es Higgs TTS 3 de 4B",
+      "modality": "texto a voz, multilingue, con clonado de voz",
+      "status": "to_research",
+      "verified": {
+        "checked_at": "2026-12-03",
+        "license": "Boson Higgs TTS 3 Research and Non-Commercial License: investigacion y uso no comercial; prohibe produccion, APIs alojadas o meterlo en un producto (tiene una excepcion para creadores de contenido)",
+        "params": "4,65 B segun safetensors de Hugging Face (unos 9,3 GB en bf16, estimado, no medido)",
+        "created": "2026-06-04",
+        "format": "safetensors",
+        "source": "post del lanzamiento de 3.1 leido en navegador; ficha y API de Hugging Face"
+      },
+      "what_it_does": "Texto a voz pensado para conversacion: segun su ficha, error de palabra de un digito en 102 idiomas (espanol incluido) y clonado de voz sin entrenamiento. El post presenta 3.1 (API): 76 ms al primer sonido, marcas de tiempo por token para saber exactamente que palabra escucho el usuario cuando interrumpe, y entrada por WebSocket para empezar a hablar mientras el LLM todavia genera.",
+      "why_for_the_lab": "Candidato de texto a voz en espanol para Jarvis, y como uso personal del lab encaja en la licencia no comercial. La idea mas util del post no depende del modelo: con marcas de tiempo por palabra, al interrumpir se recorta el contexto del agente a lo que realmente se escucho y no al parrafo entero que genero el LLM.",
+      "runs_with": "No verificado: no lei como se sirve el modelo de 4B (no confirme llama.cpp, GGUF ni servidor propio). speech-to-speech de Hugging Face (backlog.json: hf-speech-to-speech) acepta cualquier endpoint /v1/audio/speech compatible con OpenAI.",
+      "caveats": "Las cifras del post (76 ms, 100% en entidades dificiles, primer lugar de naturalidad entre 36 modelos en el benchmark de Cekura, 197 idiomas) son de la version 3.1 de la API, del proveedor, y no aplican al modelo abierto de 4B. Usar la API significa mandar el texto a un tercero y pagar. Con ~9 GB en bf16, en la 3060 no convive con el Qwen de llama-server.",
+      "to_test": [
+        "confirmar como se sirve el modelo de 4B en local y si hay version cuantizada",
+        "medir VRAM y latencia al primer audio en la 3060, en espanol",
+        "si se arma la cadena de voz (hf-speech-to-speech), probarlo como texto a voz contra Qwen3-TTS y voicestudio"
+      ]
     }
   ]
 }
