@@ -19,5 +19,5 @@
   "rollback": "borrar la carpeta .venv",
   "permissions": ["bash: python *", "bash: .venv/*"],
   "caution": "Es una libreria, no un servicio: se usa importandola en tu propio codigo Python. Segun los sources y targets que configures puede necesitar red; revisa la config antes de apuntarla a datos sensibles.",
-  "verified_against": "README de cocoindex-io/cocoindex y metadata de PyPI (1.0.25, Python >=3.11), 2026-10-20. Los comandos NO se ejecutaron."
+  "verified_against": "README de cocoindex-io/cocoindex y metadata de PyPI (1.0.25, Python >=3.11), 2026-10-20. Los comandos NO se ejecutaron. Revision 2026-12-03: en PyPI ya existe 1.3.1 (1.1.0 salio el 2026-11-01), repo con 11.990 estrellas, Apache-2.0, activo. El pin sigue en 1.0.25 a proposito: antes de subirlo hay que leer las notas de version de 1.1 a 1.3 y revisar que estos pasos sigan valiendo."
 }
