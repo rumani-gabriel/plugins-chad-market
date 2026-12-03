@@ -8,7 +8,7 @@ Acá van las notas de las pruebas hechas en la máquina del laboratorio. Una not
 # <Tema de la prueba>
 
 - Fecha: AAAA-MM-DD
-- Entrada probada: <nombre en backlog.json, models.json o apps/>
+- Entrada probada: <nombre en backlog.json, 3-experimentos/modelos-locales/models.json o la ruta de su receta>
 - Máquina: <GPU, RAM, sistema operativo>
 - Modelo y configuración: <modelo, cuantización, contexto, arnés (OpenCode o Pi), versión>
 - Veredicto: sirve | sirve en parte | no sirve

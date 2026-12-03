@@ -1,6 +1,6 @@
 # Guía para un agente: editar video con Concat por MCP
 
-Para el agente que ya tiene conectado el servidor MCP `concat` (receta `apps/concat/recipe.json`). Está armada desde `vendor/concat/docs/MCP.md`; **no se probó con un agente real**: si una herramienta se comporta distinto, confiá en lo que devuelva `tools/list` y avisá.
+Para el agente que ya tiene conectado el servidor MCP `concat` (receta `3-experimentos/video/concat/recipe.json`). Está armada desde `3-experimentos/video/vendor/concat/docs/MCP.md`; **no se probó con un agente real**: si una herramienta se comporta distinto, confiá en lo que devuelva `tools/list` y avisá.
 
 ## Antes de empezar
 - Trabajá solo con archivos de una **carpeta de proyecto aparte** dentro de la carpeta personal del usuario. No borres ni sobrescribas los medios originales: el proyecto los referencia.
@@ -23,8 +23,8 @@ Para el agente que ya tiene conectado el servidor MCP `concat` (receta `apps/con
 11. Si algo salió mal: `edit_undo` / `edit_redo`.
 
 ## Subtítulos y voz: lo que Concat no hace por MCP
-- **`captions_add` pone texto que vos le das**, con `start` y `end` en segundos; no transcribe. Para subtitular un audio hay que obtener antes el texto con tiempos con un transcriptor aparte (whisper.cpp, o el `/transcribe` de VoiceStudio si está instalado: `apps/voicestudio`) y pasarle cada frase.
-- **Voz en off:** generala con `apps/voicestudio` o `apps/kittentts`, guardala como archivo e importala con `media_import`.
+- **`captions_add` pone texto que vos le das**, con `start` y `end` en segundos; no transcribe. Para subtitular un audio hay que obtener antes el texto con tiempos con un transcriptor aparte (whisper.cpp, o el `/transcribe` de VoiceStudio si está instalado: `3-experimentos/voz/voicestudio`) y pasarle cada frase.
+- **Voz en off:** generala con `3-experimentos/voz/voicestudio` o `3-experimentos/voz/kittentts`, guardala como archivo e importala con `media_import`.
 - **Quitar fondo** y la limpieza de voz son funciones de la ventana del editor: no están entre las herramientas.
 
 ## Tareas de prueba sugeridas (de menor a mayor)

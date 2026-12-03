@@ -1,6 +1,6 @@
 # Baúl de conocimiento
 
-Notas con estrategias, criterios y hallazgos que **no son una herramienta** (esas van en `plugins/`, `apps/` o `blueprints/`) pero conviene tener a mano: cómo gestionar el contexto de un agente, cómo evaluar un buscador para agentes, estrategias de RAG, etc.
+Notas con estrategias, criterios y hallazgos que **no son una herramienta** (esas van en las carpetas de capa: `1-skills-plugins/`, `2-proyectos/` o `3-experimentos/`) pero conviene tener a mano: cómo gestionar el contexto de un agente, cómo evaluar un buscador para agentes, estrategias de RAG, etc.
 
 Si sos un agente: leé `INDEX.json`, elegí las notas por `tags` y leé solo esas. No cargues todo el baúl en el contexto.
 
@@ -25,4 +25,4 @@ Archivo `knowledge/<id>.md`, con un encabezado fijo y secciones cortas:
 - **Con fecha.** Los datos de estrellas, precios, versiones y rankings cambian: cada nota lleva su fecha de revisión.
 - **Sin datos de ninguna organización**: ni correos, ni URLs internas, ni nombres de equipos o clientes.
 - **Una nota por tema.** Si un hallazgo cambia una nota existente, se edita esa nota y se sube su fecha; no se duplica.
-- Si una nota termina en una herramienta que se puede tomar, enlazarla desde `Relacionadas` (receta en `apps/`, plugin o entrada del backlog).
+- Si una nota termina en una herramienta que se puede tomar, enlazarla desde `Relacionadas` (receta de `2-proyectos/` o `3-experimentos/`, plugin o entrada del backlog).

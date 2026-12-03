@@ -1,26 +1,28 @@
 # plugins-chad-market
 
-Caja de herramientas para un agente en **OpenCode** (modelos locales o remotos). La idea: si el agente necesita algo, lo busca acá; si está, lo toma; si no está, lo arma desde un plano de este mismo repo.
+Repositorio de un laboratorio de agentes locales (OpenCode o Pi sobre modelos Qwen) en una máquina Windows con NVIDIA RTX 3060 de 12 GB, 64 GB de RAM y Ryzen 9. Lo leen sobre todo **agentes**: la estructura dice qué hay, dónde buscarlo y para qué sirve.
 
-| Tipo | Qué es | Cuántas |
+Si sos un agente y llegás por primera vez: **[`INICIO.md`](INICIO.md)**.
+
+## Las tres capas
+| Capa | Qué va | Ejemplos |
 |---|---|---|
-| `plugin` | skills y comandos listos para instalar | 4 |
-| `app` | herramienta externa (MCP, librería, CLI) con una receta paso a paso | 11 |
-| plano | esqueletos para armar skills, comandos, subagentes, tools y MCP | `blueprints/` |
-| nota | estrategias, criterios y hallazgos que no son una herramienta | `knowledge/` |
+| [`1-skills-plugins/`](1-skills-plugins/README.md) | Listo para que un agente lo instale y use: plugins, skills sueltas, planos para armar nuevas, y la lista de colecciones de skills de terceros | `lean-code`, `fast-grep`, `graph-explorer`, `harness-creator` |
+| [`2-proyectos/`](2-proyectos/README.md) | Herramientas más robustas que un plugin: programas, servidores MCP o librerías a los que un agente se conecta, cada una con receta | `rea`, `cocoindex`, `open-code-review`, `opensandbox`, `keenable-search` |
+| [`3-experimentos/`](3-experimentos/README.md) | Pruebas personales del lab: modelos locales, servirlos y afinarlos, voz, video, arneses para comparar | `models.json`, `llama-cpp`, `unsloth`, `pi`, `voicestudio`, `kittentts`, `concat` |
 
-Todo está en [`catalog.json`](catalog.json), con tags por capacidad y un nivel de verificación honesto (`executed`, `discovery` o `docs`).
+Cada capa tiene un README con qué entra, qué no, y la lista de lo que hay (propio y de terceros).
 
-## Plugins
-| Plugin | Qué hace |
+## Lo que cruza las tres capas (en la raíz)
+| Archivo o carpeta | Para qué |
 |---|---|
-| `lean-code` | Escribir el mínimo código que resuelve el problema (`/lean`, `/lean-audit`) |
-| `graph-explorer` | Grafo de conocimiento de un repo, local (`/graph-build`, `/graph-query`) |
-| `harness-creator` | Armar y auditar el harness de un agente de código |
-| `fast-grep` | Búsqueda de texto/regex indexada, hasta 50x más rápida que grep (`/tgrep-index`) |
-
-## Apps
-`rea` (ingeniería inversa por MCP), `cocoindex` (indexado incremental para RAG), `kittentts` (texto a voz local), `open-code-review` (code review con IA y plugin nativo para OpenCode), `voicestudio` (voz local: sintetizar, clonar y transcribir, con servidor MCP; junto con `kittentts` forma la parte de voz del agente), `llama-cpp` (el modelo de lenguaje local que usa OpenCode como cerebro). `pi` (arnés de agente alternativo a OpenCode, conectado al mismo modelo local y con comparación para decidir cuál rinde mejor). `keenable-search` (búsqueda web para el agente por MCP remoto; servicio de terceros). `concat` (editor de video local que el agente maneja por MCP; el código fuente está copiado en `vendor/concat`, ver `vendor/VENDORED-concat.md`). `unsloth` (afinar modelos locales de 8 a 14 B en la 3060 y exportarlos a GGUF). `opensandbox` (entornos aislados para que el agente ejecute comandos y código fuera de tu cuenta; en Windows, aislamiento de contenedor común). Cada una tiene su receta en `apps/<nombre>/recipe.json`.
+| [`catalog.json`](catalog.json) | Índice de lo que **ya se puede tomar**: cada entrada con `kind`, `capa`, `path` y `verified` (`executed`, `discovery` o `docs`) |
+| [`backlog.json`](backlog.json) | Pendientes: herramientas a probar, con `capa` y qué prueba las promueve |
+| [`referencia.json`](referencia.json) | Referencias y descartes, con el motivo; no se prueban |
+| [`knowledge/`](knowledge/README.md) | Notas de criterio y estrategia (contexto, RAG, sandbox, servir modelos); índice en `knowledge/INDEX.json` |
+| [`resultados/`](resultados/README.md) | Lo medido de verdad en la máquina del lab |
+| [`AGENTS.md`](AGENTS.md) | Cómo tomar un plugin o una receta, y las reglas |
+| `install.py` | Instala plugins de la capa 1 en un proyecto de OpenCode |
 
 ## Instalar un plugin
 Requiere Python 3 (solo stdlib).
@@ -30,9 +32,5 @@ python install.py all --project /ruta/a/tu/proyecto     # o --global
 opencode debug skill                                    # verificar
 ```
 
-Los **modelos locales** marcados para probar en el laboratorio (voz, visión, OCR, texto) están en [`models.json`](models.json), con licencia, formatos y una estimación de memoria para la GPU del lab.
-
-Por dónde empezar y qué probar primero: [`INICIO.md`](INICIO.md). Cómo tomar una app, cómo armar lo que falta y las reglas del repo: [`AGENTS.md`](AGENTS.md) y [`blueprints/BUILDING.md`](blueprints/BUILDING.md). Lo que hay que probar o revisar vive en [`backlog.json`](backlog.json); las referencias y los descartes, en [`referencia.json`](referencia.json).
-
 ## Probado con
-OpenCode 1.18.33 en Windows: instalación limpia e idempotente de los 4 plugins, y descubrimiento por `opencode debug skill` / `opencode debug config`. `fast-grep` y `harness-creator` se ejecutaron de punta a punta. Las recetas de apps están armadas desde la documentación de cada proyecto y no se ejecutaron.
+OpenCode 1.18.33 en Windows: instalación limpia e idempotente de los 4 plugins, y descubrimiento por `opencode debug skill` / `opencode debug config`. `fast-grep` y `harness-creator` se ejecutaron de punta a punta. Las recetas de las capas 2 y 3 están armadas desde la documentación de cada proyecto y no se ejecutaron.

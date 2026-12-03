@@ -22,14 +22,14 @@ Datos de la API de GitHub el 2026-11-20 (estrellas / licencia / último push). L
 | `github/spec-kit` | 151 mil | MIT | Desarrollo guiado por especificación | **Referencia.** Solo ficha. Mismo espacio que otras metodologías ya evaluadas |
 | `thedotmack/claude-mem` | 119 mil | Apache-2.0 | Memoria persistente entre sesiones: captura lo que hace el agente, lo comprime con IA y lo reinyecta | **Candidato** (backlog). Declara soporte para OpenCode y Pi |
 | `pbakaus/impeccable` | 114 mil | Apache-2.0 | Un skill de gusto de diseño para interfaces | **No.** Solo ficha. Es de diseño visual, no del lab |
-| `dagger/container-use` | 4 mil | Apache-2.0 | Un contenedor y una rama de git por agente | **Referencia.** Su README se declara «experimental» y «en desarrollo temprano». Necesita Docker. Para aislar un agente en el lab ya está `apps/opensandbox` |
+| `dagger/container-use` | 4 mil | Apache-2.0 | Un contenedor y una rama de git por agente | **Referencia.** Su README se declara «experimental» y «en desarrollo temprano». Necesita Docker. Para aislar un agente en el lab ya está `2-proyectos/opensandbox` |
 | `ryoppippi/ccusage` | 20 mil | MIT | Muestra tokens y costo de tus sesiones (`npx ccusage`) | **No para el lab.** Solo ficha: por el post, lee los registros de Claude Code; no mide un `llama-server`. Ver también la nota sobre `latidos` en `referencia.json` |
 | Graphify | n/d | n/d | Grafo consultable del código | **Ya lo tenemos** (`graph-explorer` en el catálogo) |
 | `farion1231/cc-switch` | 156 mil | MIT | Aplicación de escritorio para cambiar entre agentes y proveedores | **No.** Solo ficha. Maneja claves de varios proveedores |
 | `steveyegge/beads` | 29 mil | MIT | Un gestor de tareas propio del agente para proyectos largos | **Referencia.** Solo ficha. Cae en el mismo terreno que la nota de memoria de agentes |
 | `Yeachan-Heo/oh-my-claudecode` | 41 mil | MIT | Equipos de varios agentes dentro de Claude Code | **No.** Solo ficha. Varios agentes revisándose entre sí es el patrón que más tokens quema |
 | `microsoft/markitdown` | 197 mil | MIT | Convierte PDF, Word, Excel y otros a Markdown | **Candidato** (backlog). Pasar documentos a texto antes de dárselos al agente evita que lea binarios o formatos pesados |
-| `musistudio/claude-code-router` | 38 mil | MIT | Ruteador local que manda cada pedido a otro modelo | **No.** Solo ficha. Para rutear modelos en el lab ya está Pi con modelos virtuales (`apps/pi`) |
+| `musistudio/claude-code-router` | 38 mil | MIT | Ruteador local que manda cada pedido a otro modelo | **No.** Solo ficha. Para rutear modelos en el lab ya está Pi con modelos virtuales (`3-experimentos/arneses/pi`) |
 | `coleam00/Archon` | 24 mil | MIT | Flujos de trabajo de código repetibles | **Referencia.** Solo ficha |
 | `sirmalloc/ccstatusline` | 14 mil | MIT | Línea de estado de la sesión | **No.** Solo ficha; es cosmético |
 | `automazeio/ccpm` | 8 mil | MIT | Convierte issues de GitHub en tareas que agentes hacen en paralelo | **No.** Solo ficha. Más agentes en paralelo |

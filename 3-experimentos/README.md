@@ -1,0 +1,53 @@
+# Capa 3 — experimentos personales del laboratorio
+
+**Qué va acá:** lo que es **prueba personal** en la máquina del lab (Windows, NVIDIA RTX 3060 de 12 GB de VRAM, 64 GB de RAM, Ryzen 9) y no es todavía una herramienta para otros: modelos locales, servirlos y afinarlos, voz (texto a voz y voz a texto), edición de video, arneses de agente para comparar, entrenamiento y apps de escritorio.
+
+**Qué no va acá:** nada que esté listo para que otro lo instale (`1-skills-plugins/`) ni herramientas estables a las que se conecta un agente (`2-proyectos/`). Si un experimento madura, se convierte en receta de `2-proyectos/` o en plugin de `1-skills-plugins/`.
+
+## Estructura
+| Carpeta | Contenido |
+|---|---|
+| `modelos-locales/models.json` | Modelos candidatos para la GPU del lab: licencia, memoria estimada, qué probar |
+| `modelos-locales/llama-cpp/` | Receta del servidor local (el modelo que usan OpenCode y Pi) |
+| `modelos-locales/unsloth/` | Receta para afinar modelos de 8 a 14 B |
+| `arneses/pi/` | Pi, arnés alternativo a OpenCode, para comparar con el mismo modelo |
+| `voz/kittentts/`, `voz/voicestudio/` | Hablar y escuchar en local |
+| `video/concat/` | Editor de video que el agente maneja por MCP |
+| `video/vendor/` | Copia exacta del código de Concat (AGPL). **No se edita ni se carga como skill**; ver `video/vendor/VENDORED-concat.md` |
+
+## Recetas (en `catalog.json`)
+| Nombre | Carpeta | Verificado | Qué hace |
+|---|---|---|---|
+| `kittentts` | `3-experimentos/voz/kittentts` | `docs` | Texto a voz local en Python (KittenTTS 2: 47 voces, clonado con 5-30 s de audio) |
+| `voicestudio` | `3-experimentos/voz/voicestudio` | `docs` | Voz local para el agente (hablar y escuchar): sintesis y clonado de voz, transcripcion y doblaje, con… |
+| `llama-cpp` | `3-experimentos/modelos-locales/llama-cpp` | `docs` | El cerebro local del agente: servidor con API compatible con OpenAI (llama.cpp) que corre un modelo MoE… |
+| `pi` | `3-experimentos/arneses/pi` | `docs` | Pi: arnes de agente de programacion en la terminal, alternativa a OpenCode, ya conectado al servidor local de… |
+| `concat` | `3-experimentos/video/concat` | `docs` | Concat: editor de video local (alternativa a CapCut) con servidor MCP integrado de 45 herramientas, para que… |
+| `unsloth` | `3-experimentos/modelos-locales/unsloth` | `docs` | Unsloth: afinar (LoRA/QLoRA) modelos locales densos de 8 a 14 B en la RTX 3060 de 12 GB, compararlos con el… |
+
+## Candidatos y referencias de esta capa
+| Nombre | Dónde y estado | Repositorio | Qué es |
+|---|---|---|---|
+| `harness2` | backlog.json · `needs_isolated_vm` | https://github.com/google-research/harness2 | Framework de investigacion de Google: el propio agente reescribe su 'harness' (prompt, guardrails, memoria,… |
+| `openduet` | backlog.json · `needs_review` | https://github.com/CopilotKit/OpenDuet | Plantilla de agente proactivo autoalojado (web, movil, Slack y Teams): resumen diario, trabaja en su propia… |
+| `freetoken` | backlog.json · `needs_review` | https://github.com/FlashML-org/FreeToken | Motor de inferencia para modelos MoE (mezcla de expertos) grandes en hardware de consumo: los pesos que no… |
+| `llm-wiki` | backlog.json · `needs_review` | https://github.com/nashsu/llm_wiki | Aplicacion de escritorio (Windows, macOS y Linux) que lee tus documentos (PDF, Office, EPUB, imagenes,… |
+| `qvac` | backlog.json · `needs_review` | https://github.com/tetherto/qvac | SDK de Tether para IA local que junta en una sola interfaz tareas como chat con modelos GGUF, embeddings y… |
+| `voicebox` | backlog.json · `needs_review` | https://github.com/jamiepine/voicebox | Estudio de voz local en una app de escritorio (Tauri): clonado de voz con 8 motores TTS (Qwen3-TTS,… |
+| `ai-engineering-coach` | backlog.json · `needs_review` | https://github.com/microsoft/ai-engineering-coach | Extension de VS Code (tambien corre como panel en la app de GitHub Copilot) que lee tus registros locales de… |
+| `slopus` | backlog.json · `needs_review` | https://github.com/bitti-ai/slopus | Espacio de trabajo de escritorio (Windows x64 y Linux) para crear imagenes, videos y musica con IA local y… |
+| `owasp-agentic-ai-goat` | backlog.json · `needs_review` | https://github.com/OWASP/OWASP-Agentic-AI-Goat | Laboratorio deliberadamente vulnerable de OWASP (proyecto incubador) para practicar ataque y defensa de… |
+| `damn-vulnerable-mcp-server` | backlog.json · `needs_review` | https://github.com/harishsg993010/damn-vulnerable-MCP-server | Implementacion deliberadamente vulnerable del Model Context Protocol (MCP), con 15 desafios de dificultad… |
+| `magnitude` | backlog.json · `needs_review` | https://github.com/magnitudedev/magnitude | Motor de inferencia local que reparte un modelo entre GPU, RAM y SSD para que corra en una PC comun, sin… |
+| `orkas` | backlog.json · `needs_review` | https://github.com/Orkas-AI/Orkas | App de escritorio (open source, MIT) multi-agente: un 'Commander' recibe un objetivo, lo parte en tareas y… |
+| `train-llm-from-scratch` | referencia.json · `reference_only` | https://github.com/FareedKhan-dev/train-llm-from-scratch | Construye un transformer GPT-style desde cero (sin librerias de alto nivel) y lo entrena en Colab/Kaggle… |
+| `call-md` | referencia.json · `not_recommended` | https://github.com/video-db/call.md | Asistente de reuniones de IA (aplicacion de escritorio): transcripcion en vivo, sugerencias, metricas de… |
+| `skill-recorder` | referencia.json · `not_recommended` | https://github.com/microsoft/skill-recorder | Aplicacion de escritorio que graba tu sesion de trabajo en pantalla y, con el SDK de GitHub Copilot, la… |
+| `memorilla` | referencia.json · `reference_only` | https://github.com/snap-stanford/memorilla | Investigacion de Stanford: un codificador congelado (Qwen3-Embedding-4B) guarda cada documento una vez y 16… |
+| `openbot` | referencia.json · `not_recommended` | https://github.com/CopilotKit/openbot | Aplicacion de escritorio y plantilla web de un 'companero de trabajo' con IA: varios bots con su propio… |
+| `minimind` | referencia.json · `reference_only` | https://github.com/jingyaogong/minimind | Proyecto didactico: entrena desde cero un modelo de lenguaje diminuto (~64 millones de parametros) con todo… |
+| `optimizerduck` | referencia.json · `not_recommended` | https://github.com/itsfatduck/optimizerDuck | Optimizador de Windows de codigo abierto: 42 ajustes en 7 categorias (rendimiento, privacidad, GPU, energia,… |
+| `ai-engineering-hub` | referencia.json · `reference_only` | https://github.com/patchy631/ai-engineering-hub | Coleccion de 93 proyectos de ejemplo con codigo (22 principiantes, 48 intermedios, 23 avanzados): RAG,… |
+| `latidos` | referencia.json · `not_recommended` | https://github.com/yupipi93/latidos | Panel local animado del gasto de Claude Code y Cursor: lee los transcripts en ~/.claude/projects, guarda el… |
+| `llm-d` | referencia.json · `reference_only` | https://github.com/llm-d/llm-d | Pila de servicio de modelos de lenguaje distribuida sobre Kubernetes, por encima de vLLM y SGLang (no los… |
+| `freellmapi` | referencia.json · `reference_only` | https://github.com/tashfeenahmed/freellmapi | No se usa como router (no instalarlo ni correrlo): el valor real para el lab es su catalogo publico en… |

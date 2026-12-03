@@ -53,8 +53,8 @@
       "network": false
     },
     {
-      "why": "Conecta OpenCode: copia el proveedor de blueprints/provider/provider-local.json a la clave 'provider' de opencode.json y elegi el modelo local. El id debe ser el que devuelve /v1/models (aca, el alias qwen3-30b-a3b)",
-      "edit_config": "blueprints/provider/provider-local.json",
+      "why": "Conecta OpenCode: copia el proveedor de 1-skills-plugins/blueprints/provider/provider-local.json a la clave 'provider' de opencode.json y elegi el modelo local. El id debe ser el que devuelve /v1/models (aca, el alias qwen3-30b-a3b)",
+      "edit_config": "1-skills-plugins/blueprints/provider/provider-local.json",
       "needs_human": true,
       "network": false
     }

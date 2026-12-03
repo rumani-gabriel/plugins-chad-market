@@ -3,7 +3,7 @@
 - Tipo: criterio
 - Revisada: 2026-11-16
 - Estado: vigente
-- Relacionadas: `contexto-en-agentes`, `apps/keenable-search`; `backlog.json`: `trafilatura`
+- Relacionadas: `contexto-en-agentes`, `2-proyectos/keenable-search`; `backlog.json`: `trafilatura`
 
 ## En una línea
 Los resultados de una búsqueda entran directo al contexto del modelo: más texto no es mejor. Un buen buscador para agentes devuelve extractos acotados y datos estructurados; hay que medirlo por tokens totales por tarea terminada, no por tokens por llamada.

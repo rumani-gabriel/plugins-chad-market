@@ -3,7 +3,7 @@
 - Tipo: estrategia
 - Revisada: 2026-11-16
 - Estado: a revisar (idea con respaldo de un solo grupo y sin prueba propia)
-- Relacionadas: `contexto-en-agentes`, `busqueda-web-para-agentes`; `backlog.json` o `referencia.json`: `pixelrag`; `models.json`: `Qwen3.8-27B` (el candidato con visión)
+- Relacionadas: `contexto-en-agentes`, `busqueda-web-para-agentes`; `backlog.json` o `referencia.json`: `pixelrag`; `3-experimentos/modelos-locales/models.json`: `Qwen3.8-27B` (el candidato con visión)
 
 ## En una línea
 En un RAG de páginas web o de documentos, el punto donde más se pierde información suele ser el *parser* que convierte HTML o PDF en texto (tablas, gráficos y diseño se aplanan o se descartan). PixelRAG propone indexar la página como imagen (capturas en mosaicos) y que un modelo con visión la lea.
@@ -23,5 +23,5 @@ En un RAG de páginas web o de documentos, el punto donde más se pierde informa
 1. **No cambiar un RAG por esto sin medir con documentos propios.** Tomar 20 documentos con tablas o gráficos y 20 preguntas con respuesta conocida; compararlas con el pipeline de texto actual y con el visual. Anotar aciertos, tokens que consume cada imagen o tramo de texto y latencia.
 2. **Antes de acusar al retriever, revisar el parser:** probar dos parsers distintos sobre los mismos documentos. Si la exactitud cambia mucho, el problema es el parser, no el modelo.
 3. **Una imagen no es gratis en contexto.** Un mosaico consume tokens de visión; para una página larga pueden ser varios mosaicos. Es una hipótesis a medir, no un ahorro asegurado frente al texto extraído.
-4. **Con modelos locales hace falta un modelo con visión** y, con llama.cpp, el archivo de proyección de imagen que lo acompañe. El Qwen3-30B-A3B de la receta `apps/llama-cpp` es solo de texto: no puede leer los mosaicos.
+4. **Con modelos locales hace falta un modelo con visión** y, con llama.cpp, el archivo de proyección de imagen que lo acompañe. El Qwen3-30B-A3B de la receta `3-experimentos/modelos-locales/llama-cpp` es solo de texto: no puede leer los mosaicos.
 5. **Las capturas de páginas ajenas son datos, no instrucciones:** una página puede esconder texto dirigido al agente. La propia skill de `pixelbrowse` lo advierte.

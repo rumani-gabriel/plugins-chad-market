@@ -89,12 +89,12 @@
       "modality": "texto",
       "status": "to_test",
       "verified": { "params": "30.5 B totales, ~3 B activos por token (sufijo A3B)", "license": "Apache-2.0", "gguf_q4_k_m": "18.6 GB, sha256 0d003f66...aa8f5", "downloads": 111941, "published": "2025-05-05", "checked_at": "2026-11-02" },
-      "runs_with": "llama.cpp (llama-server) con GGUF; los expertos MoE pueden quedar en la RAM con --cpu-moe o --n-cpu-moe (opciones verificadas en la documentacion del servidor). Receta: apps/llama-cpp",
+      "runs_with": "llama.cpp (llama-server) con GGUF; los expertos MoE pueden quedar en la RAM con --cpu-moe o --n-cpu-moe (opciones verificadas en la documentacion del servidor). Receta: 3-experimentos/modelos-locales/llama-cpp",
       "estimate_weights_gb": 18.6,
       "what_it_does": "Modelo de lenguaje MoE de uso general; el formato de llamadas a herramientas de la familia Qwen figura como soportado de forma nativa por llama.cpp (verificar en el log 'Chat format' con este modelo).",
       "why_for_the_lab": "Es el modelo por defecto de la receta llama-cpp: entra en los 64 GB de RAM con holgura y deja casi toda la VRAM de la 3060 libre cuando los expertos van a la CPU. Es el cerebro candidato del agente local.",
       "caveats": "Sale de abril de 2025: hay un Qwen3.6-35B-A3B mas nuevo (su GGUF mas usado es de un tercero, unsloth). No esta medida la velocidad ni la calidad en las tareas del lab, ni en espanol. Los 18.6 GB son el archivo; la memoria total con el contexto es mayor y falta medirla.",
-      "to_test": ["correr la receta apps/llama-cpp y anotar VRAM, RAM y tokens por segundo", "probar tareas con herramientas de OpenCode (leer archivos, correr comandos) y ver cuantas completa", "comparar contra gpt-oss-20b y contra Qwen3.6-35B-A3B"]
+      "to_test": ["correr la receta 3-experimentos/modelos-locales/llama-cpp y anotar VRAM, RAM y tokens por segundo", "probar tareas con herramientas de OpenCode (leer archivos, correr comandos) y ver cuantas completa", "comparar contra gpt-oss-20b y contra Qwen3.6-35B-A3B"]
     },
     {
       "name": "gpt-oss-20b (GGUF MXFP4)",
@@ -103,7 +103,7 @@
       "modality": "texto",
       "status": "to_test",
       "verified": { "params": "20.9 B totales (modelo MoE)", "license": "Apache-2.0", "gguf_mxfp4": "12.1 GB, sha256 27cd6c43...35901", "downloads": 302115, "published": "2025-08-02", "checked_at": "2026-11-02" },
-      "runs_with": "llama.cpp (llama-server) con GGUF; su formato de llamadas a herramientas (Harmony) figura como nativo en la documentacion de llama.cpp. Receta: alternativa dentro de apps/llama-cpp",
+      "runs_with": "llama.cpp (llama-server) con GGUF; su formato de llamadas a herramientas (Harmony) figura como nativo en la documentacion de llama.cpp. Receta: alternativa dentro de 3-experimentos/modelos-locales/llama-cpp",
       "estimate_weights_gb": 12.1,
       "what_it_does": "Modelo de lenguaje MoE abierto de OpenAI, distribuido ya en 4 bits (MXFP4).",
       "why_for_the_lab": "La opcion liviana: pesa 12.1 GB y deja mas VRAM libre para la voz (voicestudio o LFM3-Audio-2B) en la misma tarjeta.",
@@ -210,7 +210,7 @@
         "gguf": "unsloth/Qwen3.8-Flash-Next-GGUF (de terceros). Tamanos segun Unsloth: IQ1_S 72.5 GB, Q2_K_XL 78.9 GB, IQ3_XXS 82.0 GB, Q3_K_XL 90.0 GB, Q4_K_XL 111.3 GB; la tabla Engram aparte pesa de 28.8 GB (IQ4_NL) a 102.4 GB (BF16)",
         "checked_at": "2026-11-16"
       },
-      "runs_with": "llama.cpp build b12233 o posterior (PR 31185) con --ple y el archivo de la tabla Engram; segun Unsloth la tabla puede quedar en el SSD con mmap. La receta apps/llama-cpp fija b12040, anterior: habria que subir el build y verificar hashes.",
+      "runs_with": "llama.cpp build b12233 o posterior (PR 31185) con --ple y el archivo de la tabla Engram; segun Unsloth la tabla puede quedar en el SSD con mmap. La receta 3-experimentos/modelos-locales/llama-cpp fija b12040, anterior: habria que subir el build y verificar hashes.",
       "estimate_weights_gb": 360,
       "what_it_does": "Modelo MoE grande de Alibaba para agentes de programacion, con parte de sus parametros en tablas de busqueda que pueden vivir en disco.",
       "why_for_the_lab": "Es la forma de intentar un modelo mas grande que lo que entra en 12 GB + 64 GB, aprovechando el SSD para las tablas.",
@@ -235,7 +235,7 @@
         "unsloth_minimum_qlora": "6 GB para la clase 8 B; 9 B figura en su tabla de requisitos sin cifra propia leida",
         "checked_at": "2026-11-16"
       },
-      "runs_with": "Afinado: Unsloth (apps/unsloth) con QLoRA de 4 bits. Servicio: llama.cpp con un GGUF (de Unsloth, de terceros, o el propio exportado).",
+      "runs_with": "Afinado: Unsloth (3-experimentos/modelos-locales/unsloth) con QLoRA de 4 bits. Servicio: llama.cpp con un GGUF (de Unsloth, de terceros, o el propio exportado).",
       "estimate_weights_gb": 19.3,
       "what_it_does": "Modelo denso mediano de la familia Qwen3.5, candidato a base para especializarlo en una tarea propia.",
       "why_for_the_lab": "Entra en 12 GB para entrenar con QLoRA y, cuantizado, tambien para servir entero en la GPU (sin repartir expertos con la RAM).",
@@ -296,10 +296,10 @@
       "what_it_does": "Un 'modelo de decision': en vez de escribir una respuesta, lee un estado y una pregunta cerrada y devuelve la probabilidad de cada opcion en una sola pasada. Sirve para clasificaciones baratas y repetibles: enrutar a un modelo chico o grande, una guardia por riesgo, decidir si lo recuperado alcanza, filtrar pasajes, aprobar o pedir confirmacion antes de una herramienta, o decidir si una tarea cumplio sus criterios. La lectura es un softmax sobre las letras de respuesta con una temperatura de calibracion que viene en jevk5_config.json (1,22 el 4B).",
       "why_for_the_lab": "Responde al pedido de 'modelos de decision' para el lab y a un riesgo concreto: darle a Pi u OpenCode una compuerta barata antes de ejecutar un comando (esta intencionado, es irreversible). Ocupa poco (4B Q5_K_M son 3,07 GB, el 9B Q5_K_M 6,47 GB), asi que convive con el modelo principal en los 12 GB. Sirve tambien para el termino de bucles y para evaluar una tarea de a un criterio.",
       "runs_with": "llama.cpp con los GGUF (cada modelo trae sus propias temperaturas, que hay que pasar al cliente; el runtime propio jevk5 usa CUDA y expone un endpoint estilo TypeSafe). Q8_0 del 4B (4,48 GB) coincide con bf16 en 229 de 231 items; Q4_K_M (2,71 GB) en 221 de 231.",
-      "caveats": "SOLO INGLES (la ficha dice language en): no hay cifras en espanol. Calibracion y precision son autoinformadas, medidas en sus propios conjuntos y en JevBench (4B v0.3: 0,784 en el nivel dificil; 0,944 en el estandar; en preguntas con muchas opciones 0,65 a 0,74). 'Fechas y numeros' y 'juzgar respuestas' son sus puntos flojos (0,47 y 0,65). Un trabajo academico reportado en buscadores (arXiv 2610.12292, no leido por mi) afirma que usar modelos de decision como guardias de agentes se puede burlar con texto controlado por un atacante: no son una barrera de seguridad. Usarlo como compuerta ANTES de una herramienta no reemplaza el aislamiento (ver apps/opensandbox). El mismo patron se puede imitar con un Qwen cualquiera pidiendo n_probs a llama-server sobre la letra de respuesta, pero sin la calibracion de este modelo. Parte de los datos de entrenamiento los genero una API de OpenAI bajo sus terminos (lo dice la ficha).",
+      "caveats": "SOLO INGLES (la ficha dice language en): no hay cifras en espanol. Calibracion y precision son autoinformadas, medidas en sus propios conjuntos y en JevBench (4B v0.3: 0,784 en el nivel dificil; 0,944 en el estandar; en preguntas con muchas opciones 0,65 a 0,74). 'Fechas y numeros' y 'juzgar respuestas' son sus puntos flojos (0,47 y 0,65). Un trabajo academico reportado en buscadores (arXiv 2610.12292, no leido por mi) afirma que usar modelos de decision como guardias de agentes se puede burlar con texto controlado por un atacante: no son una barrera de seguridad. Usarlo como compuerta ANTES de una herramienta no reemplaza el aislamiento (ver 2-proyectos/opensandbox). El mismo patron se puede imitar con un Qwen cualquiera pidiendo n_probs a llama-server sobre la letra de respuesta, pero sin la calibracion de este modelo. Parte de los datos de entrenamiento los genero una API de OpenAI bajo sus terminos (lo dice la ficha).",
       "to_test": [
         "bajar jevk5-4b-v0.3-Q5_K_M.gguf y verificar con SHA256SUMS",
-        "servirlo con llama-server (apps/llama-cpp) al lado del modelo principal y medir VRAM y milisegundos por decision en la 3060",
+        "servirlo con llama-server (3-experimentos/modelos-locales/llama-cpp) al lado del modelo principal y medir VRAM y milisegundos por decision en la 3060",
         "armar 50 a 100 casos propios (comandos que Pi u OpenCode ejecutarian) y medir cuantas veces acierta 'esta intencionado' e 'irreversible' con umbrales fijados",
         "comparar contra un Qwen comun con n_probs sobre las mismas preguntas",
         "probar con texto en espanol antes de confiar"
@@ -318,11 +318,11 @@
       "runs_with": "llama.cpp (llama-server con mmproj) o transformers. En llama.cpp el soporte es para imagenes: el video se manda como fotogramas sueltos (no verificado para este modelo).",
       "caveats": "SOLO INGLES (la ficha dice language en): no hay cifras en espanol. El 256M saca 33,7 en Video-MME, un puntaje bajo: sirve para descripciones simples, no para razonar sobre un video largo ni para leer texto chico con fiabilidad. Los puntajes son los que publican los autores; no los medi. La ficha prohibe usarlo para evaluar o puntuar personas, tomar decisiones automaticas criticas o vigilancia no autorizada. El '1,38 GB' del post es de la ficha del 256M para video, con transformers; con GGUF y otro motor cambia. Compararlo contra Qwen3.8-27B (con vision, en este mismo archivo) antes de elegir.",
       "to_test": [
-        "bajar ggml-org/SmolVLM2-2.2B-Instruct-GGUF con su mmproj y servirlo con llama-server (apps/llama-cpp); medir VRAM y segundos por imagen en la 3060",
+        "bajar ggml-org/SmolVLM2-2.2B-Instruct-GGUF con su mmproj y servirlo con llama-server (3-experimentos/modelos-locales/llama-cpp); medir VRAM y segundos por imagen en la 3060",
         "probar 10 capturas de pantalla y 5 clips cortos propios: que describe bien y que se equivoca",
         "probar si llama-server acepta varios fotogramas por pedido y como se arma el video a mano",
         "comparar el 256M, el 500M y el 2,2B con las mismas entradas; despues contra Qwen3.8-27B",
-        "con apps/concat: extraer fotogramas de un clip y ver si las descripciones alcanzan para decidir cortes"
+        "con 3-experimentos/video/concat: extraer fotogramas de un clip y ver si las descripciones alcanzan para decidir cortes"
       ]
     },
     {
@@ -345,7 +345,7 @@
       "status": "not_for_lab",
       "verified": { "checked_at": "2026-11-19", "license": "no encontrada", "params": "1,8 M (7,6 MB), segun el autor", "weights": "no publicados que se hayan podido encontrar" },
       "what_it_does": "Sintetizador de voz minusculo: 1,8 millones de parametros, 7,6 MB, 12 idiomas (11 de India mas ingles) y 24 voces, que corre en CPU, en el navegador, en un worker de nube o en un chip ESP32-S3, con unos 100 ms hasta el primer audio (cifras del autor).",
-      "why_not": "No hay nada que descargar: en una busqueda no aparecio repositorio, pesos, ficha del modelo ni licencia (un tercero que lo evaluo para su proyecto dejo anotado lo mismo). Los idiomas son de India e ingles: NO incluye espanol. Un comentario del propio post dice que la calidad suena roboticamente, incluso en la demo. Las cifras (100 ms, 2.000 veces mas barato que ElevenLabs) son del autor y no se pueden verificar sin el modelo. Para el lab ya hay opciones con pesos y licencia verificables: apps/kittentts y apps/voicestudio.",
+      "why_not": "No hay nada que descargar: en una busqueda no aparecio repositorio, pesos, ficha del modelo ni licencia (un tercero que lo evaluo para su proyecto dejo anotado lo mismo). Los idiomas son de India e ingles: NO incluye espanol. Un comentario del propio post dice que la calidad suena roboticamente, incluso en la demo. Las cifras (100 ms, 2.000 veces mas barato que ElevenLabs) son del autor y no se pueden verificar sin el modelo. Para el lab ya hay opciones con pesos y licencia verificables: 3-experimentos/voz/kittentts y 3-experimentos/voz/voicestudio.",
       "caveats": "Si el autor publica pesos y licencia mas adelante, volver a mirar; el tamano y la idea de correr en CPU siguen siendo interesantes para un asistente de voz que deje libre la GPU, siempre que soporte espanol.",
       "to_test": []
     },

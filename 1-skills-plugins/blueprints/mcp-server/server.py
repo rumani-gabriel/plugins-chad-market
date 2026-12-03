@@ -7,7 +7,7 @@
 #    FastMCP genera de ahi el esquema y la descripcion que ve el modelo. Pocas herramientas, con descripciones cortas: cada una
 #    ocupa contexto del modelo.
 # 3. Probarlo por stdio:  .venv\Scripts\python server.py   (el cliente MCP lo arranca solo; ver abajo)
-# 4. Conectarlo a OpenCode con blueprints/mcp/mcp-local.json:
+# 4. Conectarlo a OpenCode con 1-skills-plugins/blueprints/mcp/mcp-local.json:
 #       "command": ["C:\\ruta\\al\\proyecto\\.venv\\Scripts\\python.exe", "C:\\ruta\\al\\proyecto\\server.py"]
 #    y verificar con:  opencode mcp list
 # 5. Si la herramienta toca archivos o ejecuta comandos, limitar adonde puede llegar (carpeta fija, lista de comandos permitidos)

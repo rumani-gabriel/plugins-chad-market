@@ -8,7 +8,7 @@
   },
   "version_pin": "1.2.1 (opensandbox-server, opensandbox-mcp y opensandbox-cli; estable del 2026-11-13). Hay una 1.3.0-rc.1 del 2026-11-16: no usarla",
   "target_environment": "Windows 10/11 x64 con Docker Desktop (el lab: RTX 3060, 64 GB de RAM). Importante: en Windows el aislamiento es el de un contenedor comun (runc). Para codigo hostil ver knowledge/sandbox-para-agentes.md",
-  "purpose": "Un entorno aislado donde el agente ejecuta comandos y codigo en vez de hacerlo en tu cuenta de Windows. Se usa de dos formas: (a) como herramienta MCP que ejecuta dentro del sandbox (menos aislamiento total, mas facil), o (b) corriendo el propio arnes (OpenCode) dentro del sandbox, con el ejemplo oficial. Responde a la advertencia de apps/pi: Pi y OpenCode sin sandbox ejecutan con tus permisos.",
+  "purpose": "Un entorno aislado donde el agente ejecuta comandos y codigo en vez de hacerlo en tu cuenta de Windows. Se usa de dos formas: (a) como herramienta MCP que ejecuta dentro del sandbox (menos aislamiento total, mas facil), o (b) corriendo el propio arnes (OpenCode) dentro del sandbox, con el ejemplo oficial. Responde a la advertencia de 3-experimentos/arneses/pi: Pi y OpenCode sin sandbox ejecutan con tus permisos.",
   "isolation_reality": {
     "nivel_en_windows": "Contenedor Docker comun (runc): aisla procesos y archivos pero comparte el nucleo con el anfitrion (en Docker Desktop, con su maquina virtual WSL2). Es mejor que ejecutar en tu cuenta; NO es una barrera fuerte contra codigo hostil.",
     "niveles_mas_fuertes": "gVisor o Kata Containers, en un anfitrion Linux con ese runtime instalado; Firecracker con Kubernetes. No aplican a esta maquina Windows sin una maquina virtual Linux aparte.",
@@ -64,13 +64,13 @@
       "network": true
     },
     {
-      "why": "Conecta OpenCode al servidor MCP de OpenSandbox: bloque 'opensandbox' en la clave 'mcp' de opencode.json (formato de blueprints/mcp/mcp-local.json). Ajustar el dominio y pasar la clave por variable de entorno si se configuro. Herramientas expuestas segun su README: sandbox_create, sandbox_connect, sandbox_kill, sandbox_get_info, sandbox_list, sandbox_renew, sandbox_healthcheck, sandbox_get_metrics, y las de comandos y archivos de texto",
+      "why": "Conecta OpenCode al servidor MCP de OpenSandbox: bloque 'opensandbox' en la clave 'mcp' de opencode.json (formato de 1-skills-plugins/blueprints/mcp/mcp-local.json). Ajustar el dominio y pasar la clave por variable de entorno si se configuro. Herramientas expuestas segun su README: sandbox_create, sandbox_connect, sandbox_kill, sandbox_get_info, sandbox_list, sandbox_renew, sandbox_healthcheck, sandbox_get_metrics, y las de comandos y archivos de texto",
       "edit_config": "{ \"mcp\": { \"opensandbox\": { \"type\": \"local\", \"command\": [\"opensandbox-mcp\", \"--domain\", \"localhost:8080\", \"--protocol\", \"http\"], \"enabled\": true } } }",
       "needs_human": true,
       "network": false
     },
     {
-      "why": "Alternativa para Pi (apps/pi)",
+      "why": "Alternativa para Pi (3-experimentos/arneses/pi)",
       "run_windows": "pi mcp add opensandbox -- opensandbox-mcp --domain localhost:8080 --protocol http; pi mcp list",
       "needs_human": true,
       "network": false

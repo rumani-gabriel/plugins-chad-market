@@ -3,10 +3,10 @@
 - Tipo: guía
 - Revisada: 2026-11-16
 - Estado: a revisar (nada se ejecutó; las cifras de memoria son mínimos publicados por Unsloth)
-- Relacionadas: `servir-modelos-locales`, `contexto-en-agentes`, `simulacro-sin-nube`; `apps/unsloth`; `apps/llama-cpp`; `models.json`; `backlog.json` o `referencia.json`: `minimind`, `train-llm-from-scratch`
+- Relacionadas: `servir-modelos-locales`, `contexto-en-agentes`, `simulacro-sin-nube`; `3-experimentos/modelos-locales/unsloth`; `3-experimentos/modelos-locales/llama-cpp`; `3-experimentos/modelos-locales/models.json`; `backlog.json` o `referencia.json`: `minimind`, `train-llm-from-scratch`
 
 ## En una línea
-**MiniMind no es el entrenador que buscás:** entrena un modelo propio diminuto (64 millones de parámetros) desde cero con fines didácticos; no afina Qwen ni ningún modelo que ya uses. Lo que sí sirve para afinar tus modelos locales en una RTX 3060 de 12 GB es **Unsloth** (receta `apps/unsloth`), con límites claros de tamaño y una condición previa: tener datos y una forma de medir si mejoró.
+**MiniMind no es el entrenador que buscás:** entrena un modelo propio diminuto (64 millones de parámetros) desde cero con fines didácticos; no afina Qwen ni ningún modelo que ya uses. Lo que sí sirve para afinar tus modelos locales en una RTX 3060 de 12 GB es **Unsloth** (receta `3-experimentos/modelos-locales/unsloth`), con límites claros de tamaño y una condición previa: tener datos y una forma de medir si mejoró.
 
 ## Qué sabemos (verificado, con fuente)
 ### MiniMind (`jingyaogong/minimind`)
@@ -23,7 +23,7 @@
 - Modelos base candidatos que entran en 12 GB (fichas de Hugging Face, Apache-2.0): **Qwen3.5-9B** (9,65 B, 2026-02-27), **Qwen3-14B** (14,77 B), Qwen3-8B (8,19 B) y Qwen3-4B (4,02 B).
 
 ## Lo que no cabe (y por qué importa)
-- **El Qwen3-30B-A3B de la receta `apps/llama-cpp` y los MoE grandes (Qwen3.6-35B-A3B, Qwen3-Coder-Next) no se afinan en esta máquina.** Para un MoE de 35B, un artículo de terceros cita unos 74 GB de VRAM en bf16, y la documentación de Unsloth sobre Qwen3.6 no da ninguna cifra de entrenamiento (solo de inferencia). No lo verifiqué en la fuente oficial: tomarlo como probable, no como confirmado. Lo que sí se afina en 12 GB es un modelo **denso de 8 a 14 B**.
+- **El Qwen3-30B-A3B de la receta `3-experimentos/modelos-locales/llama-cpp` y los MoE grandes (Qwen3.6-35B-A3B, Qwen3-Coder-Next) no se afinan en esta máquina.** Para un MoE de 35B, un artículo de terceros cita unos 74 GB de VRAM en bf16, y la documentación de Unsloth sobre Qwen3.6 no da ninguna cifra de entrenamiento (solo de inferencia). No lo verifiqué en la fuente oficial: tomarlo como probable, no como confirmado. Lo que sí se afina en 12 GB es un modelo **denso de 8 a 14 B**.
 - Un modelo afinado de ese tamaño **no se acerca a Sonnet u Opus** en razonamiento general: aprende formato, estilo, vocabulario y patrones de tu trabajo, no capacidad que el modelo base no tiene.
 
 ## Lo que dicen pero no verificamos
@@ -31,7 +31,7 @@
 - Que afinar permita internalizar un prompt de sistema o una skill larga y así gastar menos contexto por tarea: hipótesis razonable para un modelo local de contexto corto; no está medida.
 
 ## Cuándo conviene afinar (y cuándo no)
-**Primero probar lo barato:** un mejor prompt, una skill, un índice de búsqueda (`rag-recuperacion-hibrida`), otro modelo (`models.json`). Afinar tiene sentido cuando:
+**Primero probar lo barato:** un mejor prompt, una skill, un índice de búsqueda (`rag-recuperacion-hibrida`), otro modelo (`3-experimentos/modelos-locales/models.json`). Afinar tiene sentido cuando:
 - el modelo falla **siempre igual** en una tarea repetida (formato de salida, llamadas a herramientas con un esquema propio, un dialecto de comandos, un estilo de revisión);
 - tenés **entre cientos y pocos miles de ejemplos buenos** de esa tarea (entrada y salida correctas), de tu propio trabajo;
 - podés **medir** el antes y el después con un conjunto aparte de ejemplos.
@@ -41,9 +41,9 @@ No conviene afinar para «que sepa más» (para eso, recuperación de datos) ni 
 ## Cómo usarlo
 1. **Medir la base primero:** elegir una tarea, juntar 20 ejemplos de evaluación que **no entren al entrenamiento** y anotar cuántos resuelve el modelo base (mismo servidor, mismo contexto).
 2. **Armar los datos:** 100 a 500 ejemplos reales de esa tarea, revisados a mano. Calidad antes que cantidad.
-3. **Afinar con QLoRA** un modelo denso de 8 a 14 B (`apps/unsloth`), con el servidor de llama.cpp apagado: la VRAM es de uno u otro.
+3. **Afinar con QLoRA** un modelo denso de 8 a 14 B (`3-experimentos/modelos-locales/unsloth`), con el servidor de llama.cpp apagado: la VRAM es de uno u otro.
 4. **Comparar contra el base** con los 20 ejemplos apartados (la propia interfaz permite chatear con ambos), y recién entonces exportar a GGUF y servirlo con llama.cpp.
-5. **Guardar el resultado con fecha** en `models.json`: modelo base, datos usados, cuántos de 20 resuelve antes y después. Si no mejora o empeora otras tareas, descartarlo; el modelo base no se toca.
+5. **Guardar el resultado con fecha** en `3-experimentos/modelos-locales/models.json`: modelo base, datos usados, cuántos de 20 resuelve antes y después. Si no mejora o empeora otras tareas, descartarlo; el modelo base no se toca.
 
 ## Precauciones
 - **Datos de entrenamiento:** usá tus propios ejemplos o salidas de modelos de licencia abierta. Los términos de uso de varios proveedores de modelos alojados (Anthropic y OpenAI entre ellos) limitan usar sus salidas para entrenar modelos que compitan con ellos: leer los términos vigentes antes de usar esas salidas como datos.

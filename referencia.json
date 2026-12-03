@@ -1,6 +1,7 @@
 {
   "purpose": "Referencias y descartes: herramientas e ideas investigadas que NO hay que probar en la otra maquina. Quedan registradas para no volver a evaluarlas desde cero. Lo que si hay que revisar vive en backlog.json. Mismos campos que backlog.json.",
   "schema": 1,
+  "capa_values": {"1-skills-plugins": "skills, plugins o colecciones listas para que un agente las instale", "2-proyectos": "herramientas o servidores locales a los que un agente se conecta", "3-experimentos": "lab personal: modelos, voz, video, entrenamiento, apps de escritorio"},
   "status_values": {
     "reference_only": "no es una herramienta para instalar; es material de estudio o referencia de arquitectura",
     "not_recommended": "investigado y descartado a proposito: el motivo esta en 'caution'. Queda registrado para no volver a evaluarlo desde cero"
@@ -8,6 +9,7 @@
   "entries": [
     {
       "name": "train-llm-from-scratch",
+      "capa": "3-experimentos",
       "repo": "https://github.com/FareedKhan-dev/train-llm-from-scratch",
       "lens": "b",
       "status": "reference_only",
@@ -18,16 +20,18 @@
     },
     {
       "name": "free-claude-code",
+      "capa": "2-proyectos",
       "repo": "https://github.com/Alishahryar1/free-claude-code",
       "lens": "b",
       "status": "not_recommended",
       "verified": { "stars": 71600, "forks": 11100, "license": "AGPL-3.0-only (segun su archivo LICENSE; la API de GitHub lo muestra como NOASSERTION)", "language": "Python", "checked_at": "2026-11-18" },
       "summary": "Proxy local que hace correr Claude Code, Codex y otros 9 agentes contra hasta 61 proveedores de modelos gratuitos o locales, con fallback automatico entre ellos.",
-      "caution": "Redundante: OpenCode ya trabaja de forma nativa con multiples proveedores y modelos locales. Ademas manda los prompts (y el codigo que contengan) a proveedores de terceros gratuitos, y un request fallido puede pasar por mas de un proveedor antes de resolverse. El '90% menos de tokens' y lo de 'ToS-friendly' son afirmaciones del propio proyecto, no verificadas. Licencia AGPL-3.0. Revisado de nuevo 2026-11-18 (71,6 mil estrellas): sigue igual; ahora lista 12 agentes (incluye Pi y OpenCode) y se instala con un script que se baja y ejecuta (irm en PowerShell o curl | sh): leerlo antes. Soporta llama.cpp local, pero para eso Pi y OpenCode ya apuntan directo a llama-server (ver apps/pi y apps/llama-cpp). La combinacion con rtk y Headroom para ahorrar tokens es una afirmacion del proyecto (hasta 90 %) sin medir.",
+      "caution": "Redundante: OpenCode ya trabaja de forma nativa con multiples proveedores y modelos locales. Ademas manda los prompts (y el codigo que contengan) a proveedores de terceros gratuitos, y un request fallido puede pasar por mas de un proveedor antes de resolverse. El '90% menos de tokens' y lo de 'ToS-friendly' son afirmaciones del propio proyecto, no verificadas. Licencia AGPL-3.0. Revisado de nuevo 2026-11-18 (71,6 mil estrellas): sigue igual; ahora lista 12 agentes (incluye Pi y OpenCode) y se instala con un script que se baja y ejecuta (irm en PowerShell o curl | sh): leerlo antes. Soporta llama.cpp local, pero para eso Pi y OpenCode ya apuntan directo a llama-server (ver 3-experimentos/arneses/pi y 3-experimentos/modelos-locales/llama-cpp). La combinacion con rtk y Headroom para ahorrar tokens es una afirmacion del proyecto (hasta 90 %) sin medir.",
       "promote_when": "no se promueve. Si algun dia hiciera falta un ruteador de proveedores con fallback, ver primero la configuracion de proveedores de OpenCode."
     },
     {
       "name": "wshobson-agents",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/wshobson/agents",
       "lens": "b",
       "status": "reference_only",
@@ -38,6 +42,7 @@
     },
     {
       "name": "cubeloop",
+      "capa": "2-proyectos",
       "repo": "https://github.com/cubeplexai/cubeloop",
       "lens": "b",
       "status": "reference_only",
@@ -48,6 +53,7 @@
     },
     {
       "name": "call-md",
+      "capa": "3-experimentos",
       "repo": "https://github.com/video-db/call.md",
       "lens": "b",
       "status": "not_recommended",
@@ -58,16 +64,18 @@
     },
     {
       "name": "skill-recorder",
+      "capa": "3-experimentos",
       "repo": "https://github.com/microsoft/skill-recorder",
       "lens": "b",
       "status": "not_recommended",
       "verified": { "stars": 5571, "license": "MIT", "language": "TypeScript", "checked_at": "2026-10-30" },
       "summary": "Aplicacion de escritorio que graba tu sesion de trabajo en pantalla y, con el SDK de GitHub Copilot, la convierte en una skill o automatizacion reutilizable (intencion y pasos ordenados). Prefiere herramientas nativas como la CLI de gh en vez de repetir clics.",
       "caution": "La grabacion queda local, pero segun el post que la difundio Copilot lee cuadros de la pantalla en la nube de GitHub: capturas de pantalla fuera de la maquina. Para un laboratorio aislado no sirve, y una pantalla puede mostrar datos de pruebas.",
-      "promote_when": "no se promueve. Si algun dia hiciera falta aprender una tarea a partir de una grabacion, la alternativa es escribir la skill a mano con los planos de blueprints/."
+      "promote_when": "no se promueve. Si algun dia hiciera falta aprender una tarea a partir de una grabacion, la alternativa es escribir la skill a mano con los planos de 1-skills-plugins/blueprints/."
     },
     {
       "name": "nvidia-auto-ontology",
+      "capa": "2-proyectos",
       "repo": "https://github.com/NVIDIA/auto-ontology",
       "lens": "b",
       "status": "reference_only",
@@ -78,6 +86,7 @@
     },
     {
       "name": "helix-foundry",
+      "capa": "2-proyectos",
       "repo": "https://github.com/HelixDB/helix-foundry",
       "lens": "b",
       "status": "reference_only",
@@ -88,6 +97,7 @@
     },
     {
       "name": "memorilla",
+      "capa": "3-experimentos",
       "repo": "https://github.com/snap-stanford/memorilla",
       "lens": "b",
       "status": "reference_only",
@@ -103,6 +113,7 @@
     },
     {
       "name": "openbot",
+      "capa": "3-experimentos",
       "repo": "https://github.com/CopilotKit/openbot",
       "lens": "b",
       "status": "not_recommended",
@@ -121,6 +132,7 @@
     },
     {
       "name": "relate",
+      "capa": "2-proyectos",
       "repo": "https://github.com/relatedb/relate",
       "lens": "b",
       "status": "reference_only",
@@ -139,6 +151,7 @@
     },
     {
       "name": "minimind",
+      "capa": "3-experimentos",
       "repo": "https://github.com/jingyaogong/minimind",
       "lens": "b",
       "status": "reference_only",
@@ -152,10 +165,11 @@
       },
       "summary": "Proyecto didactico: entrena desde cero un modelo de lenguaje diminuto (~64 millones de parametros) con todo el recorrido en PyTorch puro: limpieza de datos, preentrenamiento, SFT, LoRA, DPO, PPO, GRPO, uso de herramientas, RL de agentes y destilacion; con variantes de vision, multimodal y difusion.",
       "caution": "No sirve para afinar Qwen ni modelos ya existentes y el modelo resultante no sirve como agente. Las '2 horas' del post son una epoca de la etapa de SFT en una RTX 3090 (aclaracion del propio README), no todo el recorrido. Un comentario advierte que en GRPO un modelo tan chico aprende rapido atajos (respuestas largas para puntuar mas): sin verificar.",
-      "promote_when": "no se promueve como herramienta. Util solo para aprender como funcionan SFT, LoRA, DPO y GRPO antes de afinar en serio. Para afinar los modelos locales, ver apps/unsloth y knowledge/afinar-modelos-locales.md."
+      "promote_when": "no se promueve como herramienta. Util solo para aprender como funcionan SFT, LoRA, DPO y GRPO antes de afinar en serio. Para afinar los modelos locales, ver 3-experimentos/modelos-locales/unsloth y knowledge/afinar-modelos-locales.md."
     },
     {
       "name": "rust-anything",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/erkamyaman/rust-anything",
       "lens": "b",
       "status": "reference_only",
@@ -166,6 +180,7 @@
     },
     {
       "name": "optimizerduck",
+      "capa": "3-experimentos",
       "repo": "https://github.com/itsfatduck/optimizerDuck",
       "lens": "b",
       "status": "not_recommended",
@@ -176,16 +191,18 @@
     },
     {
       "name": "ai-engineering-hub",
+      "capa": "3-experimentos",
       "repo": "https://github.com/patchy631/ai-engineering-hub",
       "lens": "b",
       "status": "reference_only",
       "verified": { "stars": 42000, "forks": 6700, "license": "MIT", "language": "Python (coleccion de proyectos)", "checked_at": "2026-11-18" },
       "summary": "Coleccion de 93 proyectos de ejemplo con codigo (22 principiantes, 48 intermedios, 23 avanzados): RAG, agentes, MCP, memoria, evaluacion y fine-tuning. Material de estudio, no una herramienta instalable. El post recomienda 5 para armar un portafolio (GitHub RAG, Agentic RAG, evaluacion con Opik, despliegue con LitServe, fine-tuning de DeepSeek con Unsloth y Ollama).",
       "caution": "Es un indice de tutoriales de una newsletter de ciencia de datos, no un conjunto mantenido como producto: muchos proyectos dependen de servicios de terceros (Firecrawl, AssemblyAI, CrewAI, Groq, Zep) y usan modelos viejos (Llama 3.2, DeepSeek-R1); el propio post lo advierte. El enlace corto del post no se pudo resolver por redireccion: se identifico el repositorio por la cantidad (93 proyectos) y por los 5 proyectos nombrados.",
-      "promote_when": "no se promueve como herramienta. Util como fuente de ejemplos puntuales cuando el lab necesite uno: eval-and-observability (para medir RAG antes y despues) y DeepSeek-finetuning (comparar con apps/unsloth). Leer el codigo antes de copiar nada."
+      "promote_when": "no se promueve como herramienta. Util como fuente de ejemplos puntuales cuando el lab necesite uno: eval-and-observability (para medir RAG antes y despues) y DeepSeek-finetuning (comparar con 3-experimentos/modelos-locales/unsloth). Leer el codigo antes de copiar nada."
     },
     {
       "name": "latidos",
+      "capa": "3-experimentos",
       "repo": "https://github.com/yupipi93/latidos",
       "lens": "b",
       "status": "not_recommended",
@@ -196,16 +213,18 @@
     },
     {
       "name": "agent-substrate",
+      "capa": "2-proyectos",
       "repo": "https://github.com/agent-substrate/substrate",
       "lens": "b",
       "status": "reference_only",
       "verified": { "stars": 8000, "forks": 871, "license": "Apache-2.0", "language": "Go", "version": "v1.0.1", "checked_at": "2026-11-20" },
       "summary": "Entorno de ejecucion para agentes sobre Kubernetes: cada agente corre en un sandbox de gVisor o de microVM (Cloud Hypervisor), se suspende con una instantanea de memoria y disco cuando espera al modelo y se restaura en la siguiente peticion, de modo que muchos agentes comparten pocos pods. Las claves de API no entran al sandbox: una puerta de salida las agrega a las peticiones permitidas. Cada agente tiene identidad criptografica propia y la red sale cerrada por defecto.",
       "caution": "Es infraestructura de plataforma: exige un cluster de Kubernetes (Linux, gVisor o Cloud Hypervisor); no corre en una PC con Windows y no tiene sentido para un lab de una sola maquina. Las cifras (reanudar en menos de 500 ms, mas de 500 activaciones por segundo, 10x de densidad) son del propio proyecto y no las verifique. Su guia de seguridad marca como pendientes varias cosas (cifrado por agente, reautorizacion al restaurar, politicas de red y cuotas entre espacios) y dice que el egress y el ingreso son compartidos entre agentes. El post dice que Google lo dono a CNCF: el README no lo dice (menciona a kagent como proyecto Sandbox de CNCF y a un ejecutor de Google); no verificado. Un comentario del post senala un limite real: mantener la clave fuera del sandbox evita el robo, no el uso indebido; un agente con una inyeccion de prompt puede pedirle a la puerta de salida que use la clave contra un destino permitido, y las reglas de salida solo distinguen servidor y puerto.",
-      "promote_when": "no se promueve para el lab. Sirve como referencia de arquitectura: claves fuera del sandbox, red cerrada por defecto, identidad por agente y suspension entre turnos. Para ejecutar comandos de un agente en una sola maquina, ver apps/opensandbox."
+      "promote_when": "no se promueve para el lab. Sirve como referencia de arquitectura: claves fuera del sandbox, red cerrada por defecto, identidad por agente y suspension entre turnos. Para ejecutar comandos de un agente en una sola maquina, ver 2-proyectos/opensandbox."
     },
     {
       "name": "llm-d",
+      "capa": "3-experimentos",
       "repo": "https://github.com/llm-d/llm-d",
       "lens": "b",
       "status": "reference_only",
@@ -216,6 +235,7 @@
     },
     {
       "name": "semantica",
+      "capa": "2-proyectos",
       "repo": "https://github.com/semantica-agi/semantica",
       "lens": "b",
       "status": "reference_only",
@@ -226,6 +246,7 @@
     },
     {
       "name": "fast-anything",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/EL4CTEO/fast-anything",
       "lens": "b",
       "status": "reference_only",
@@ -236,6 +257,7 @@
     },
     {
       "name": "opencomputer",
+      "capa": "2-proyectos",
       "repo": "https://github.com/diggerhq/opencomputer",
       "lens": "b",
       "status": "reference_only",
@@ -246,6 +268,7 @@
     },
     {
       "name": "mobile-agent-testers",
+      "capa": "2-proyectos",
       "repo": "https://github.com/pierridotite/mobile-agent-testers",
       "lens": "b",
       "status": "reference_only",
@@ -256,26 +279,29 @@
     },
     {
       "name": "freellmapi",
+      "capa": "3-experimentos",
       "repo": "https://github.com/tashfeenahmed/freellmapi",
       "lens": "b",
       "status": "reference_only",
       "verified": { "stars": 57683, "license": "MIT", "created": "2026-04-21", "last_push": "2026-11-24", "checked_at": "2026-11-24" },
       "summary": "No se usa como router (no instalarlo ni correrlo): el valor real para el lab es su catalogo publico en freellmapi.co/models, que lista 87 proveedores y 1.313 endpoints gratuitos de LLM con limite de tasa, contexto y presupuesto de tokens de cada uno, actualizado dos veces al dia. Sirve como radar manual: de vez en cuando revisar esa pagina para detectar si algun proveedor nuevo ofrece un nivel gratuito generoso, y recien ahi decidir si vale la pena abrir cuenta ahi puntualmente.",
       "caution": "El router/servidor en si (Docker o instalador) exige dar de alta cuenta en cada proveedor que se quiera usar: no da acceso a los 87 de arranque. Es ademas 'personal experimentation only' segun su propio repo: los prompts salen a proveedores externos cuyas politicas de datos no se revisaron una por una (varios niveles gratuitos usan lo enviado para entrenar sus modelos). No corresponde instalarlo para el lab: alcanza con mirar el catalogo en la web.",
-      "promote_when": "no se promueve como herramienta para instalar. Revisitar la pagina del catalogo cada tanto (sin instalar nada) y, si aparece un proveedor con una cuota gratuita que valga la pena, anotarlo aparte (por ejemplo en models.json o una nota de knowledge/) con su limite real, para usarlo de forma manual y puntual, nunca con datos sensibles."
+      "promote_when": "no se promueve como herramienta para instalar. Revisitar la pagina del catalogo cada tanto (sin instalar nada) y, si aparece un proveedor con una cuota gratuita que valga la pena, anotarlo aparte (por ejemplo en 3-experimentos/modelos-locales/models.json o una nota de knowledge/) con su limite real, para usarlo de forma manual y puntual, nunca con datos sensibles."
     },
     {
       "name": "google-ax",
+      "capa": "2-proyectos",
       "repo": "https://github.com/google/ax",
       "lens": "b",
       "status": "reference_only",
       "verified": { "stars": 14900, "forks": 807, "license": "Apache-2.0", "language": "Go (no declarado en GitHub; hay go.mod y .golangci.yaml)", "latest_release": "v0.3.1 (marcada Latest); v0.4.0-rc.2 es pre-release y exige Agent Substrate v1.0.0", "checked_at": "2026-11-25" },
       "summary": "AX (Agent Executor): plano de control declarativo de Google para correr y escalar tareas de agentes en Kubernetes. Se declara un Task, un Workspace, un Model y un Gateway en YAML (api ax.io/v1alpha1); el controlador crea/suspende/reanuda/borra la tarea. NO es el entorno de ejecucion en si: corre arriba de Agent Substrate (ya registrado en esta lista), que es quien aisla, suspende y snapshotea cada agente. El propio README dice que los dos proyectos son 'ortogonales' entre si. Guarda estado en Postgres y usa locks de Redis. Tiene un modo local con un cluster Kind (`ax local start`) y una app de escritorio (AX Studio) para no depender de Google Cloud ni de GKE especificamente.",
-      "caution": "El propio README trae un aviso de advertencia: 'en desarrollo intenso, vamos a introducir cambios que rompen antes de una version estable'. La API sigue en v1alpha1. Aun en modo local hace falta un cluster Kubernetes (Kind), Postgres, Redis y Agent Substrate con su aislamiento (gVisor o microVM), que en Windows no llega al mismo nivel que en Linux: mismo limite ya anotado para apps/opensandbox y para la entrada agent-substrate de esta lista. Trae un ejemplo de integracion con Claude Code y con Antigravity (el runner de Google), y un parche de seguridad real en su historial (v0.2.0: saneo de un identificador de conversacion que permitia escapar del directorio de estado via '../', #312). Datos verificados por un subagente Haiku y confirmados por mi contra la pagina de GitHub (estrellas, forks, licencia) y la pagina de releases (version y notas); la API de GitHub devolvio limite excedido en ambos intentos, asi que no se confirmo la fecha exacta de creacion del repositorio.",
+      "caution": "El propio README trae un aviso de advertencia: 'en desarrollo intenso, vamos a introducir cambios que rompen antes de una version estable'. La API sigue en v1alpha1. Aun en modo local hace falta un cluster Kubernetes (Kind), Postgres, Redis y Agent Substrate con su aislamiento (gVisor o microVM), que en Windows no llega al mismo nivel que en Linux: mismo limite ya anotado para 2-proyectos/opensandbox y para la entrada agent-substrate de esta lista. Trae un ejemplo de integracion con Claude Code y con Antigravity (el runner de Google), y un parche de seguridad real en su historial (v0.2.0: saneo de un identificador de conversacion que permitia escapar del directorio de estado via '../', #312). Datos verificados por un subagente Haiku y confirmados por mi contra la pagina de GitHub (estrellas, forks, licencia) y la pagina de releases (version y notas); la API de GitHub devolvio limite excedido en ambos intentos, asi que no se confirmo la fecha exacta de creacion del repositorio.",
       "promote_when": "no se promueve para el lab: exige una plataforma de cluster que una sola maquina Windows no ofrece en condiciones reales (sandboxing fuerte incluido). Sirve como referencia de diseño: separar el plano de control (que tarea corre, su cuota de red y de modelo) del tiempo de ejecucion (donde y como se aisla cada agente) es un patron reutilizable al pensar herramientas propias de orquestacion, aunque se implementen mucho mas chico."
     },
     {
       "name": "smithdb",
+      "capa": "2-proyectos",
       "repo": "https://www.langchain.com/blog/introducing-smithdb",
       "lens": "both",
       "status": "reference_only",
@@ -286,6 +312,7 @@
     },
     {
       "name": "landingai-ade-classify",
+      "capa": "2-proyectos",
       "repo": "https://github.com/landing-ai/ade-python",
       "lens": "both",
       "status": "reference_only",

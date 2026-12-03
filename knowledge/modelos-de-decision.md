@@ -3,7 +3,7 @@
 - Tipo: criterio
 - Revisada: 2026-11-19
 - Estado: vigente
-- Relacionadas: `sandbox-para-agentes`, `contexto-en-agentes`, `rag-recuperacion-hibrida`, `servir-modelos-locales`, `tipos-de-modelos`; `models.json`: `JevK5`; `apps/llama-cpp`, `apps/pi`
+- Relacionadas: `sandbox-para-agentes`, `contexto-en-agentes`, `rag-recuperacion-hibrida`, `servir-modelos-locales`, `tipos-de-modelos`; `3-experimentos/modelos-locales/models.json`: `JevK5`; `3-experimentos/modelos-locales/llama-cpp`, `3-experimentos/arneses/pi`
 
 ## En una línea
 Un modelo de decisión no escribe una respuesta: lee un estado (texto, JSON o imágenes) y una pregunta cerrada declarada en código (sí o no, elegir entre opciones, un puntaje) y devuelve **la probabilidad de cada opción**, sin explicación. Sirve como pieza barata y repetible dentro de un agente, para decidir y no para conversar.
@@ -22,7 +22,7 @@ Un modelo de decisión no escribe una respuesta: lee un estado (texto, JSON o im
 8. **Compactar contexto:** puntuar cada trozo y descartar lo viejo en vez de resumirlo.
 9. **Evaluaciones:** reemplazar un juez LLM por una pregunta por criterio, más barata, con confianza.
 
-**Modelos abiertos que lo hacen (Hugging Face, 2026-11-19):** Jev, el modelo de TypeSafe, **no es abierto** (solo servicio alojado). La alternativa abierta e independiente más concreta es **JevK5** (Apache-2.0, base Qwen3.5-4B, también 2B y 9B), con versiones GGUF para llama.cpp (4B Q5_K_M: 3,07 GB; 9B Q5_K_M: 6,47 GB). Según su ficha, el 4B v0.3 acierta 0,784 en el nivel difícil de JevBench y 0,944 en el estándar, y lo cuantizado a Q8_0 da la misma respuesta que el modelo completo en 229 de 231 casos. Son cifras autoinformadas; detalle y pruebas pendientes en `models.json`.
+**Modelos abiertos que lo hacen (Hugging Face, 2026-11-19):** Jev, el modelo de TypeSafe, **no es abierto** (solo servicio alojado). La alternativa abierta e independiente más concreta es **JevK5** (Apache-2.0, base Qwen3.5-4B, también 2B y 9B), con versiones GGUF para llama.cpp (4B Q5_K_M: 3,07 GB; 9B Q5_K_M: 6,47 GB). Según su ficha, el 4B v0.3 acierta 0,784 en el nivel difícil de JevBench y 0,944 en el estándar, y lo cuantizado a Q8_0 da la misma respuesta que el modelo completo en 229 de 231 casos. Son cifras autoinformadas; detalle y pruebas pendientes en `3-experimentos/modelos-locales/models.json`.
 
 **Cómo funciona por dentro (ficha de JevK5):** la «lectura» es un softmax sobre los logits de las letras de respuesta en el siguiente token, dividido por una temperatura de calibración. No genera texto.
 

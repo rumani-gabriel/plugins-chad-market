@@ -16,13 +16,13 @@
   ],
   "steps": [
     {
-      "why": "Conecta OpenCode al servidor MCP remoto, sin clave (uso sin cuenta). Agregar a la clave 'mcp' de opencode.json el bloque 'keenable' (formato de blueprints/mcp/mcp-remote.json, sin el encabezado Authorization). Si un dia se usa una clave de API, ponerla en una variable de entorno y referenciarla con {env:KEENABLE_API_KEY}; nunca escrita en un archivo del repo",
+      "why": "Conecta OpenCode al servidor MCP remoto, sin clave (uso sin cuenta). Agregar a la clave 'mcp' de opencode.json el bloque 'keenable' (formato de 1-skills-plugins/blueprints/mcp/mcp-remote.json, sin el encabezado Authorization). Si un dia se usa una clave de API, ponerla en una variable de entorno y referenciarla con {env:KEENABLE_API_KEY}; nunca escrita en un archivo del repo",
       "edit_config": "{ \"mcp\": { \"keenable\": { \"type\": \"remote\", \"url\": \"https://api.keenable.ai/mcp\", \"enabled\": true } } }",
       "needs_human": true,
       "network": true
     },
     {
-      "why": "Alternativa para Pi (apps/pi): agrega el mismo servidor MCP remoto (HTTP streamable) y lo lista",
+      "why": "Alternativa para Pi (3-experimentos/arneses/pi): agrega el mismo servidor MCP remoto (HTTP streamable) y lo lista",
       "run_windows": "pi mcp add keenable --url https://api.keenable.ai/mcp; pi mcp list",
       "needs_human": true,
       "network": true

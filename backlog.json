@@ -1,6 +1,7 @@
 {
   "purpose": "Pendientes reales: herramientas que pasaron el primer filtro y hay que probar o revisar (idealmente en la maquina del lab) antes de promoverlas. Las referencias y los descartes viven en referencia.json.",
   "schema": 1,
+  "capa_values": {"1-skills-plugins": "skills, plugins o colecciones listas para que un agente las instale", "2-proyectos": "herramientas o servidores locales a los que un agente se conecta", "3-experimentos": "lab personal: modelos, voz, video, entrenamiento, apps de escritorio"},
   "status_values": {
     "ready_to_package": "sin bloqueos conocidos; falta solo el trabajo mecanico de empaquetarlo en plugins/ + catalog.json",
     "needs_review": "funciona, pero tiene un comportamiento puntual a revisar antes de instalarlo a diario",
@@ -10,6 +11,7 @@
   "entries": [
     {
       "name": "rtk",
+      "capa": "2-proyectos",
       "repo": "https://github.com/rtk-ai/rtk",
       "lens": "b",
       "status": "needs_review",
@@ -20,6 +22,7 @@
     },
     {
       "name": "okf-agent-memory",
+      "capa": "2-proyectos",
       "repo": "https://github.com/okf-memory/okf-agent-memory",
       "lens": "b",
       "status": "needs_review",
@@ -30,6 +33,7 @@
     },
     {
       "name": "omnigraph",
+      "capa": "2-proyectos",
       "repo": "https://github.com/ModernRelay/omnigraph",
       "lens": "b",
       "status": "needs_review",
@@ -40,6 +44,7 @@
     },
     {
       "name": "harness2",
+      "capa": "3-experimentos",
       "repo": "https://github.com/google-research/harness2",
       "lens": "b",
       "status": "needs_isolated_vm",
@@ -50,6 +55,7 @@
     },
     {
       "name": "vulnerator-ai",
+      "capa": "2-proyectos",
       "repo": "https://github.com/irraz/vulnerator-ai",
       "lens": "b",
       "status": "needs_audit",
@@ -60,6 +66,7 @@
     },
     {
       "name": "addyosmani-agent-skills",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/addyosmani/agent-skills",
       "lens": "b",
       "status": "needs_review",
@@ -70,6 +77,7 @@
     },
     {
       "name": "agent-beacon",
+      "capa": "2-proyectos",
       "repo": "https://github.com/Asymptote-Labs/agent-beacon",
       "lens": "b",
       "status": "needs_review",
@@ -80,6 +88,7 @@
     },
     {
       "name": "openduet",
+      "capa": "3-experimentos",
       "repo": "https://github.com/CopilotKit/OpenDuet",
       "lens": "b",
       "status": "needs_review",
@@ -90,6 +99,7 @@
     },
     {
       "name": "open-ontologies",
+      "capa": "2-proyectos",
       "repo": "https://github.com/fabio-rovai/open-ontologies",
       "lens": "b",
       "status": "needs_review",
@@ -100,6 +110,7 @@
     },
     {
       "name": "freetoken",
+      "capa": "3-experimentos",
       "repo": "https://github.com/FlashML-org/FreeToken",
       "lens": "b",
       "status": "needs_review",
@@ -110,6 +121,7 @@
     },
     {
       "name": "context-mode",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/mksglu/context-mode",
       "lens": "b",
       "status": "needs_review",
@@ -120,6 +132,7 @@
     },
     {
       "name": "llm-wiki",
+      "capa": "3-experimentos",
       "repo": "https://github.com/nashsu/llm_wiki",
       "lens": "b",
       "status": "needs_review",
@@ -130,16 +143,18 @@
     },
     {
       "name": "qvac",
+      "capa": "3-experimentos",
       "repo": "https://github.com/tetherto/qvac",
       "lens": "b",
       "status": "needs_review",
       "verified": { "stars": 744, "license": "Apache-2.0", "language": "TypeScript", "checked_at": "2026-11-02" },
       "summary": "SDK de Tether para IA local que junta en una sola interfaz tareas como chat con modelos GGUF, embeddings y RAG, voz a texto, texto a voz, traduccion, OCR, vision y generacion de imagenes; el post dice que corre en Windows, macOS, Linux, iOS y Android, sin claves de API una vez bajados los modelos.",
-      "caution": "El post que lo difundio es patrocinado por QVAC (lo dice al final): las cifras de sus modelos propios (MedPsy-4B, AfriSLM) son marketing del vendedor, no verificadas. No se verifico si usa la GPU NVIDIA en Windows ni que formatos acepta para voz. Se solapa con voicestudio y con los modelos de Liquid AI de models.json.",
+      "caution": "El post que lo difundio es patrocinado por QVAC (lo dice al final): las cifras de sus modelos propios (MedPsy-4B, AfriSLM) son marketing del vendedor, no verificadas. No se verifico si usa la GPU NVIDIA en Windows ni que formatos acepta para voz. Se solapa con voicestudio y con los modelos de Liquid AI de 3-experimentos/modelos-locales/models.json.",
       "promote_when": "leer su documentacion sobre Windows y GPU NVIDIA y compararlo con voicestudio para voz; solo vale la pena si cubre algo que esos no cubren (por ejemplo un solo SDK para varias tareas)."
     },
     {
       "name": "floorplan",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/haydenschmitty/floorplan",
       "lens": "b",
       "status": "needs_review",
@@ -158,6 +173,7 @@
     },
     {
       "name": "voicebox",
+      "capa": "3-experimentos",
       "repo": "https://github.com/jamiepine/voicebox",
       "lens": "b",
       "status": "needs_review",
@@ -174,10 +190,11 @@
       },
       "summary": "Estudio de voz local en una app de escritorio (Tauri): clonado de voz con 8 motores TTS (Qwen3-TTS, Chatterbox, Kokoro, LuxTTS y otros, 23 idiomas), dictado con tecla global y Whisper, un LLM Qwen3 local (0.6B, 1.7B o 4B) y un servidor MCP en http://127.0.0.1:17493/mcp con la herramienta voicebox_speak, mas REST (/speak, /transcribe, /generate). En Windows usa CUDA y baja el binario CUDA desde la propia app. Cubre las dos mitades de la voz de Jarvis (escuchar y hablar) con licencia MIT.",
       "caution": "Las cifras del post (primer repo en tendencia, 2,6 M de descargas) no las verifique; lo verificado son 60.433 estrellas y MIT. La ultima release en GitHub es la v0.5.0 (abril) pero el CHANGELOG ya lista la 0.6.0 (2026-10-04), que renombra las herramientas MCP de voicebox.speak a voicebox_speak: hay que confirmar que version baja el instalador de su web antes de fijar un pin y un sha256. Un comentario del post dice que se cuelga seguido: sin evidencia propia. Comparte VRAM con el modelo de lenguaje del agente (TTS + Whisper + el Qwen3 empaquetado, aunque tiene descarga por modelo). Agregaron un motor OmniVoice con pesos no comerciales; usar los motores Apache-2.0. El dictado con tecla global es para una persona, no una escucha continua del agente. Clonar voces de terceros sin consentimiento: solo voces propias. No se probo que OpenCode se conecte a su MCP.",
-      "promote_when": "en la PC del lab: instalar desde su sitio oficial, confirmar version y sha256, medir VRAM con Qwen3-30B-A3B en llama.cpp y los motores Qwen3-TTS 0.6B o Kokoro, probar voicebox_speak desde OpenCode como MCP remoto, y compararlo con voicestudio (AGPL, pesos CC-BY-NC). Si anda y le gana por licencia o VRAM, escribir apps/voicebox con recetas Windows."
+      "promote_when": "en la PC del lab: instalar desde su sitio oficial, confirmar version y sha256, medir VRAM con Qwen3-30B-A3B en llama.cpp y los motores Qwen3-TTS 0.6B o Kokoro, probar voicebox_speak desde OpenCode como MCP remoto, y compararlo con voicestudio (AGPL, pesos CC-BY-NC). Si anda y le gana por licencia o VRAM, escribir 3-experimentos/voz/voicebox con recetas Windows."
     },
     {
       "name": "txtai",
+      "capa": "2-proyectos",
       "repo": "https://github.com/neuml/txtai",
       "lens": "b",
       "status": "needs_review",
@@ -194,10 +211,11 @@
       },
       "summary": "Libreria y servidor Python con una base de embeddings que junta indices densos y dispersos, grafo y SQL en un solo almacen, local y sin servicios remotos. Su API web puede exponer un endpoint /mcp (via FastApiMCP) con los endpoints habilitados como herramientas. Soporta llama.cpp y Hugging Face como modelos, agentes sobre smolagents y archivos agents.md y skill.md. Para el lab seria la memoria o el indice de busqueda local que el agente consulta en vez de releer archivos.",
       "caution": "Es un framework general, no una herramienta lista para el agente: hay que escribir la configuracion (que carpeta indexar, que modelo de embeddings, que endpoints exponer). Todos los endpoints habilitados pasan a ser herramientas MCP: con un Qwen local chico conviene exponer solo search. Un comentario del post pregunta por trazabilidad de que indice respondio y por escala; sin respuesta. Baja modelos de Hugging Face la primera vez (la VRAM la comparte con el modelo del agente: probar embeddings en CPU). Se solapa con cocoindex (indexado incremental) y fast-grep. Las cifras del post son descriptivas, no hay benchmarks de ahorro de tokens.",
-      "promote_when": "armar una prueba minima en la PC del lab: pip install txtai==9.14.0 en un venv, indexar una carpeta chica (por ejemplo el propio repo) con un modelo de embeddings chico en CPU, levantar la API con mcp activado y solo el endpoint search, conectarla a OpenCode y comparar tokens y aciertos contra que el agente lea archivos con grep. Si gana, escribir apps/txtai con esa configuracion."
+      "promote_when": "armar una prueba minima en la PC del lab: pip install txtai==9.14.0 en un venv, indexar una carpeta chica (por ejemplo el propio repo) con un modelo de embeddings chico en CPU, levantar la API con mcp activado y solo el endpoint search, conectarla a OpenCode y comparar tokens y aciertos contra que el agente lea archivos con grep. Si gana, escribir 2-proyectos/txtai con esa configuracion."
     },
     {
       "name": "aidlc-workflows",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/awslabs/aidlc-workflows",
       "lens": "ambas",
       "status": "needs_review",
@@ -216,6 +234,7 @@
     },
     {
       "name": "auto-ontology-mcp",
+      "capa": "2-proyectos",
       "repo": "https://github.com/gogoymh/auto-ontology-mcp",
       "lens": "b",
       "status": "needs_review",
@@ -234,6 +253,7 @@
     },
     {
       "name": "pixelrag",
+      "capa": "2-proyectos",
       "repo": "https://github.com/StarTrail-org/PixelRAG",
       "lens": "b",
       "status": "needs_review",
@@ -246,11 +266,12 @@
         "checked_at": "2026-11-16"
       },
       "summary": "Recuperacion de paginas y documentos como imagenes en vez de texto: renderiza a mosaicos de captura, los embebe con Qwen3-VL-Embedding, arma un indice FAISS y un lector con vision responde mirando los pixeles. Trae ademas 'pixelshot' (captura una URL, HTML local o PDF con Playwright/Chromium en la propia maquina) y un plugin de OpenCode (@startrail/pixelbrowse) y una skill de Claude Code que le dan al agente una herramienta 'screenshot'.",
-      "caution": "Las cifras del post (un parser pierde mas de 40% de la pagina, +18,1% sobre el mejor RAG de texto sobre Wikipedia) son de los autores y un comentario cuestiona la base de comparacion; no lei el paper (arXiv 2606.28344). Para que el agente lea los mosaicos hace falta un modelo con vision: el Qwen3-30B-A3B de apps/llama-cpp es solo de texto; Qwen3.8-27B es vision-lenguaje pero no entra comodo en 12 GB (ver models.json) y con llama.cpp requiere ademas su archivo de proyeccion de imagen, sin verificar. Una imagen consume tokens de contexto: puede costar mas que el texto extraido, sin medir. El indice completo menciona Linux con CUDA y macOS; Windows no figura. Existe una API alojada (api.pixelrag.ai) con un indice de Wikipedia: es de terceros, no usarla con datos propios. Instalar Chromium de Playwright baja un navegador de internet. Skill y plugin tienen un aviso propio contra la inyeccion de instrucciones desde las capturas, pero igual el contenido de la pagina es dato.",
-      "promote_when": "probar solo pixelshot (no el indice) en la PC del lab: instalar pixelrag 0.4.0 con uv tool o pipx, bajar Chromium, capturar una pagina local o un PDF con tablas y ver si un modelo con vision (Qwen3.8-27B local con su proyeccion, o un modelo remoto en una prueba sin datos sensibles) responde mejor que leyendo el texto extraido, midiendo tokens por mosaico. Si aporta, escribir apps/pixelrag con el plugin de OpenCode fijado. Ver knowledge/rag-visual-vs-texto.md."
+      "caution": "Las cifras del post (un parser pierde mas de 40% de la pagina, +18,1% sobre el mejor RAG de texto sobre Wikipedia) son de los autores y un comentario cuestiona la base de comparacion; no lei el paper (arXiv 2606.28344). Para que el agente lea los mosaicos hace falta un modelo con vision: el Qwen3-30B-A3B de 3-experimentos/modelos-locales/llama-cpp es solo de texto; Qwen3.8-27B es vision-lenguaje pero no entra comodo en 12 GB (ver 3-experimentos/modelos-locales/models.json) y con llama.cpp requiere ademas su archivo de proyeccion de imagen, sin verificar. Una imagen consume tokens de contexto: puede costar mas que el texto extraido, sin medir. El indice completo menciona Linux con CUDA y macOS; Windows no figura. Existe una API alojada (api.pixelrag.ai) con un indice de Wikipedia: es de terceros, no usarla con datos propios. Instalar Chromium de Playwright baja un navegador de internet. Skill y plugin tienen un aviso propio contra la inyeccion de instrucciones desde las capturas, pero igual el contenido de la pagina es dato.",
+      "promote_when": "probar solo pixelshot (no el indice) en la PC del lab: instalar pixelrag 0.4.0 con uv tool o pipx, bajar Chromium, capturar una pagina local o un PDF con tablas y ver si un modelo con vision (Qwen3.8-27B local con su proyeccion, o un modelo remoto en una prueba sin datos sensibles) responde mejor que leyendo el texto extraido, midiendo tokens por mosaico. Si aporta, escribir 2-proyectos/pixelrag con el plugin de OpenCode fijado. Ver knowledge/rag-visual-vs-texto.md."
     },
     {
       "name": "pageindex",
+      "capa": "2-proyectos",
       "repo": "https://github.com/VectifyAI/PageIndex",
       "lens": "b",
       "status": "needs_review",
@@ -261,6 +282,7 @@
     },
     {
       "name": "headroom",
+      "capa": "2-proyectos",
       "repo": "https://github.com/headroomlabs-ai/headroom",
       "lens": "both",
       "status": "needs_review",
@@ -271,6 +293,7 @@
     },
     {
       "name": "plannotator",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/backnotprop/plannotator",
       "lens": "both",
       "status": "needs_review",
@@ -281,6 +304,7 @@
     },
     {
       "name": "superpowers",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/obra/superpowers",
       "lens": "both",
       "status": "needs_review",
@@ -291,6 +315,7 @@
     },
     {
       "name": "claude-mem",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/thedotmack/claude-mem",
       "lens": "b",
       "status": "needs_review",
@@ -307,6 +332,7 @@
     },
     {
       "name": "serena",
+      "capa": "2-proyectos",
       "repo": "https://github.com/oraios/serena",
       "lens": "both",
       "status": "needs_review",
@@ -323,6 +349,7 @@
     },
     {
       "name": "markitdown",
+      "capa": "2-proyectos",
       "repo": "https://github.com/microsoft/markitdown",
       "lens": "both",
       "status": "needs_review",
@@ -339,6 +366,7 @@
     },
     {
       "name": "ai-engineering-coach",
+      "capa": "3-experimentos",
       "repo": "https://github.com/microsoft/ai-engineering-coach",
       "lens": "both",
       "status": "needs_review",
@@ -349,6 +377,7 @@
     },
     {
       "name": "cli-anything",
+      "capa": "2-proyectos",
       "repo": "https://github.com/HKUDS/CLI-Anything",
       "lens": "b",
       "status": "needs_review",
@@ -359,26 +388,29 @@
     },
     {
       "name": "slopus",
+      "capa": "3-experimentos",
       "repo": "https://github.com/bitti-ai/slopus",
       "lens": "b",
       "status": "needs_review",
       "verified": { "stars": 267, "forks": 44, "license": "GPL-3.0", "language": "TypeScript (Tauri 2, Rust y React)", "version": "v0.4.2 (2026-11-12)", "created": "2026-09-05", "checked_at": "2026-11-24" },
       "summary": "Espacio de trabajo de escritorio (Windows x64 y Linux) para crear imagenes, videos y musica con IA local y editarlos en una linea de tiempo: videos organizados en escenas y tomas (cuatro tomas por escena), imagenes en lotes de hasta 100 con edicion por zona, musica con letra y estilo, referencias reutilizables, linea de tiempo con cortes, transiciones y efectos de GPU, y exportacion a MP4, JPG, PNG, WAV, MP3 y FLAC. Trae un panel de agente que acepta Claude Code, Codex, OpenRouter o un modelo local compatible con OpenAI (por ejemplo llama-server). La generacion corre en un motor propio (SlopFab) sin Python.",
       "caution": "ALFA, de 11 semanas y 267 estrellas: muy nuevo y con pocos ojos encima. La generacion local pide GPU compatible con 16 GB o mas de VRAM recomendados (dos de los modelos de imagen exigen CUDA): con los 12 GB de la RTX 3060 no esta verificado que entre, y dos lectores del post preguntaron lo mismo sin respuesta. Licencia GPL-3.0 para la aplicacion, pero los pesos de los modelos tienen licencias aparte y varias son de uso no comercial (Fibo 2.0 y YuE2 con CC BY-NC 4.0; los pesos de MiniMax H3 bajo su propio acuerdo comunitario; MiniMax Music3 es Apache-2.0): revisar antes de usar lo generado en algo que se venda. El agente manda sus pedidos al proveedor elegido (si es Claude Code, Codex u OpenRouter, el contenido del proyecto sale de la maquina); con un llama-server local no sale, pero el agente 'inspecciona fotogramas', lo que pediria un modelo con vision. Los modelos se descargan de la red; los trabajadores de red local abren los puertos TCP 47321 y UDP 5353 en el cortafuegos. Se instala con un ZIP portatil de unos 16 MB para Windows. No reviso el codigo ni lo ejecute.",
-      "promote_when": "probarlo en el lab tras bajar el ZIP portatil: ver si la 3060 de 12 GB genera algun video e imagen con los modelos mas chicos y a que velocidad; conectar el panel de agente a llama-server local con un modelo con vision (apps/llama-cpp, SmolVLM2 o Qwen3.8-27B en models.json) y comprobar si planifica escenas. Compararlo con apps/concat (editor con 45 herramientas MCP) para decidir cual sirve mejor al editor de video con agente."
+      "promote_when": "probarlo en el lab tras bajar el ZIP portatil: ver si la 3060 de 12 GB genera algun video e imagen con los modelos mas chicos y a que velocidad; conectar el panel de agente a llama-server local con un modelo con vision (3-experimentos/modelos-locales/llama-cpp, SmolVLM2 o Qwen3.8-27B en 3-experimentos/modelos-locales/models.json) y comprobar si planifica escenas. Compararlo con 3-experimentos/video/concat (editor con 45 herramientas MCP) para decidir cual sirve mejor al editor de video con agente."
     },
     {
       "name": "leanrea",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/aicodeking/leanrea",
       "lens": "b",
       "status": "needs_review",
       "verified": { "stars": 4456, "license": "MIT", "language": "Markdown (un skill)", "created": "2026-10-17", "checked_at": "2026-11-24" },
-      "summary": "Un solo archivo SKILL.md de 8 KB que hace lo que REA (apps/rea, ingenieria inversa) pero sin servidor MCP: en vez de 207 herramientas intermedias le dice al agente que comando usar para cada tipo de objetivo (asar, otool, nm, go version -m, jadx, Ghidra, tshark, binwalk, sqlite3), le da comandos de reconocimiento listos y las trampas conocidas, y el agente corre las herramientas reales con Bash. Reglas: trabajar sobre una copia, rutear por magic bytes, cortar archivos minificados, marcar cada afirmacion como vista, inferida o desconocida.",
+      "summary": "Un solo archivo SKILL.md de 8 KB que hace lo que REA (2-proyectos/rea, ingenieria inversa) pero sin servidor MCP: en vez de 207 herramientas intermedias le dice al agente que comando usar para cada tipo de objetivo (asar, otool, nm, go version -m, jadx, Ghidra, tshark, binwalk, sqlite3), le da comandos de reconocimiento listos y las trampas conocidas, y el agente corre las herramientas reales con Bash. Reglas: trabajar sobre una copia, rutear por magic bytes, cortar archivos minificados, marcar cada afirmacion como vista, inferida o desconocida.",
       "caution": "TODAS las cifras son del autor, no verificadas: con REA 6.5.0 contra leanrea, 4 tareas por 3 repeticiones por 3 brazos, con Claude Code sin interfaz y Sonnet 5.5 en macOS arm64: 388 s contra 627 s, 2,40 M de tokens contra 5,93 M, 74/75 contra 75/75 de acierto; y 'responder OK' con todas las herramientas de REA cargadas costaria 400,7 mil tokens contra 34,5 mil. Las propias salvedades del autor: 3 repeticiones, un modelo, una maquina, REA probado en su mejor caso (con carga de herramientas bajo demanda), Ghidra y jadx no estaban instalados, y el modelo solo ya es bueno en esto (la ganancia contra no usar skill es menor: 19 % de tiempo, 32 % de pasos). La prueba necesita macOS con la aplicacion objetivo; en Windows no esta verificado (menciona ELF y PE, no probe). Un skill que dice que herramientas correr sigue siendo ejecutar herramientas de ingenieria inversa: solo sobre software propio o con permiso explicito, como pide REA.",
-      "promote_when": "es el candidato mas barato en contexto frente a apps/rea: instalar el skill (npx skills add aicodeking/leanrea, o copiar SKILL.md a mano) en OpenCode y repetir 2 o 3 tareas de apps/rea con y sin el, midiendo tokens totales y pasos con un Qwen local. Si el resultado se sostiene, agregarlo como alternativa documentada en apps/rea."
+      "promote_when": "es el candidato mas barato en contexto frente a 2-proyectos/rea: instalar el skill (npx skills add aicodeking/leanrea, o copiar SKILL.md a mano) en OpenCode y repetir 2 o 3 tareas de 2-proyectos/rea con y sin el, midiendo tokens totales y pasos con un Qwen local. Si el resultado se sostiene, agregarlo como alternativa documentada en 2-proyectos/rea."
     },
     {
       "name": "owasp-agentic-ai-goat",
+      "capa": "3-experimentos",
       "repo": "https://github.com/OWASP/OWASP-Agentic-AI-Goat",
       "lens": "b",
       "status": "needs_review",
@@ -389,6 +421,7 @@
     },
     {
       "name": "damn-vulnerable-mcp-server",
+      "capa": "3-experimentos",
       "repo": "https://github.com/harishsg993010/damn-vulnerable-MCP-server",
       "lens": "b",
       "status": "needs_review",
@@ -399,6 +432,7 @@
     },
     {
       "name": "switch",
+      "capa": "2-proyectos",
       "repo": "https://github.com/sandbox-quantum/switch",
       "lens": "both",
       "status": "needs_review",
@@ -409,36 +443,40 @@
     },
     {
       "name": "trafilatura",
+      "capa": "2-proyectos",
       "repo": "https://github.com/adbar/trafilatura",
       "lens": "both",
       "status": "needs_review",
       "verified": { "stars": 7230, "forks": 522, "license": "Apache-2.0", "language": "Python", "created": "2019-04-08", "last_push": "2026-11-27", "version": "2.4.0 (23 nov)", "checked_at": "2026-11-27" },
       "summary": "Paquete de Python y CLI para descubrir y extraer contenido web: lee sitemaps y feeds, descarga, y extrae el texto principal, metadatos (titulo, autor, fecha, sitio, idioma) y comentarios de un HTML, descartando cabeceras/pies/boilerplate. Extractor propio basado en reglas, con readability y jusText como respaldo. Exporta a TXT, Markdown, CSV, JSON, HTML, XML y XML-TEI. Sin base de datos. 7 anios en desarrollo activo (2019), citado en un paper de ACL con DOI propio. Lo usan proyectos de HuggingFace (DataTrove), NVIDIA (NeMo Curator), Microsoft Research, el Allen Institute for AI y el Internet Archive, segun el propio README.",
       "caution": "Verificado con PyPI stats (pypistats.org, 2026-11-27): 17.527.628 descargas en el ultimo mes, cerca del '18 millones/mes (~7 por segundo)' que decia el post; coincide razonablemente. El README no da cifras de benchmark en el texto (solo nombra estudios: Lejeune & Barbaresi 2020, Bevendorff et al. 2023 por ROUGE-LSum), hay que entrar a los links para ver los numeros. No especifica version minima de Python ni requisitos de hardware en el cuerpo del README (remite a la documentacion). Licencia GPLv3+ hasta v1.8.0, Apache-2.0 desde entonces: si se usa una version vieja, es GPL.",
-      "promote_when": "probarlo en el lab contra 10 paginas reales que el agente necesite leer (documentacion, posts de este mismo flujo de evaluacion de links): comparar tokens de extract(url) contra pasarle el HTML crudo o el resumen de WebFetch, y ver si pierde datos que si estaban en la pagina original. Si ahorra tokens de forma consistente, es candidato a receta propia en apps/ (instalacion con pip, sin servicio externo, a diferencia de apps/keenable-search) y a complementar la nota busqueda-web-para-agentes."
+      "promote_when": "probarlo en el lab contra 10 paginas reales que el agente necesite leer (documentacion, posts de este mismo flujo de evaluacion de links): comparar tokens de extract(url) contra pasarle el HTML crudo o el resumen de WebFetch, y ver si pierde datos que si estaban en la pagina original. Si ahorra tokens de forma consistente, es candidato a receta propia en 2-proyectos/ (instalacion con pip, sin servicio externo, a diferencia de 2-proyectos/keenable-search) y a complementar la nota busqueda-web-para-agentes."
     },
     {
       "name": "magnitude",
+      "capa": "3-experimentos",
       "repo": "https://github.com/magnitudedev/magnitude",
       "lens": "b",
       "status": "needs_review",
       "verified": { "stars": 9073, "forks": 669, "license": "Apache-2.0", "language": "Rust", "created": "2026-06-12", "last_push": "2026-11-27", "checked_at": "2026-11-27" },
-      "summary": "Motor de inferencia local que reparte un modelo entre GPU, RAM y SSD para que corra en una PC comun, sin necesitar que el modelo entero entre en la VRAM. Afina los kernels automaticamente para el chip propio al bajar un modelo, empareja cada modelo con su mejor 'drafter' de decodificacion especulativa, y predice y precarga los expertos de un MoE desde SSD a RAM a VRAM antes de que la GPU los necesite. Corre en Windows, macOS y Linux (instalador nativo o solo CLI), con NVIDIA, AMD, Intel, Apple Silicon o CPU puro. Usa modelos GGUF de Hugging Face de las familias mas populares (incluidos MoE dispersos), los mismos formatos que ya se usan en apps/llama-cpp. Se conecta con un clic a Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi y Cline (los arneses del lab entre ellos), y por API compatible con OpenAI a cualquier otro.",
+      "summary": "Motor de inferencia local que reparte un modelo entre GPU, RAM y SSD para que corra en una PC comun, sin necesitar que el modelo entero entre en la VRAM. Afina los kernels automaticamente para el chip propio al bajar un modelo, empareja cada modelo con su mejor 'drafter' de decodificacion especulativa, y predice y precarga los expertos de un MoE desde SSD a RAM a VRAM antes de que la GPU los necesite. Corre en Windows, macOS y Linux (instalador nativo o solo CLI), con NVIDIA, AMD, Intel, Apple Silicon o CPU puro. Usa modelos GGUF de Hugging Face de las familias mas populares (incluidos MoE dispersos), los mismos formatos que ya se usan en 3-experimentos/modelos-locales/llama-cpp. Se conecta con un clic a Pi, OpenCode, Hermes, OpenClaw, Codex, Claude Code, Oh My Pi y Cline (los arneses del lab entre ellos), y por API compatible con OpenAI a cualquier otro.",
       "caution": "Proyecto de 5 meses y medio (creado 2026-06-12) con 9.073 estrellas: crecimiento rapido, poco tiempo de maduracion. 'Mas del doble de rapido que Ollama' es la comparacion que trae el propio README, con un enlace a su pagina de benchmarks (no verificado en texto, son graficos); NO hay comparacion directa contra llama.cpp (lo que ya usa el lab), aunque describe un mecanismo parecido y mas automatico que el --cpu-moe manual de la receta actual. No declara version ni estado alpha/beta en el README. No especifica RAM minima ni espacio en disco; recomienda un NVMe rapido (PCIe 5.0) para lo que se derrama a disco. Datos verificados por mi contra la API de GitHub y el README completo (bajado con curl); no se instalo ni se corrio.",
-      "promote_when": "instalarlo en el lab (instalador nativo de Windows) y correr el mismo modelo MoE que ya esta en models.json (por ejemplo Qwen3-Coder-Next o Qwen3.6-35B-A3B) contra la receta actual de apps/llama-cpp con --cpu-moe: medir tokens por segundo, uso de RAM/VRAM y latencia del primer token en las mismas tareas. Probar la conexion de un clic con Pi u OpenCode. Si gana de forma consistente, es candidato a reemplazar o complementar apps/llama-cpp como forma de servir MoE grandes en el lab."
+      "promote_when": "instalarlo en el lab (instalador nativo de Windows) y correr el mismo modelo MoE que ya esta en 3-experimentos/modelos-locales/models.json (por ejemplo Qwen3-Coder-Next o Qwen3.6-35B-A3B) contra la receta actual de 3-experimentos/modelos-locales/llama-cpp con --cpu-moe: medir tokens por segundo, uso de RAM/VRAM y latencia del primer token en las mismas tareas. Probar la conexion de un clic con Pi u OpenCode. Si gana de forma consistente, es candidato a reemplazar o complementar 3-experimentos/modelos-locales/llama-cpp como forma de servir MoE grandes en el lab."
     },
     {
       "name": "orkas",
+      "capa": "3-experimentos",
       "repo": "https://github.com/Orkas-AI/Orkas",
       "lens": "both",
       "status": "needs_review",
       "verified": { "stars": 8000, "forks": 519, "license": "MIT", "language": "JavaScript", "created": "2026-04-29", "last_push": "2026-11-27", "checked_at": "2026-11-27" },
       "summary": "App de escritorio (open source, MIT) multi-agente: un 'Commander' recibe un objetivo, lo parte en tareas y reparte el trabajo entre 16 agentes especialistas propios (investigacion, redaccion, video/voz/imagen via sub-repos VideoStudio/VoiceStudio/ImageStudio, SEO, analisis de stock, sitios web, Office, e-commerce) y agentes CLI externos que ya se tengan instalados (Claude Code, Codex, OpenCode, OpenClaw, Hermes-Agent), corriendo como subprocesos locales. Proyectos con memoria y archivos persistentes entre conversaciones, tareas con avance automatico, automatizaciones programadas, conectores (Gmail, Slack, Notion, etc.) y apps locales generadas a pedido. Pide confirmacion antes de enviar, publicar o borrar, por defecto. README tambien en espanol (README.es.md y README.es-419.md).",
       "caution": "Se puede correr SIN clave de API para empezar: trae 500 creditos gratis para un modelo propio integrado (verificado en el README, coincide con lo que decia el post); con clave propia soporta Claude, OpenAI, Gemini, DeepSeek, Kimi, GLM, Qwen, MiniMax y Doubao, o un endpoint local compatible con OpenAI. La version empaquetada (macOS 12+/Windows 10+) exige iniciar sesion; en Linux (glibc 2.34+, sin Alpine/musl) solo corre desde codigo fuente, sin instalador. La primera ejecucion desde fuente baja varios recursos (modelo de embeddings ~95 MB, FFmpeg, whisper.cpp, modelos de voz). Sin hardware minimo declarado (CPU/RAM/GPU/disco) en el README. El post decia 9.555 estrellas; verificado en vivo (API y pagina de GitHub) son 8.000: la cifra del post ya estaba desactualizada o exagerada al momento de publicarse. Sincronizacion en la nube, proyectos compartidos y publicar una app como pagina web publica son solo de la version empaquetada/paga, no del codigo abierto. Un comentario del post cuestiona el costo en tokens de coordinar 16 agentes y pide pruebas ('Prove me wrong'), sin responder con datos.",
-      "promote_when": "probarlo en el lab desde codigo fuente en Windows, conectado a un endpoint local compatible con OpenAI (llama-server) en vez del modelo integrado o una clave paga, y ver si el Commander logra delegar una tarea chica a un agente OpenCode como 'companero' sin perder contexto entre pasos. Comparar el costo en tokens de coordinar varios agentes contra resolver la misma tarea con un agente solo, como pide el comentario del post. Orkas-VideoStudio (sub-repo propio) es ademas un segundo dato para la linea de editor de video con agente, junto a apps/concat y el backlog de slopus."
+      "promote_when": "probarlo en el lab desde codigo fuente en Windows, conectado a un endpoint local compatible con OpenAI (llama-server) en vez del modelo integrado o una clave paga, y ver si el Commander logra delegar una tarea chica a un agente OpenCode como 'companero' sin perder contexto entre pasos. Comparar el costo en tokens de coordinar varios agentes contra resolver la misma tarea con un agente solo, como pide el comentario del post. Orkas-VideoStudio (sub-repo propio) es ademas un segundo dato para la linea de editor de video con agente, junto a 3-experimentos/video/concat y el backlog de slopus."
     },
     {
       "name": "100x-engineer-skill",
+      "capa": "1-skills-plugins",
       "repo": "https://github.com/DeadInternetStudios/100x-engineer-skill",
       "lens": "both",
       "status": "needs_review",
@@ -449,6 +487,7 @@
     },
     {
       "name": "rag-anything",
+      "capa": "2-proyectos",
       "repo": "https://github.com/HKUDS/RAG-Anything",
       "lens": "both",
       "status": "needs_review",

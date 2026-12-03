@@ -7,18 +7,18 @@
   },
   "version_pin": "v0.1.918-beta (release del 2026-11-16, instalador de Windows de 22 MB). El proyecto publica versiones casi a diario: el hash de abajo es solo de ESTE tag",
   "target_environment": "Windows 10/11 x64 con NVIDIA RTX 3060 de 12 GB (capacidad de calculo 8.6; Unsloth pide 7.0 o mas), 64 GB de RAM. Windows nativo esta soportado, sin WSL (documentacion de Unsloth, requisitos).",
-  "purpose": "Afinar (fine-tuning) un modelo local denso de 8 a 14 B con LoRA o QLoRA para una tarea propia y repetida, compararlo con el modelo base y exportarlo a GGUF para servirlo con apps/llama-cpp. Es la herramienta real para 'entrenar mis modelos locales'; MiniMind no lo es (ver knowledge/afinar-modelos-locales.md).",
+  "purpose": "Afinar (fine-tuning) un modelo local denso de 8 a 14 B con LoRA o QLoRA para una tarea propia y repetida, compararlo con el modelo base y exportarlo a GGUF para servirlo con 3-experimentos/modelos-locales/llama-cpp. Es la herramienta real para 'entrenar mis modelos locales'; MiniMind no lo es (ver knowledge/afinar-modelos-locales.md).",
   "when_to_use": "Leer primero knowledge/afinar-modelos-locales.md: afinar solo si el modelo falla siempre igual en una tarea repetida, hay cientos de ejemplos buenos propios y existe un conjunto aparte para medir. Para que el modelo 'sepa mas', usar recuperacion de datos, no afinado.",
   "limits": {
     "entra": "Modelos densos: Qwen3.5-9B (9.65 B), Qwen3-8B, Qwen3-14B (QLoRA de 4 bits: minimos publicados de 6 GB para 8B y 8.5 GB para 14B; el contexto largo y los lotes grandes piden mas) y Qwen3-4B.",
-    "no_entra": "Los MoE grandes (Qwen3-30B-A3B de apps/llama-cpp, Qwen3.6-35B-A3B, Qwen3-Coder-Next): un articulo de terceros cita ~74 GB para el 35B, sin confirmar en la fuente oficial. Tampoco un denso de 27 B (22 GB minimos de QLoRA).",
+    "no_entra": "Los MoE grandes (Qwen3-30B-A3B de 3-experimentos/modelos-locales/llama-cpp, Qwen3.6-35B-A3B, Qwen3-Coder-Next): un articulo de terceros cita ~74 GB para el 35B, sin confirmar en la fuente oficial. Tampoco un denso de 27 B (22 GB minimos de QLoRA).",
     "expectativa": "Un modelo afinado de 8 a 14 B aprende formato, estilo y patrones de tu trabajo; no alcanza el razonamiento general de Sonnet u Opus."
   },
   "prereqs": [
     "Windows 10/11 x64, controlador NVIDIA al dia (nvidia-smi)",
     "Espacio en disco para modelos base y exportaciones (decenas de GB; no medido)",
     "Acceso a github.com y a huggingface.co para bajar el instalador y los modelos base",
-    "Apagar el servidor de apps/llama-cpp y cualquier otro proceso que use VRAM antes de entrenar: la VRAM es de uno u otro",
+    "Apagar el servidor de 3-experimentos/modelos-locales/llama-cpp y cualquier otro proceso que use VRAM antes de entrenar: la VRAM es de uno u otro",
     "Un conjunto de datos propio (cientos de ejemplos revisados a mano) y 20 ejemplos de evaluacion APARTE del entrenamiento (ver knowledge/afinar-modelos-locales.md)",
     "Sin datos sensibles de ninguna organizacion ni de terceros en el conjunto de datos"
   ],
@@ -30,7 +30,7 @@
       "network": false
     },
     {
-      "why": "Mide la base ANTES de entrenar: correr las 20 tareas de evaluacion con el modelo actual (apps/llama-cpp) y anotar cuantas resuelve. Sin este numero no se puede saber si el afinado mejoro",
+      "why": "Mide la base ANTES de entrenar: correr las 20 tareas de evaluacion con el modelo actual (3-experimentos/modelos-locales/llama-cpp) y anotar cuantas resuelve. Sin este numero no se puede saber si el afinado mejoro",
       "needs_human": true,
       "network": false
     },
@@ -68,7 +68,7 @@
       "network": false
     },
     {
-      "why": "Servir el modelo afinado con apps/llama-cpp (cambiar la ruta del modelo y el alias) y repetir las 20 tareas por OpenCode o Pi; anotar el resultado con fecha en models.json",
+      "why": "Servir el modelo afinado con 3-experimentos/modelos-locales/llama-cpp (cambiar la ruta del modelo y el alias) y repetir las 20 tareas por OpenCode o Pi; anotar el resultado con fecha en 3-experimentos/modelos-locales/models.json",
       "needs_human": true,
       "network": false
     }

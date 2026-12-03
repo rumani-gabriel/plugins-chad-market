@@ -1,0 +1,49 @@
+# Capa 2 — proyectos que usa un agente
+
+**Qué va acá:** herramientas **más robustas que un plugin**: programas, servidores MCP, librerías o servicios que corren por su cuenta (en local, salvo que se diga lo contrario) y a los que un agente o un modelo se conecta. Cada una tiene una receta paso a paso en `<nombre>/recipe.json` (`prereqs`, `steps`, `verify`, `rollback`, `caution`).
+
+**Qué no va acá:** skills o plugins que se copian a la configuración del agente (`1-skills-plugins/`) ni pruebas personales de modelos, voz o video (`3-experimentos/`).
+
+## Recetas (en `catalog.json`)
+| Nombre | Carpeta | Verificado | Qué hace |
+|---|---|---|---|
+| `rea` | `2-proyectos/rea` | `docs` | MCP de ingenieria inversa: conecta el agente con Ghidra/Hopper/IDA para analizar binarios y apps JS/Electron. |
+| `cocoindex` | `2-proyectos/cocoindex` | `docs` | Libreria Python de indexado incremental para pipelines RAG y de conocimiento: recalcula solo lo que cambio. |
+| `open-code-review` | `2-proyectos/open-code-review` | `docs` | Code review con IA (Alibaba, Apache-2.0): seleccion de archivos y reglas deterministica + agente con contexto… |
+| `keenable-search` | `2-proyectos/keenable-search` | `docs` | Busqueda web y lectura de paginas para el agente por MCP remoto (Keenable), sin instalar nada y sin clave |
+| `opensandbox` | `2-proyectos/opensandbox` | `docs` | OpenSandbox: entornos aislados donde el agente ejecuta comandos y codigo en vez de hacerlo en tu cuenta de… |
+
+Las recetas con `verified: docs` se armaron desde la documentación oficial y **no se ejecutaron**. Seguí los pasos uno por uno, como explica `AGENTS.md`.
+
+## Candidatos y referencias de esta capa
+| Nombre | Dónde y estado | Repositorio | Qué es |
+|---|---|---|---|
+| `rtk` | backlog.json · `needs_review` | https://github.com/rtk-ai/rtk | Proxy de CLI (binario unico Rust, sin dependencias) que recorta la salida de comandos (git status, etc.)… |
+| `okf-agent-memory` | backlog.json · `needs_review` | https://github.com/okf-memory/okf-agent-memory | Memoria persistente de agentes como markdown versionado en el repo, buscable por MCP (BM25 embebido), con… |
+| `omnigraph` | backlog.json · `needs_review` | https://github.com/ModernRelay/omnigraph | Base de datos grafo para memoria compartida entre agentes: ramas, merges de tres vias, deteccion de… |
+| `vulnerator-ai` | backlog.json · `needs_audit` | https://github.com/irraz/vulnerator-ai | Orquestador de pentesting en cuatro contenedores Docker: Kali (nmap, nuclei, sqlmap, ffuf, gobuster, Prowler,… |
+| `agent-beacon` | backlog.json · `needs_review` | https://github.com/Asymptote-Labs/agent-beacon | Capa de memoria entre agentes: captura el historial de sesiones de Claude Code, Cursor, Codex, OpenCode y… |
+| `open-ontologies` | backlog.json · `needs_review` | https://github.com/fabio-rovai/open-ontologies | Binario unico en Rust (servidor MCP) para planificar un cambio en una ontologia (OWL/RDF), ver sus… |
+| `txtai` | backlog.json · `needs_review` | https://github.com/neuml/txtai | Libreria y servidor Python con una base de embeddings que junta indices densos y dispersos, grafo y SQL en un… |
+| `auto-ontology-mcp` | backlog.json · `needs_review` | https://github.com/gogoymh/auto-ontology-mcp | Servidor MCP que reimplementa la capa semantica de NVIDIA Auto Ontology sin su pila alojada: todos los pasos… |
+| `pixelrag` | backlog.json · `needs_review` | https://github.com/StarTrail-org/PixelRAG | Recuperacion de paginas y documentos como imagenes en vez de texto: renderiza a mosaicos de captura, los… |
+| `pageindex` | backlog.json · `needs_review` | https://github.com/VectifyAI/PageIndex | RAG sin vectores: construye un arbol de secciones del documento (como un indice) y el modelo lo recorre… |
+| `headroom` | backlog.json · `needs_review` | https://github.com/headroomlabs-ai/headroom | Capa de compresion de contexto: como biblioteca, como proxy local o envolviendo un agente (headroom wrap… |
+| `serena` | backlog.json · `needs_review` | https://github.com/oraios/serena | Servidor MCP de busqueda y edicion de codigo por significado, como un IDE para el agente: usa servidores de… |
+| `markitdown` | backlog.json · `needs_review` | https://github.com/microsoft/markitdown | Herramienta de Microsoft que convierte PDF, Word, Excel y otros formatos de oficina a Markdown, para dar… |
+| `cli-anything` | backlog.json · `needs_review` | https://github.com/HKUDS/CLI-Anything | Convierte un programa con codigo fuente disponible en una herramienta de linea de comandos que un agente… |
+| `switch` | backlog.json · `needs_review` | https://github.com/sandbox-quantum/switch | Convierte cada canal de Slack, Microsoft Teams, Discord, Telegram o Mattermost en una 'sala' donde personas y… |
+| `trafilatura` | backlog.json · `needs_review` | https://github.com/adbar/trafilatura | Paquete de Python y CLI para descubrir y extraer contenido web: lee sitemaps y feeds, descarga, y extrae el… |
+| `rag-anything` | backlog.json · `needs_review` | https://github.com/HKUDS/RAG-Anything | Framework de RAG multimodal (construido sobre LightRAG, con informe tecnico propio en arXiv:2510.12323):… |
+| `free-claude-code` | referencia.json · `not_recommended` | https://github.com/Alishahryar1/free-claude-code | Proxy local que hace correr Claude Code, Codex y otros 9 agentes contra hasta 61 proveedores de modelos… |
+| `cubeloop` | referencia.json · `reference_only` | https://github.com/cubeplexai/cubeloop | Framework de agentes en Python, async, con un bucle lineal facil de seguir en vez de grafos; herramientas… |
+| `nvidia-auto-ontology` | referencia.json · `reference_only` | https://github.com/NVIDIA/auto-ontology | Capa semantica sobre bases relacionales (terminos, metricas, joins) construida desde metadata e historial de… |
+| `helix-foundry` | referencia.json · `reference_only` | https://github.com/HelixDB/helix-foundry | Espacio de trabajo para armar una ontologia de la empresa: conecta bases de datos, herramientas y documentos,… |
+| `relate` | referencia.json · `reference_only` | https://github.com/relatedb/relate | Base de datos de grafos embebida y en memoria, escrita en Rust (proyecto de Neo4j Labs), con consultas en… |
+| `agent-substrate` | referencia.json · `reference_only` | https://github.com/agent-substrate/substrate | Entorno de ejecucion para agentes sobre Kubernetes: cada agente corre en un sandbox de gVisor o de microVM… |
+| `semantica` | referencia.json · `reference_only` | https://github.com/semantica-agi/semantica | Capa de infraestructura en Python para construir un grafo de contexto y de conocimiento: registra cada… |
+| `opencomputer` | referencia.json · `reference_only` | https://github.com/diggerhq/opencomputer | Alternativa abierta a Devin: un agente de codigo que un equipo usa desde Slack |
+| `mobile-agent-testers` | referencia.json · `reference_only` | https://github.com/pierridotite/mobile-agent-testers | Flujo de trabajo de GitHub Actions que prueba una aplicacion movil con agentes: cada 'persona' (por ejemplo… |
+| `google-ax` | referencia.json · `reference_only` | https://github.com/google/ax | AX (Agent Executor): plano de control declarativo de Google para correr y escalar tareas de agentes en… |
+| `smithdb` | referencia.json · `reference_only` | https://www.langchain.com/blog/introducing-smithdb | Base de datos de trazas de agentes que LangChain construyo para LangSmith: Rust, Apache DataFusion como motor… |
+| `landingai-ade-classify` | referencia.json · `reference_only` | https://github.com/landing-ai/ade-python | ADE Classify es un endpoint de LandingAI que etiqueta cada pagina de un documento con una de las clases que… |

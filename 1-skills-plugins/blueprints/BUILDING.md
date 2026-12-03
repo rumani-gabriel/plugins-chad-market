@@ -9,14 +9,14 @@ Leé `catalog.json`: cada entrada tiene `tags` por capacidad (por ejemplo `searc
 
 | Necesito... | Tipo | Blueprint | Va en (dentro de `.opencode/`) |
 |---|---|---|---|
-| Un procedimiento o criterio que el modelo sigue cuando corresponde | skill | `blueprints/skill/SKILL.md` | `skills/<nombre>/SKILL.md` |
-| Un atajo que recibe argumentos | command | `blueprints/command/command.md` | `commands/<nombre>.md` |
-| Un rol con permisos acotados | subagente | `blueprints/subagent/agent.md` | `agents/<nombre>.md` |
-| Ejecutar código determinístico con argumentos tipados | custom tool | `blueprints/custom-tool/tool.ts` | `tools/<nombre>.ts` |
-| Una herramienta externa que habla MCP | mcp | `blueprints/mcp/mcp-local.json` o `mcp-remote.json` | clave `mcp` de `opencode.json` |
-| Una herramienta externa sin MCP (CLI, librería, servicio) | app | copiá una receta de `apps/*/recipe.json` | no se copia: se ejecuta paso a paso |
-| Un modelo local (servidor con API compatible con OpenAI) como cerebro del agente | proveedor | `blueprints/provider/provider-local.json` | clave `provider` de `opencode.json` (receta completa en `apps/llama-cpp`); para Pi, `blueprints/provider/pi-models-local.json` (receta en `apps/pi`) |
-| Un servidor MCP propio (una herramienta tuya que el agente llame) | servidor MCP en Python | `blueprints/mcp-server/server.py` (FastMCP) | un archivo propio; se conecta con `blueprints/mcp/mcp-local.json` |
+| Un procedimiento o criterio que el modelo sigue cuando corresponde | skill | `1-skills-plugins/blueprints/skill/SKILL.md` | `skills/<nombre>/SKILL.md` |
+| Un atajo que recibe argumentos | command | `1-skills-plugins/blueprints/command/command.md` | `commands/<nombre>.md` |
+| Un rol con permisos acotados | subagente | `1-skills-plugins/blueprints/subagent/agent.md` | `agents/<nombre>.md` |
+| Ejecutar código determinístico con argumentos tipados | custom tool | `1-skills-plugins/blueprints/custom-tool/tool.ts` | `tools/<nombre>.ts` |
+| Una herramienta externa que habla MCP | mcp | `1-skills-plugins/blueprints/mcp/mcp-local.json` o `mcp-remote.json` | clave `mcp` de `opencode.json` |
+| Una herramienta externa sin MCP (CLI, librería, servicio) | app | copiá una receta existente (`2-proyectos/*/recipe.json`) | no se copia: se ejecuta paso a paso |
+| Un modelo local (servidor con API compatible con OpenAI) como cerebro del agente | proveedor | `1-skills-plugins/blueprints/provider/provider-local.json` | clave `provider` de `opencode.json` (receta completa en `3-experimentos/modelos-locales/llama-cpp`); para Pi, `1-skills-plugins/blueprints/provider/pi-models-local.json` (receta en `3-experimentos/arneses/pi`) |
+| Un servidor MCP propio (una herramienta tuya que el agente llame) | servidor MCP en Python | `1-skills-plugins/blueprints/mcp-server/server.py` (FastMCP) | un archivo propio; se conecta con `1-skills-plugins/blueprints/mcp/mcp-local.json` |
 
 Para instrucciones de proyecto (el `AGENTS.md` de un repo) usá la skill `harness-creator` de este market.
 
@@ -34,7 +34,7 @@ Para instrucciones de proyecto (el `AGENTS.md` de un repo) usá la skill `harnes
 - custom tool: no hay comando de listado documentado; pedile al modelo que la use y verificá el resultado.
 
 ## 5. Si vale la pena compartirlo
-1. Carpeta `plugins/<nombre>/` (o `apps/<nombre>/recipe.json`) con el mismo layout que los existentes.
+1. Carpeta `1-skills-plugins/plugins/<nombre>/` (o `<capa>/<nombre>/recipe.json`, capa 2 o 3 según `AGENTS.md`) con el mismo layout que los existentes.
 2. Entrada en `catalog.json` con `kind`, `summary`, `tags`, `path` y un `verified` honesto: `executed` (lo corriste de punta a punta), `discovery` (OpenCode lo descubre pero no corriste su lógica) o `docs` (armado desde la documentación, sin ejecutar).
 3. Probá `python install.py <nombre> --project <dir temporal>` y `opencode debug skill`.
 4. Sin secretos, sin datos de ninguna organización y declarando con honestidad si necesita red o API keys.

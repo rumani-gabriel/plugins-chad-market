@@ -1,5 +1,6 @@
 {
   "name": "plugins-chad-market",
+  "schema_note_capa": "cada entrada lleva capa: 1-skills-plugins (listo para instalar), 2-proyectos (herramientas que un agente conecta), 3-experimentos (lab personal: modelos, voz, video)",
   "schema": 2,
   "target": "opencode",
   "verified_values": {
@@ -10,8 +11,9 @@
   "entries": [
     {
       "name": "lean-code",
+      "capa": "1-skills-plugins",
       "kind": "plugin",
-      "path": "plugins/lean-code",
+      "path": "1-skills-plugins/plugins/lean-code",
       "version": "0.1.0",
       "summary": "Escribe el minimo codigo que resuelve el problema (YAGNI > reusar > stdlib > una linea) y audita diffs.",
       "tags": ["code-quality", "review", "minimalism"],
@@ -22,8 +24,9 @@
     },
     {
       "name": "graph-explorer",
+      "capa": "1-skills-plugins",
       "kind": "plugin",
-      "path": "plugins/graph-explorer",
+      "path": "1-skills-plugins/plugins/graph-explorer",
       "version": "0.1.0",
       "summary": "Grafo de conocimiento de un repo (que conecta con que), local, sin red ni LLM para extraer codigo.",
       "tags": ["code-understanding", "architecture", "dependencies", "graph"],
@@ -38,8 +41,9 @@
     },
     {
       "name": "harness-creator",
+      "capa": "1-skills-plugins",
       "kind": "plugin",
-      "path": "plugins/harness-creator",
+      "path": "1-skills-plugins/plugins/harness-creator",
       "version": "1.0.0",
       "summary": "Arma, audita y mejora el harness de un agente de codigo: AGENTS.md, estado, verificacion, traspaso de sesion.",
       "tags": ["agent-harness", "project-instructions", "memory", "verification"],
@@ -51,8 +55,9 @@
     },
     {
       "name": "fast-grep",
+      "capa": "1-skills-plugins",
       "kind": "plugin",
-      "path": "plugins/fast-grep",
+      "path": "1-skills-plugins/plugins/fast-grep",
       "version": "0.1.0",
       "summary": "Busqueda de texto/regex indexada sobre tgrep, hasta 50x mas rapida que grep en repos grandes. Local.",
       "tags": ["search", "code-search", "performance"],
@@ -67,56 +72,63 @@
     },
     {
       "name": "rea",
+      "capa": "2-proyectos",
       "kind": "app",
-      "path": "apps/rea",
+      "path": "2-proyectos/rea",
       "summary": "MCP de ingenieria inversa: conecta el agente con Ghidra/Hopper/IDA para analizar binarios y apps JS/Electron.",
       "tags": ["reverse-engineering", "binary-analysis", "security", "mcp"],
       "verified": "docs"
     },
     {
       "name": "cocoindex",
+      "capa": "2-proyectos",
       "kind": "app",
-      "path": "apps/cocoindex",
+      "path": "2-proyectos/cocoindex",
       "summary": "Libreria Python de indexado incremental para pipelines RAG y de conocimiento: recalcula solo lo que cambio.",
       "tags": ["rag", "indexing", "data-pipeline", "python"],
       "verified": "docs"
     },
     {
       "name": "kittentts",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/kittentts",
+      "path": "3-experimentos/voz/kittentts",
       "summary": "Texto a voz local en Python (KittenTTS 2: 47 voces, clonado con 5-30 s de audio). Pesa ~1 GB.",
       "tags": ["voice", "tts", "python", "local-ai"],
       "verified": "docs"
     },
     {
       "name": "open-code-review",
+      "capa": "2-proyectos",
       "kind": "app",
-      "path": "apps/open-code-review",
+      "path": "2-proyectos/open-code-review",
       "summary": "Code review con IA (Alibaba, Apache-2.0): seleccion de archivos y reglas deterministica + agente con contexto del repo + pasada aparte para descartar falsos positivos. Plugin nativo para OpenCode (/ocr-review).",
       "tags": ["code-review", "security", "review", "opencode-plugin"],
       "verified": "docs"
     },
     {
       "name": "voicestudio",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/voicestudio",
+      "path": "3-experimentos/voz/voicestudio",
       "summary": "Voz local para el agente (hablar y escuchar): sintesis y clonado de voz, transcripcion y doblaje, con servidor MCP. Instalador nativo de Windows con CUDA (verificado por hash) y alternativa en Docker; todo local, sin nube. Licencia AGPL-3.0; los pesos del modelo por defecto son no comerciales.",
       "tags": ["voice", "tts", "stt", "local-ai", "mcp", "jarvis"],
       "verified": "docs"
     },
     {
       "name": "llama-cpp",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/llama-cpp",
+      "path": "3-experimentos/modelos-locales/llama-cpp",
       "summary": "El cerebro local del agente: servidor con API compatible con OpenAI (llama.cpp) que corre un modelo MoE mediano (Qwen3-30B-A3B) dejando los expertos en la RAM y poco en la GPU. Binarios de Windows con CUDA fijados por build y modelo verificado por hash, todo local. Incluye el proveedor para OpenCode.",
       "tags": ["llm", "local-ai", "opencode-provider", "moe", "gpu"],
       "verified": "docs"
     },
     {
       "name": "pi",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/pi",
+      "path": "3-experimentos/arneses/pi",
       "summary": "Pi: arnes de agente de programacion en la terminal, alternativa a OpenCode, ya conectado al servidor local de llama-cpp. Trae modelos virtuales (un solo modelo que elige entre el local y uno remoto), MCP y skills. No pide aprobacion antes de cada herramienta: probar en carpeta de prueba. Incluye comparacion con OpenCode y como medir cual rinde mas con Qwen local.",
       "tags": [
         "agent-harness",
@@ -129,8 +141,9 @@
     },
     {
       "name": "keenable-search",
+      "capa": "2-proyectos",
       "kind": "app",
-      "path": "apps/keenable-search",
+      "path": "2-proyectos/keenable-search",
       "summary": "Busqueda web y lectura de paginas para el agente por MCP remoto (Keenable), sin instalar nada y sin clave. Servicio de terceros: cada consulta sale de la maquina, usar solo consultas sin datos sensibles. Incluye como medir si de verdad ahorra tokens frente a leer paginas enteras.",
       "tags": [
         "search",
@@ -142,9 +155,10 @@
     },
     {
       "name": "concat",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/concat",
-      "summary": "Concat: editor de video local (alternativa a CapCut) con servidor MCP integrado de 45 herramientas, para que OpenCode, Pi, Claude o Codex monten videos: cortar, unir, titulos, subtitulos con texto del agente, keyframes, efectos y exportar. Instalador con hash fijado y copia exacta del codigo (AGPL) en vendor/concat. No transcribe, no genera voz ni quita fondo por MCP: se cubre con voicestudio u otro transcriptor.",
+      "path": "3-experimentos/video/concat",
+      "summary": "Concat: editor de video local (alternativa a CapCut) con servidor MCP integrado de 45 herramientas, para que OpenCode, Pi, Claude o Codex monten videos: cortar, unir, titulos, subtitulos con texto del agente, keyframes, efectos y exportar. Instalador con hash fijado y copia exacta del codigo (AGPL) en 3-experimentos/video/vendor/concat. No transcribe, no genera voz ni quita fondo por MCP: se cubre con voicestudio u otro transcriptor.",
       "tags": [
         "video",
         "mcp",
@@ -156,8 +170,9 @@
     },
     {
       "name": "unsloth",
+      "capa": "3-experimentos",
       "kind": "app",
-      "path": "apps/unsloth",
+      "path": "3-experimentos/modelos-locales/unsloth",
       "summary": "Unsloth: afinar (LoRA/QLoRA) modelos locales densos de 8 a 14 B en la RTX 3060 de 12 GB, compararlos con el base y exportarlos a GGUF para llama.cpp. Aplicacion de escritorio para Windows con instalador fijado por hash. Los MoE grandes no entran. Incluye cuando conviene afinar y como medir si mejoro.",
       "tags": [
         "fine-tuning",
@@ -170,8 +185,9 @@
     },
     {
       "name": "opensandbox",
+      "capa": "2-proyectos",
       "kind": "app",
-      "path": "apps/opensandbox",
+      "path": "2-proyectos/opensandbox",
       "summary": "OpenSandbox: entornos aislados donde el agente ejecuta comandos y codigo en vez de hacerlo en tu cuenta de Windows (Docker local, servidor MCP y CLI, con ejemplos oficiales de OpenCode y Claude Code dentro del sandbox). En Windows el aislamiento es el de un contenedor comun: no es una barrera contra codigo hostil. Incluye politicas de red y como medir.",
       "tags": [
         "sandbox",

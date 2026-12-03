@@ -10,7 +10,7 @@ resto del plugin (wrappers bin/, tools/) va a market/<plugin>/. Es solo copia de
 archivos: no ejecuta nada del plugin.
 
 Las entradas de catalog.json con kind "app" no se instalan con este script: tienen una
-receta en apps/<nombre>/recipe.json que se sigue paso a paso con tu herramienta bash.
+receta en <path>/recipe.json (ver su path en catalog.json) que se sigue paso a paso con tu herramienta bash.
 """
 import argparse
 import json
