@@ -3,7 +3,7 @@
 - Tipo: criterio
 - Revisada: 2026-11-19
 - Estado: vigente
-- Relacionadas: `sandbox-para-agentes`, `contexto-en-agentes`, `rag-recuperacion-hibrida`, `servir-modelos-locales`, `tipos-de-modelos`; `3-experimentos/modelos-locales/models.json`: `JevK5`; `3-experimentos/modelos-locales/llama-cpp`, `3-experimentos/arneses/pi`
+- Relacionadas: `sandbox-para-agentes`, `contexto-en-agentes`, `rag-recuperacion-hibrida`, `servir-modelos-locales`, `tipos-de-modelos`; `3-experimentos/modelos-locales/models.json`: `JevK5`; `3-experimentos/modelos-locales/llama-cpp`, `3-experimentos/arneses/pi`; `backlog.json`: `flide`
 
 ## En una línea
 Un modelo de decisión no escribe una respuesta: lee un estado (texto, JSON o imágenes) y una pregunta cerrada declarada en código (sí o no, elegir entre opciones, un puntaje) y devuelve **la probabilidad de cada opción**, sin explicación. Sirve como pieza barata y repetible dentro de un agente, para decidir y no para conversar.
@@ -27,6 +27,8 @@ Un modelo de decisión no escribe una respuesta: lee un estado (texto, JSON o im
 **Cómo funciona por dentro (ficha de JevK5):** la «lectura» es un softmax sobre los logits de las letras de respuesta en el siguiente token, dividido por una temperatura de calibración. No genera texto.
 
 **Llama.cpp ya expone lo necesario para imitarlo:** el servidor devuelve las probabilidades de los mejores tokens (`n_probs`, documentado en el README del servidor). Se puede pedir a un Qwen común que responda una letra y leer su probabilidad. Falta la calibración que traen los modelos de decisión.
+
+**Servirlos con muchas preguntas a la vez (2026-12-03):** `OmniJev/Flide` (Apache-2.0, README leído completo) es un servidor específico para este tipo de modelos: lee el texto una vez, guarda el estado y lo bifurca para cada pregunta, así que varias preguntas sobre el mismo correo o documento no repiten la lectura. Corre en Windows solo vía WSL2; JevK5 no está entre sus modelos soportados (sí OneJev 0.8B). Sus cifras de velocidad son propias y en una H200. Ver `backlog.json`: `flide`.
 
 ## Lo que dicen pero no verificamos
 - **«Gemini Decision 1» de Google:** según blogs secundarios, un endpoint lanzado el 2026-11-11, con latencia de 150 a 250 ms y 0,10 USD por millón de tokens de entrada. No lo contrasté con la documentación de Google; es un servicio alojado, no sirve para el lab.
