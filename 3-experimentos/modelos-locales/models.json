@@ -416,6 +416,26 @@
         "medir VRAM y latencia al primer audio en la 3060, en espanol",
         "si se arma la cadena de voz (hf-speech-to-speech), probarlo como texto a voz contra Qwen3-TTS y voicestudio"
       ]
+    },
+    {
+      "name": "Amazon Ergo",
+      "repo": "https://huggingface.co/Amazon-FMR/Ergo",
+      "family": "Amazon (Amazon-FMR). MoE: 256 expertos por capa, 8 activos por token + 1 compartido",
+      "modality": "texto (programacion y tareas de agente)",
+      "status": "not_for_lab",
+      "verified": {
+        "checked_at": "2026-12-03",
+        "license": "Amazon Ergo Open-Weights License (no es Apache ni MIT): exige cumplir una politica de uso aceptable; un negocio que lo ofrezca como servicio con mas de 20 millones de USD de ingresos queda sujeto a condiciones aparte",
+        "params": "1,1 billones (1.1T) totales, 55 B activos por token; contexto de 1M tokens",
+        "created": "2026-11-23",
+        "format": "safetensors MXFP4 (626 GB) y MXFP8 (1,17 TB); GGUF de la comunidad: el mas chico que encontre (antirez/ergo-gguf, IQ2_XXS) pesa 368 GB",
+        "source": "post leido en navegador; ficha, LICENSE y API de Hugging Face"
+      },
+      "what_it_does": "Primer modelo de pesos abiertos de Amazon, para programacion y flujos de agente largos. Soporte en vLLM y SGLang desde el primer dia; tambien en Bedrock como servicio pago.",
+      "why_for_the_lab": "No entra: aun la version mas comprimida (368 GB) multiplica por cinco los 64 GB de RAM mas los 12 GB de VRAM del lab, y con 55 B activos por token ni el reparto de expertos a la RAM lo haria usable. Queda registrado para no volver a evaluarlo.",
+      "runs_with": "vLLM o SGLang en servidores con varias GPU de datacenter; GGUF de la comunidad para llama.cpp, inalcanzables para una sola maquina de escritorio.",
+      "caveats": "El post dice que esta 'por delante de Claude Opus 5.5 y GPT-6 Astra' en DeepSWE: en la tabla de la ficha la fila de DeepSWE compara contra otros modelos abiertos (Kimi, GLM, Mistral y otros), y ahi Kimi saca 77,9 contra 74,2 de Ergo; la comparacion con Opus y GPT no aparece en esa tabla. '#1 entre modelos abiertos de EE. UU.' es un recorte por pais. Las cifras son del propio Amazon, incluida una suite interna (FMR-Bench). Hay variantes de la comunidad sin salvaguardas (abliterated o uncensored) del mismo tamano: tampoco entran.",
+      "to_test": []
     }
   ]
 }
