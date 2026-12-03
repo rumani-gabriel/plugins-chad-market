@@ -47,3 +47,4 @@ Las recetas con `verified: docs` se armaron desde la documentación oficial y **
 | `google-ax` | referencia.json · `reference_only` | https://github.com/google/ax | AX (Agent Executor): plano de control declarativo de Google para correr y escalar tareas de agentes en… |
 | `smithdb` | referencia.json · `reference_only` | https://www.langchain.com/blog/introducing-smithdb | Base de datos de trazas de agentes que LangChain construyo para LangSmith: Rust, Apache DataFusion como motor… |
 | `landingai-ade-classify` | referencia.json · `reference_only` | https://github.com/landing-ai/ade-python | ADE Classify es un endpoint de LandingAI que etiqueta cada pagina de un documento con una de las clases que… |
+| `coolify` | referencia.json · `reference_only` | https://github.com/coollabsio/coolify | Plataforma autoalojada para desplegar apps en un servidor Linux propio, con API, CLI y servidor MCP |

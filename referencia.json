@@ -320,6 +320,17 @@
       "summary": "ADE Classify es un endpoint de LandingAI que etiqueta cada pagina de un documento con una de las clases que se le pasan (con descripcion opcional) para decidir despues cuales paginas parsear o a que esquema de extraccion mandarlas. Es un servicio alojado: se llama a api.va.landing.ai con clave de API; acepta todo lo que acepta su Parse salvo planillas, hasta 200 MB. El SDK en Python (ade-python) es Apache-2.0, pero es solo el cliente: la clasificacion corre en su nube.",
       "caution": "Cada documento sale de la maquina hacia un tercero y se paga por pagina en creditos (no verifique la tarifa exacta de Classify: la pagina de consumo de la generacion 1 tiene la tabla pero no la pude leer completa, y una busqueda sugirio 0,5 creditos por pagina en la otra generacion, sin confirmar). Esta en vista previa publica. El ejemplo '100 paginas, 12 relevantes' lo cita un comentario como ejemplo de LandingAI y no lo encontre en la documentacion de Classify; ninguna cifra de ahorro total o de precision esta medida: un comentario del post senala lo importante, que el ahorro real exige descontar el costo de clasificar todas las paginas y vigilar las paginas mal etiquetadas, que producen extracciones limpias pero equivocadas.",
       "promote_when": "no se promueve: no es local ni apto para documentos sensibles. Lo reutilizable es la idea (clasificar paginas con algo barato antes de extraer, y pasar al modelo solo las relevantes), que en el lab se puede probar con un modelo chico local o reglas simples antes de mandar nada a un parser caro; medir recall de las paginas relevantes, no el promedio."
+    },
+    {
+      "name": "coolify",
+      "capa": "2-proyectos",
+      "repo": "https://github.com/coollabsio/coolify",
+      "lens": "both",
+      "status": "reference_only",
+      "verified": { "stars": 67612, "forks": 6196, "license": "Apache-2.0", "language": "PHP", "created": "2021-01-25", "last_push": "2026-12-03", "version": "v4.7.10 (2026-11-28)", "checked_at": "2026-12-03", "source": "post leido completo en navegador; API de GitHub; README bajado con curl" },
+      "summary": "Plataforma autoalojada para desplegar apps, sitios y bases de datos en un servidor propio (alternativa a Vercel, Netlify o Heroku): despliegue desde Git o Docker Compose, SSL automatico, dominios, copias de seguridad y panel web. Segun su README trae API REST, CLI y un servidor MCP, o sea que un agente podria desplegar por ella. Tiene ademas un servicio gestionado opcional (Coolify Cloud).",
+      "caution": "Corre en un servidor Linux (VPS, metal propio o una maquina vieja), no en el Windows del lab. El post coincide en lo basico (licencia Apache-2.0, mas de 66 mil estrellas: hoy 67.612) pero no es nuevo: el repo existe desde 2021. El costo real no es el VPS de 5 euros sino mantenerlo (actualizaciones, copias, seguridad), como senalan los comentarios. No lei la documentacion de su servidor MCP: no se que permisos expone. Alternativa citada en los comentarios: Dokploy (Dokploy/dokploy, 38.876 estrellas; la API de GitHub no reconoce su licencia, no la verifique)",
+      "promote_when": "solo si el lab necesita publicar algo propio en un servidor (por ejemplo una demo de un proyecto de 2-proyectos): entonces leer primero su servidor MCP y que puede hacer un agente con el, y probarlo en un VPS o VM Linux aparte, nunca con credenciales de produccion."
     }
   ]
 }
