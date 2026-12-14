@@ -117,9 +117,17 @@
     {
       "id": "android-publicar-en-google-play",
       "title": "Publicar una app Android en Google Play: qué mirar antes de la primera",
-      "kind": "guía",
+      "kind": "guia",
       "tags": ["android", "google-play", "publicacion", "politicas", "privacidad"],
       "file": "knowledge/android-publicar-en-google-play.md",
+      "checked_at": "2026-12-14"
+    },
+    {
+      "id": "evals-de-agentes-en-produccion",
+      "title": "Evals y puesta en producción de agentes: el método de los ingenieros desplegados de Anthropic",
+      "kind": "criterio",
+      "tags": ["evals", "agentes", "medicion", "criterios-de-aceptacion", "produccion"],
+      "file": "knowledge/evals-de-agentes-en-produccion.md",
       "checked_at": "2026-12-14"
     }
   ]
