@@ -1,9 +1,9 @@
 # Aislar lo que ejecuta un agente (sandbox)
 
 - Tipo: criterio
-- Revisada: 2026-11-16
+- Revisada: 2026-12-14
 - Estado: vigente
-- Relacionadas: `simulacro-sin-nube`, `mcp-servidor-y-skills`; `2-proyectos/opensandbox`; `3-experimentos/arneses/pi`; `3-experimentos/video/concat`
+- Relacionadas: `simulacro-sin-nube`, `mcp-servidor-y-skills`; `backlog.json`: `openworker`; `2-proyectos/opensandbox`; `3-experimentos/arneses/pi`; `3-experimentos/video/concat`
 
 ## En una línea
 Un agente que ejecuta comandos y código generado por un modelo necesita una frontera que no dependa de que el modelo se porte bien. Hay cuatro niveles de aislamiento y la receta `2-proyectos/opensandbox` cubre los dos más accesibles; en una máquina Windows con Docker solo se alcanza el más débil, y eso hay que saberlo.
@@ -23,6 +23,8 @@ Niveles de aislamiento (según su guía de runtimes seguros):
 - **Red:** cada sandbox puede llevar una política de salida (`egress`): por defecto se puede negar todo y permitir solo dominios concretos; se aplica dentro del sandbox, con una capa de DNS y, en el modo `dns+nft`, reglas del filtro de paquetes. Límite documentado: solo TCP (no UDP). La guía de seguridad de red está escrita para administradores de clústeres de Kubernetes.
 - **Credenciales (Credential Vault):** las claves reales quedan en el proceso lateral de salida y el sandbox solo ve valores falsos; exige el modo `dns+nft` y una política con negar por defecto.
 - **Acceso entrante autenticado (`secureAccess`):** solo existe en Kubernetes; Docker lo rechaza.
+
+**Otra forma de aislar en Windows, sin contenedor (2026-12-14):** `andrewyng/openworker` (MIT, README y documento `windows-sandbox` leídos, sin ejecutar) corre los comandos del agente como **una segunda cuenta local oculta**, con permisos, firewall y filtros de núcleo; la instalación pide un único aviso de administrador. Sus propios límites declarados: el modo de red por defecto en Windows es **abierto** (cualquier host y los servicios de esta máquina), las carpetas fuera del perfil siguen siendo legibles, y su contenedor Linux (OpenShell) no existe en Windows hoy. Sirve de criterio: un sandbox de cuenta local no es lo mismo que uno de contenedor, y conviene comprobarlo con un archivo canario. Ver `backlog.json`: `openworker`.
 
 ## Lo que dicen pero no verificamos
 - «Crea sandboxes con Firecracker en 64 ms»: cifra del propio proyecto (P50 en serie, 125,4 ms P99 con 10 en paralelo), de su runtime de Kubernetes; no aplica a Docker en tu máquina.
