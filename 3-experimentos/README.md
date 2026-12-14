@@ -53,3 +53,4 @@
 | `freellmapi` | referencia.json · `reference_only` | https://github.com/tashfeenahmed/freellmapi | No se usa como router (no instalarlo ni correrlo): el valor real para el lab es su catalogo publico en… |
 | `hf-speech-to-speech` | backlog.json · `needs_review` | https://github.com/huggingface/speech-to-speech | Cadena de voz local intercambiable (VAD, voz a texto, LLM, texto a voz) con servidor compatible con OpenAI Realtime |
 | `flide` | backlog.json · `needs_review` | https://github.com/OmniJev/Flide | Servidor para modelos de decisión: lee el texto una vez y responde varias preguntas con probabilidades |
+| `app-store-compliance` | referencia.json · `reference_only` | https://github.com/mjmirza/app-store-compliance | Guardia y mapa de rechazos de App Store y Google Play. Se guarda para cuando el lab haga apps Android; lo rescatable esta en `knowledge/android-publicar-en-google-play.md`. Licencia propia, no abierta. |

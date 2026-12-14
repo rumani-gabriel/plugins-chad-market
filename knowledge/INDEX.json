@@ -113,6 +113,14 @@
       "tags": ["claude-code", "tools", "context", "memory", "mcp", "triage"],
       "file": "knowledge/lista-20-repos-claude-code.md",
       "checked_at": "2026-11-20"
+    },
+    {
+      "id": "android-publicar-en-google-play",
+      "title": "Publicar una app Android en Google Play: qué mirar antes de la primera",
+      "kind": "guía",
+      "tags": ["android", "google-play", "publicacion", "politicas", "privacidad"],
+      "file": "knowledge/android-publicar-en-google-play.md",
+      "checked_at": "2026-12-14"
     }
   ]
 }
