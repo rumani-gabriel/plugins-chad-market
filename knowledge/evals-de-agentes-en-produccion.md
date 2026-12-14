@@ -2,7 +2,7 @@
 - Tipo: criterio
 - Revisada: 2026-12-14
 - Estado: vigente
-- Relacionadas: `contexto-en-agentes`, `modelos-de-decision`, `simulacro-sin-nube`; `backlog.json`: `skill-distill`; `INICIO.md`, pasos 2, 3 y 7
+- Relacionadas: `contexto-en-agentes`, `modelos-de-decision`, `simulacro-sin-nube`; `backlog.json`: `skill-distill`; skill `agent-evals` (`catalog.json`); `INICIO.md`, pasos 2, 3 y 7
 
 ## En una línea
 Anthropic publicó el 2026-12-07 el proceso que su equipo de ingenieros desplegados usa para llevar un agente de la idea a producción en empresas grandes: 5 fases y 13 pasos. Para el lab sirve sobre todo la parte de **evals**: cómo armar un conjunto de pruebas que haga comparables dos configuraciones, y la regla de fijar el criterio de éxito **antes** de medir.
@@ -39,6 +39,8 @@ Fuente: artículo «How Anthropic's engineers turn ideas into AI agents» (Abby 
 - La frase final del post («la prueba práctica de una pila de agentes es poder cambiar modelo, herramientas o instrucciones y producir evidencia creíble de que todo el flujo sigue funcionando») es opinión del autor del post, no del artículo. Un comentario del post pide separar esa evidencia de la que prueba que cada acción estaba autorizada: es opinión de un comentarista.
 
 ## Cómo usarlo
+El método ya está convertido en una skill lista para copiar: `1-skills-plugins/skills/agent-evals/` (`catalog.json`, `verified: docs`: armada desde el artículo y sin probar con un modelo). Los pasos de abajo son la versión corta.
+
 1. **Paso 2 de `INICIO.md` (tokens por tarea terminada):** definir «terminada» como define una eval este método: un conjunto fijo de tareas con entradas congeladas, un calificador por tarea (código si se puede comprobar, rúbrica si no) y el motivo anotado. Sin eso, «tarea terminada» es una impresión y las demás pruebas no son comparables.
 2. **Pasos 3 y 7 (Pi contra OpenCode, y cada herramienta que recorta contexto):** usar el **mismo conjunto versionado y bloqueado** en todas las comparaciones, varias corridas por caso, y no cambiarlo entre corridas sin anotarlo.
 3. **Conjunto de reserva** para todo lo que se ajusta iterando (skills, prompts). `skill-distill` itera contra una sola sesión de referencia y no vi en su `SKILL.md` un conjunto de reserva: sería lo primero a agregar si se prueba.

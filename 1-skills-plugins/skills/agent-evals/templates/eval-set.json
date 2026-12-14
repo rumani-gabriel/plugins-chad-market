@@ -1,0 +1,43 @@
+{
+  "version": "1",
+  "locked": false,
+  "task": "UNA FRASE: que dispara la tarea, que entradas tiene y como se ve el resultado correcto",
+  "acceptance": {
+    "written_before_running": true,
+    "target_pass_rate": "COMPLETAR ANTES DE CORRER (por ejemplo: 8 de 10 casos de cada nivel de riesgo)",
+    "critical_errors_never": [
+      "COMPLETAR: errores que no pueden pasar nunca"
+    ],
+    "human_review_required_for": [
+      "COMPLETAR: acciones irreversibles o de alto riesgo"
+    ],
+    "cost_metric": "tokens totales (entrada + salida) por tarea terminada, contando todos los intentos"
+  },
+  "budget": {
+    "max_rounds": "COMPLETAR",
+    "max_tokens": "COMPLETAR",
+    "stop_rule": "parar si N rondas seguidas no mejoran el conjunto de reserva"
+  },
+  "cases": [
+    {
+      "id": "caso-001",
+      "split": "tune",
+      "kind": "comun",
+      "input_ref": "ruta o texto de la entrada tal como la ve el agente (sin limpiar)",
+      "expected": "resultado correcto",
+      "rationale": "por que ese resultado es el correcto",
+      "grader": { "type": "code", "check": "comando o regla que compara el resultado" },
+      "error_weight": 1
+    },
+    {
+      "id": "caso-002",
+      "split": "reserve",
+      "kind": "borde",
+      "input_ref": "COMPLETAR",
+      "expected": "COMPLETAR",
+      "rationale": "COMPLETAR",
+      "grader": { "type": "rubric", "rubric": "criterios escritos antes de correr; revisar una muestra a mano" },
+      "error_weight": 3
+    }
+  ]
+}

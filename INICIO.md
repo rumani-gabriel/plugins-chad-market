@@ -38,7 +38,7 @@ La prioridad del laboratorio es **gestionar el contexto**: gastar menos tokens p
 | # | Prueba | Entrada o receta | Por qué en este orden |
 |---|---|---|---|
 | 1 | Servir un Qwen con llama.cpp y anotar memoria, tokens por segundo y contexto útil | `3-experimentos/modelos-locales/llama-cpp` | Todo lo demás depende de esto |
-| 2 | Definir cómo se miden **tokens totales por tarea terminada** con `llama-server` | `knowledge/contexto-en-agentes.md` | Sin esta medición, ninguna otra prueba es comparable |
+| 2 | Definir cómo se miden **tokens totales por tarea terminada** con `llama-server` | `knowledge/contexto-en-agentes.md`; método de evals: skill `agent-evals` y `knowledge/evals-de-agentes-en-produccion.md` | Sin esta medición, ninguna otra prueba es comparable |
 | 3 | Pi contra OpenCode con 5 tareas reales | `3-experimentos/arneses/pi` | Elegir el arnés base |
 | 4 | Aislar lo que ejecuta el agente | `2-proyectos/opensandbox`, `knowledge/sandbox-para-agentes.md` | Pi y OpenCode ejecutan comandos con tus permisos |
 | 5 | Compuerta de decisión antes de ejecutar comandos | `3-experimentos/modelos-locales/models.json`: `JevK5`; `knowledge/modelos-de-decision.md` | Complementa el aislamiento |

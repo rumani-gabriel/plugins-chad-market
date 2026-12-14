@@ -197,6 +197,27 @@
         "docker"
       ],
       "verified": "docs"
+    },
+    {
+      "name": "agent-evals",
+      "capa": "1-skills-plugins",
+      "kind": "skill",
+      "path": "1-skills-plugins/skills/agent-evals",
+      "version": "0.1.0",
+      "summary": "Arma un conjunto fijo de evals para comparar dos configuraciones de un agente (modelo, arnes, skill, prompt) o validar un cambio: define 'tarea terminada', criterios de aceptacion previos, calificadores, conjunto de reserva, presupuesto de iteracion y registro de corridas con tokens por tarea terminada. Metodo reorganizado desde un articulo de Anthropic (2026-12-07); no esta probada con ningun modelo.",
+      "tags": [
+        "evals",
+        "measurement",
+        "agents",
+        "context",
+        "methodology"
+      ],
+      "verified": "docs",
+      "requires": {
+        "network": false,
+        "api_keys": false,
+        "runtime": []
+      }
     }
   ]
 }

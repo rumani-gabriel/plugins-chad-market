@@ -2,7 +2,7 @@
 
 Una carpeta por skill: `skills/<nombre>/SKILL.md` (más sus `references/` o `scripts/` si los tiene). Son skills que no necesitan un plugin con comandos ni wrappers.
 
-Hoy está vacía: las skills propias viven dentro de los plugins de `../plugins/`, y las de terceros que vale la pena mirar están listadas en `../README.md` (sin copiar).
+Hoy hay una: `agent-evals` (método para armar evals y comparar configuraciones de un agente; `verified: docs`, sin probar con un modelo). El resto de las skills propias viven dentro de los plugins de `../plugins/`, y las de terceros que vale la pena mirar están listadas en `../README.md` (sin copiar).
 
 Para sumar una:
 1. Armarla desde `../blueprints/skill/SKILL.md`. El `name` del frontmatter tiene que coincidir con la carpeta y cumplir `^[a-z0-9]+(-[a-z0-9]+)*$`. Guardar en UTF-8 **sin BOM**.

@@ -8,7 +8,7 @@
 | Carpeta | Contenido | Cómo se usa |
 |---|---|---|
 | `plugins/<nombre>/` | Plugins propios: skills + comandos + wrappers | `python install.py <nombre> --project DIR` (desde la raíz del repo) |
-| `skills/<nombre>/SKILL.md` | Skills sueltas, sin plugin (hoy vacía; ver su README) | Copiar la carpeta a `.opencode/skills/` o `.agents/skills/` |
+| `skills/<nombre>/SKILL.md` | Skills sueltas, sin plugin (hoy: `agent-evals`; ver su README) | Copiar la carpeta a `.opencode/skills/` o `.agents/skills/` |
 | `blueprints/` | Esqueletos para armar skill, comando, subagente, tool, MCP o proveedor | `blueprints/BUILDING.md` |
 
 ## Plugins propios (en `catalog.json`)
