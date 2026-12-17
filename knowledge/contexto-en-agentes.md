@@ -1,7 +1,7 @@
 # Gestión de contexto en agentes: lo investigado hasta ahora
 
 - Tipo: estrategia
-- Revisada: 2026-11-16
+- Revisada: 2026-12-17
 - Estado: vigente (se actualiza cada vez que se evalúa algo del tema)
 - Relacionadas: `busqueda-web-para-agentes`, `rag-visual-vs-texto`, `memoria-de-agentes`, `evals-de-agentes-en-produccion`; entradas de `backlog.json` o `referencia.json`: `context-mode`, `rtk`, `headroom`, `superpowers`, `txtai`, `floorplan`, `memorilla`, `pi-coding-agent` (ahora `3-experimentos/arneses/pi`); `catalog.json`: `graph-explorer`, `fast-grep`, `cocoindex`, `llama-cpp`
 
@@ -19,6 +19,7 @@ Por familia, con el estado real de cada hallazgo:
 6. **Búsqueda web que devuelve extractos.** Ver la nota `busqueda-web-para-agentes`.
 7. **Indexar páginas como imagen en vez de texto** (`pixelrag`, en backlog): evita la pérdida del parser, pero una imagen también gasta contexto y hace falta un modelo con visión. Ver la nota `rag-visual-vs-texto`.
 8. **Metodologías que cargan instrucciones en cada sesión** (`superpowers`, en backlog): ordenan el flujo (preguntar, planear, probar, revisar) con skills que se inyectan solas; ayudan a no empezar a programar sin un plan, pero cada sesión paga el texto de arranque y los skills largos, y el flujo por defecto lanza un subagente por tarea con revisión posterior. Criterio: **una metodología que agrega pasos de revisión hay que medirla en tokens totales por tarea terminada, no en cuántas buenas prácticas sigue.**
+9. **Dos patrones para trabajo largo sin supervisión (de `sleepytoken`, en referencia; README leído el 2026-12-17, nada probado).** a) Cuando una respuesta no tiene respaldo en las notas, el agente la marca `Source: guess` y el informe final las lista primero con lo que las confirmaría: la incertidumbre queda visible en vez de enterrada. b) El traspaso entre agentes es un archivo `NOTES.md` con dónde quedó la tarea más un punto de control en git cada cierto tiempo, de modo que el agente siguiente retoma sin releer toda la conversación. Ambos sirven con un modelo local. Lo que no sirve para el lab es la herramienta: gasta cuota de suscripción que se reinicia, y un modelo local no tiene cuota; además sus bloqueos son en su mayoría instrucciones del prompt (el propio README lo dice).
 
 ## Lo que dicen pero no verificamos
 - Todas las cifras de ahorro de los autores (98%, 84%, 50%, 4.212 veces menos tokens): son de quien vende o publica la herramienta, sobre sus propios casos.
