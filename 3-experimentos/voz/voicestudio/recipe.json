@@ -56,5 +56,26 @@
   },
   "permissions": ["powershell: nvidia-smi *", "powershell: Invoke-WebRequest *", "powershell: Get-FileHash *", "powershell: Start-Process *", "bash: curl *"],
   "caution": "Licencia AGPL-3.0: si lo modificas y lo ofreces a otros por red tenes que publicar tu codigo. Los pesos NO se relicencian: el modelo por defecto tiene pesos CC-BY-NC (no comercial) y otros motores tienen terminos propios; el repo no da una autorizacion comercial. Clonar una voz exige consentimiento de quien habla. El backend viene sin autenticacion en loopback: no exponerlo a la red; si alguna vez se expone, definir OMNIVOICE_API_KEY desde una variable de entorno, nunca escrita en un archivo del repo. Si se usan las rutas del MCP (transcribe/clone_voice por ruta), limitarlas con OMNIVOICE_MCP_BASE_PATH.",
-  "verified_against": "README, LICENSE-NOTICE.md, docs/install/windows.md, docs/install/docker.md, docs/mcp.md, docs/api-auth.md y docs/benchmarks.md de debpalash/VoiceStudio, el release v0.5.7 (instalador y SHA256SUMS.txt) y el tag 0.5.7 en GHCR (2026-10-30). Los comandos NO se ejecutaron."
+  "verified_against": "README, LICENSE-NOTICE.md, docs/install/windows.md, docs/install/docker.md, docs/mcp.md, docs/api-auth.md y docs/benchmarks.md de debpalash/VoiceStudio, el release v0.5.7 (instalador y SHA256SUMS.txt) y el tag 0.5.7 en GHCR (2026-10-30). Los comandos NO se ejecutaron.",
+  "revision_2026_12_17": {
+    "checked_at": "2026-12-17",
+    "motivo": "un post nuevo (autor ajeno al proyecto) vuelve a difundir VoiceStudio; se revisaron de nuevo el repositorio, los releases y la documentacion. La receta y el pin NO se cambian: el hash de los pasos es el de v0.5.7.",
+    "verificado": {
+      "estrellas": 129346,
+      "forks": 14558,
+      "licencia": "AGPL-3.0 (la aplicacion)",
+      "creado": "2026-04-09",
+      "ultimo_push": "2026-12-17",
+      "ultima_version": "v0.6.1 (2026-12-12); entre la 0.5.7 del pin y esa hay al menos 0.5.10, 0.6.0 y 0.6.1",
+      "instalador_windows_0_6_1": "VoiceStudio-0.6.1-win-x64.exe, SIN firma (SmartScreen avisa), segun el README; no se bajo ni se verifico su hash",
+      "api_y_mcp": "API compatible con OpenAI en el puerto 3900 (transcripcion por archivo y por WebSocket con texto parcial y final; la de voz por /v1) y servidor MCP montado en /mcp con herramientas generate_speech, clone_voice, design_voice, transcribe, list_engines y otras; el MCP puede exigir clave de API desde 0.6.1 (dato de las notas de la version)",
+      "post_vs_realidad": "las 128 mil estrellas son ciertas (129 346). 'Gratis y de codigo abierto' vale solo para la aplicacion: el README dice que ninguna de las dos licencias cubre los pesos de los modelos, y el inventario de licencias del proyecto (63 repositorios de modelos) informa que ningun registro tiene el uso comercial 'revisado y autorizado'; los pesos por defecto de OmniVoice son no comerciales. Un comentario del post planteaba esto mismo. Las '646 idiomas' son afirmacion del README (de transcripcion y de generacion con OmniVoice), no medida aqui."
+    },
+    "no_verificado": [
+      "que /v1/audio/transcriptions devuelva tiempos por frase o por palabra (el concat AGENT-GUIDE lo necesita para subtitular un video): no lo vi en la documentacion que lei",
+      "latencia al primer audio y VRAM con la 3060 mientras corre llama-server (la propia receta ya lo marca como sin medir)",
+      "cuales de las novedades de 0.5.7 a 0.6.1 rompen o cambian algo de esta receta"
+    ],
+    "si_se_instala": "Cuando se vaya a instalar, rehacer la verificacion contra la version vigente (instalador, SHA256SUMS y notas de version) y decidir entonces si se actualiza el pin. Con 0.6.x, definir la clave de API tambien para el MCP."
+  }
 }
