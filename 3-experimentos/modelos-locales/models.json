@@ -436,6 +436,35 @@
       "runs_with": "vLLM o SGLang en servidores con varias GPU de datacenter; GGUF de la comunidad para llama.cpp, inalcanzables para una sola maquina de escritorio.",
       "caveats": "El post dice que esta 'por delante de Claude Opus 5.5 y GPT-6 Astra' en DeepSWE: en la tabla de la ficha la fila de DeepSWE compara contra otros modelos abiertos (Kimi, GLM, Mistral y otros), y ahi Kimi saca 77,9 contra 74,2 de Ergo; la comparacion con Opus y GPT no aparece en esa tabla. '#1 entre modelos abiertos de EE. UU.' es un recorte por pais. Las cifras son del propio Amazon, incluida una suite interna (FMR-Bench). Hay variantes de la comunidad sin salvaguardas (abliterated o uncensored) del mismo tamano: tampoco entran.",
       "to_test": []
+    },
+    {
+      "name": "VoxCPM2 (2B)",
+      "repo": "https://github.com/OpenBMB/VoxCPM",
+      "family": "OpenBMB (equipo de MiniCPM). El post habla de VoxCPM-0.5B, la primera version; la vigente es VoxCPM2 (README: 2B, abril de 2026), que es la que se registra aqui. Pesos: https://huggingface.co/openbmb/VoxCPM2",
+      "modality": "texto a voz, multilingue (30 idiomas, espanol incluido), con diseno de voz por descripcion y clonado de voz",
+      "status": "to_test",
+      "verified": {
+        "checked_at": "2026-12-17",
+        "license": "Apache-2.0 (codigo y pesos; la ficha de Hugging Face tambien dice apache-2.0)",
+        "params": "2,29 B en BF16 segun la ficha de Hugging Face; model.safetensors 4,58 GB mas audiovae.pth 0,38 GB",
+        "created": "2025-09-16 el repositorio; VoxCPM2 publicado en 2026-04 segun su README",
+        "format": "safetensors (PyTorch). Conversion GGUF de la comunidad enlazada por el README: DennisHuang648/VoxCPM2-GGUF (Apache-2.0; BaseLM Q8_0 1,73 GB + Acoustic F16 1,83 GB), para el motor llama.cpp-omni (MIT, 341 estrellas), con CPU, Vulkan y CUDA",
+        "stars": 44227,
+        "forks": 5051,
+        "last_push": "2026-11-09",
+        "source": "post leido en navegador (el enlace al repo esta en un comentario del propio autor del post); README completo bajado con curl; API de GitHub y de Hugging Face (ficha, tamanos de archivos y del GGUF). No se descargo ni ejecuto nada"
+      },
+      "estimate_weights_gb": 4.6,
+      "what_it_does": "Genera voz sin pasar por tokens de audio discretos: un modelo de lenguaje (MiniCPM-4) produce representaciones continuas y un transformador de difusion las convierte en audio a 48 kHz. Segun el README: 'diseno de voz' (crear una voz nueva desde una descripcion de genero, edad, tono, emocion y ritmo, sin audio de referencia), clonado controlable con un audio corto, clonado 'ultimo' con audio mas su transcripcion, streaming en tiempo real, y ajuste fino con SFT o LoRA. El README compara tres versiones: VoxCPM2 pide unos 8 GB de VRAM y RTF ~0,30 en una RTX 4090 con PyTorch (~0,13 con Nano-vLLM); VoxCPM-0.5B, la del post, ~5 GB y RTF ~0,17.",
+      "why_for_the_lab": "Candidato de voz para Jarvis: soporta espanol y tiene licencia Apache-2.0 en codigo y pesos, sin la restriccion no comercial de Higgs TTS 3 ni de los pesos CC-BY-NC que usa voicestudio por defecto, y una ruta GGUF que podria convivir con el Qwen de llama-server. Esa ruta pesa unos 3,6 GB en total (Q8_0 mas el modelo acustico), contra los ~8 GB de la version PyTorch, que en la 3060 no entra junto a un Qwen cargado.",
+      "runs_with": "Python y PyTorch con CUDA (pip, CLI y demo web con python app.py); servidor de alto rendimiento con Nano-vLLM-VoxCPM o vLLM-Omni (compatible con la API de OpenAI); o llama.cpp-omni con los GGUF. Para la cadena de voz de hf-speech-to-speech (backlog.json) serviria un servidor /v1/audio/speech compatible con OpenAI. No verifique cual de esas rutas anda en Windows.",
+      "caveats": "Las cifras (RTF, VRAM) son del autor, en una RTX 4090; no hay medicion en la 3060 y la VRAM real al generar con textos largos no esta medida. El post cita el RTF de 0,17 de la version 0.5B: VoxCPM2 es mas pesado (README: ~0,30). La calidad en espanol rioplatense no esta verificada: el README solo lista el idioma entre los 30 y avisa que diseno de voz y clonado controlable 'varian entre corridas' (probar 1 a 3 veces). Un comentario del post dice que en una laptop con una 5070 el modo triton-windows fue mas lento que PyTorch y que conviene desactivar la optimizacion, y que 'destruyo' a Chatterbox en calidad: es una opinion de un lector, sin datos. La conversion a GGUF no es oficial del proyecto (la hace un tercero) y el README da RTF ~1,76 en un Apple M4 Pro, no en NVIDIA. Clonar la voz de otra persona sin permiso esta 'estrictamente prohibido' por el propio README (suplantacion, fraude, desinformacion) y recomienda marcar el contenido como generado por IA: en el lab, clonar solo la voz propia o voces con permiso. Ultimo cambio en el repo hace 5 semanas y 195 issues abiertos.",
+      "to_test": [
+        "probar primero la ruta GGUF (llama.cpp-omni con BaseLM Q8_0 y Acoustic F16) en Windows: si compila o hay binario, y medir VRAM con nvidia-smi con y sin el Qwen cargado en llama-server",
+        "generar 10 frases en espanol rioplatense con diseno de voz y comparar con voicestudio/voicebox: inteligibilidad, acento, estabilidad entre 3 corridas",
+        "medir latencia al primer audio en modo streaming con la 3060, que es lo que importa para una cadena de voz",
+        "clonar la voz propia con un audio de 10 segundos y verificar si el resultado se parece sin transcripcion y con transcripcion"
+      ]
     }
   ]
 }
