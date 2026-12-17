@@ -7,6 +7,7 @@
 ## Estructura
 | Carpeta | Contenido |
 |---|---|
+| `modelos-locales/README.md` | Lista legible de los modelos investigados (tipo, estado, peso estimado, licencia). Se genera desde `models.json` con `generar-readme.py` |
 | `modelos-locales/models.json` | Modelos candidatos para la GPU del lab: licencia, memoria estimada, qué probar |
 | `modelos-locales/llama-cpp/` | Receta del servidor local (el modelo que usan OpenCode y Pi) |
 | `modelos-locales/unsloth/` | Receta para afinar modelos de 8 a 14 B |
