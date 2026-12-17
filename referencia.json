@@ -415,6 +415,26 @@
       "summary": "CLI en Rust que, de noche, gasta la cuota de suscripcion que te sobra (Claude Code, Codex, Gemini CLI y otros agentes que ya tengas con sesion iniciada): lee tus sesiones de agentes, notas, TODO y issues, ordena las ideas, elige las de la noche, escribe un SPEC.md por idea haciendole preguntas al propio agente, que se las responde con tus notas (lo que ninguna nota respalda queda marcado 'Source: guess' y va primero en el informe de la manana), y ejecuta el trabajo en paralelo. Cuando un agente llega a su limite, guarda un punto de control en git y otro agente retoma desde NOTES.md; el que se quedo vuelve cuando se reinicia su ventana.",
       "caution": "No sirve para el lab como herramienta: su premisa es aprovechar cuota de suscripcion que se reinicia, y un Qwen local en llama-server no tiene cuota ni limite que se agote; la lista de agentes que 'conoce su presupuesto' no incluye a un modelo local. Seguridad, segun su propio README: casi todo es una instruccion en el prompt y no un bloqueo. Claude Code corre con Bash permitido y solo bloquea git push, gh y publicar en npm o cargo, por el comienzo del comando (el README admite que 'git -C . push' o 'sh -c' lo esquivan, y que pnpm publish o un POST con curl no estan bloqueados); Codex corre con red abierta; Gemini, Cursor, OpenCode, Aider (--yes-always), Amp (--dangerously-allow-all) y otros se lanzan sin ningun bloqueo ni sandbox. Lee sesiones de agentes, notas, repos, Apple Notes y, si hay tokens, Notion, Linear y Jira; un issue ajeno que llegue a ese texto es una via de inyeccion que el README reconoce como 'solo un prompt'. Los puntos de control corren fuera del sandbox del agente (un filtro 'clean' en el .git de la tarea se ejecuta). Usar varias cuentas o cuota de suscripcion de forma automatica puede chocar con los terminos del proveedor: no lo verifique. Hay 89 issues abiertos en 9 dias. Hay copias con el mismo nombre en GitHub (por ejemplo sleepytoken-app/sleepytoken, de 2026-12-15, 'lightweight installer'): instalar solo desde el repo del autor, y el README avisa que existe un token cripto falso con su nombre.",
       "promote_when": "No se prueba. Se toman dos ideas, ya anotadas en knowledge/contexto-en-agentes.md: (1) marcar como suposicion toda respuesta que ninguna fuente respalde y listarlas primero en el informe; (2) el traspaso entre agentes por un archivo NOTES.md mas un punto de control en git. Se reevalua solo si agrega soporte documentado para un modelo local sin cuota y un sandbox real para todos los agentes."
+    },
+    {
+      "name": "claude-code-best-practice",
+      "capa": "1-skills-plugins",
+      "repo": "https://github.com/shanraisshan/claude-code-best-practice",
+      "lens": "lab",
+      "status": "reference_only",
+      "verified": {
+        "stars": 72052,
+        "forks": 7079,
+        "license": "MIT",
+        "language": "HTML (es sobre todo documentacion en Markdown)",
+        "created": "2025-10-31",
+        "last_push": "2026-12-17",
+        "checked_at": "2026-12-17",
+        "source": "post leido en navegador (no es del autor del repo y termina con una publicidad de otro producto); enlace resuelto por la pagina intermedia de LinkedIn; API de GitHub; README completo bajado con curl (seccion de consejos de contexto y de CLAUDE.md leidas). No se instalo ni ejecuto nada"
+      },
+      "summary": "Coleccion de documentacion sobre como trabajar con Claude Code, de shanraisshan: una tabla de conceptos (subagentes, comandos, skills, hooks, servidores MCP, plugins, ajustes, linea de estado), un flujo de ejemplo ('/weather-orchestrator', que encadena comando, agente y skill), enlaces a flujos de trabajo de otras personas (incluidos los consejos publicados por Boris Cherny y Thariq, de Anthropic, en X) y 84 consejos con su fuente por categoria (indicaciones, planificacion, contexto, sesion, CLAUDE.md, agentes y otras).",
+      "caution": "Es una lista de lecturas, no una herramienta: para el lab no hay nada que instalar. Todo es de Claude Code (su CLAUDE.md, sus comandos y su /compact): el lab corre OpenCode o Pi con un Qwen local, donde la mayoria no aplica tal cual. El post dice '69K+ estrellas' y hoy son 72 052; el resto de lo que resume el post coincide con el README (84 consejos, el limite de 200 lineas para CLAUDE.md, preferir iTerm, Ghostty o tmux al terminal del IDE, el flujo weather-orchestrator). Los consejos son opiniones citadas de personas y de publicaciones en X, no mediciones, y el repo dice estar 'actualizado con Claude Code' (insignia del 16 de diciembre), asi que parte del texto lo escribe un modelo: contrastar con la documentacion oficial antes de adoptar algo. El repo tiene patrocinadores (Disrupt y Articos, mencionados al comienzo). Un comentario del post ofrece un plugin propio para bloquear secretos con hooks; no se evaluo y no se sigue.",
+      "promote_when": "No se promueve. Lo util para el lab ya esta anotado en knowledge/contexto-en-agentes.md (punto 10: cuatro consejos de manejo de contexto, con la cuenta en fraccion de la ventana y sin medir con Qwen). Para el uso en equipo, queda como lectura para quien arme skills o plugins; se contrasta con la documentacion oficial."
     }
   ]
 }
