@@ -692,6 +692,27 @@
       "summary": "Plugin de MCP y skills (Claude Code, Codex, Cursor, Antigravity y cualquier cliente MCP) que graba la pantalla o el navegador, lo edita y deja un video de demostracion de un cambio de interfaz para pegar en una solicitud de cambios. La edicion es declarativa: un archivo 'screenplay.json' (version 1) con recortes, aceleraciones (>>), zoom de camara con keyframes, subtitulos, resaltados y mascaras de privacidad, que un renderizador propio sin dependencias convierte a MP4, WebM o GIF con ffmpeg; el mismo guion produce siempre el mismo video. Trae seis skills (planificar, grabar, editar, capturar imagenes, compartir y decidir cuando ofrecer el video) y un modo antes/despues lado a lado. Para subir a una PR o MR pide que la persona apruebe el borrador.",
       "caution": "Es una herramienta para demostrar cambios de interfaz, no un editor de video general: la 'inteligencia' esta en que el agente escribe el guion a partir de los eventos (clics, teclado) que el grabador registra, no en detectar cortes en un video cualquiera. El post es del propio autor y su frase 'Software is now solved' y el 'reverse engineer anything' con un 'enjambre de agentes' son marketing: no verifique que el plugin cubra lo del producto cerrado que dice imitar. Plataformas: el README no menciona Windows; la grabacion del navegador (Playwright con el protocolo de Chrome) detecta la plataforma, incluida 'windows' segun la skill, y la captura nativa de escritorio la documenta para macOS, Linux y simuladores; en Windows no esta verificado. La mascara de privacidad es automatica pero un comentario del post senala el riesgo real: un campo que nunca se reconocio no se enmascara y en el video parece interfaz normal, asi que hay que revisar el borrador completo antes de aprobar y no grabar datos reales. Al compartir sube video a una solicitud de cambios del sitio de codigo (hace falta una sesion iniciada): solo con la aprobacion explicita y nunca contenido de otra persona. Pide Node 22 o mas y ffmpeg en el PATH. El plugin es nuevo (0.1.0).",
       "promote_when": "Probar en el lab en una carpeta descartable, con una pagina web de prueba propia (sin datos reales): 'open-capture doctor --json' para ver si corre en Windows; grabar con Playwright un flujo de 3 clics, y pedirle al Qwen local (por OpenCode o Pi) que arme el screenplay.json con la skill capture-edit; medir si el guion valida a la primera, cuantos intentos hacen falta y tokens por video terminado. Para la linea 'editor de video inteligente' de 3-experimentos/video: su valor es el diseno (el modelo decide en un JSON declarativo y un renderizador determinista lo ejecuta con ffmpeg); estudiar el esquema del screenplay y el renderizador como base de una capa de decision que alimente a concat o a ffmpeg."
+    },
+    {
+      "name": "defuddle",
+      "capa": "2-proyectos",
+      "repo": "https://github.com/kepano/defuddle",
+      "lens": "lab",
+      "status": "needs_review",
+      "verified": {
+        "stars": 10406,
+        "forks": 512,
+        "license": "MIT",
+        "language": "TypeScript",
+        "created": "2025-02-27",
+        "last_push": "2026-11-21",
+        "version": "0.19.13 en npm",
+        "checked_at": "2026-12-18",
+        "source": "descubierto por la skill 'defuddle' del paquete obsidian-skills (referencia.json); API de GitHub, npm y README bajados con curl. No se instalo ni ejecuto nada"
+      },
+      "summary": "Libreria y CLI de Node que extrae el contenido principal de una pagina web (de una URL, un archivo HTML o la entrada estandar) y lo devuelve limpio en HTML o Markdown, sin barras laterales, cabeceras, pies ni comentarios, con metadatos (titulo, autor, schema.org). Nacio para Obsidian Web Clipper y se presenta como reemplazo de Mozilla Readability. CLI: 'defuddle parse <url> --md'.",
+      "caution": "El propio README dice en la primera linea: 'defuddle es muy un trabajo en progreso' (version 0.19), y no trae cifras de comparacion con otros extractores. El ahorro de tokens que menciona la skill de Obsidian ('para ahorrar tokens') es una afirmacion no medida aqui. Necesita Node y, en su uso desde Node, un DOM aparte (JSDOM, linkedom o happy-dom): no verifique como lo resuelve el CLI. Ultimo cambio hace 4 semanas. Ya esta en el lab otro extractor, trafilatura (Python, mas viejo y con mas descargas); este es la alternativa de Node.",
+      "promote_when": "Probarlo en el lab junto con trafilatura sobre las mismas 10 paginas reales (documentacion y posts de este flujo): comparar tokens de la salida contra el HTML crudo y contra trafilatura, y si conserva bien tablas y bloques de codigo, que es lo que mas importa para un agente de programacion. Si no mejora a trafilatura, se descarta; si lo hace en codigo y tablas, se anota como el extractor por defecto de Node."
     }
   ]
 }

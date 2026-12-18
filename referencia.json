@@ -435,6 +435,27 @@
       "summary": "Coleccion de documentacion sobre como trabajar con Claude Code, de shanraisshan: una tabla de conceptos (subagentes, comandos, skills, hooks, servidores MCP, plugins, ajustes, linea de estado), un flujo de ejemplo ('/weather-orchestrator', que encadena comando, agente y skill), enlaces a flujos de trabajo de otras personas (incluidos los consejos publicados por Boris Cherny y Thariq, de Anthropic, en X) y 84 consejos con su fuente por categoria (indicaciones, planificacion, contexto, sesion, CLAUDE.md, agentes y otras).",
       "caution": "Es una lista de lecturas, no una herramienta: para el lab no hay nada que instalar. Todo es de Claude Code (su CLAUDE.md, sus comandos y su /compact): el lab corre OpenCode o Pi con un Qwen local, donde la mayoria no aplica tal cual. El post dice '69K+ estrellas' y hoy son 72 052; el resto de lo que resume el post coincide con el README (84 consejos, el limite de 200 lineas para CLAUDE.md, preferir iTerm, Ghostty o tmux al terminal del IDE, el flujo weather-orchestrator). Los consejos son opiniones citadas de personas y de publicaciones en X, no mediciones, y el repo dice estar 'actualizado con Claude Code' (insignia del 16 de diciembre), asi que parte del texto lo escribe un modelo: contrastar con la documentacion oficial antes de adoptar algo. El repo tiene patrocinadores (Disrupt y Articos, mencionados al comienzo). Un comentario del post ofrece un plugin propio para bloquear secretos con hooks; no se evaluo y no se sigue.",
       "promote_when": "No se promueve. Lo util para el lab ya esta anotado en knowledge/contexto-en-agentes.md (punto 10: cuatro consejos de manejo de contexto, con la cuenta en fraccion de la ventana y sin medir con Qwen). Para el uso en equipo, queda como lectura para quien arme skills o plugins; se contrasta con la documentacion oficial."
+    },
+    {
+      "name": "obsidian-skills",
+      "capa": "1-skills-plugins",
+      "repo": "https://github.com/obsidianmd/obsidian-skills",
+      "lens": "lab",
+      "status": "reference_only",
+      "verified": {
+        "stars": 59247,
+        "forks": 4113,
+        "license": "MIT",
+        "language": "Shell (son archivos de Markdown con unos scripts)",
+        "created": "2026-01-02",
+        "last_push": "2026-12-14",
+        "version": "1.2.4",
+        "checked_at": "2026-12-18",
+        "source": "post leido en navegador (de un tercero, con 1 comentario sin datos); enlace resuelto por la pagina intermedia de LinkedIn; API de GitHub; README completo y las skills obsidian-cli y defuddle bajadas con curl. No se instalo ni ejecuto nada"
+      },
+      "summary": "Paquete de siete skills oficiales de Obsidian (la aplicacion de notas) que ensenan a un agente a trabajar con su formato en vez de adivinarlo: obsidian-markdown (enlaces con corchetes dobles, propiedades, avisos, incrustaciones), obsidian-bases (archivos .base con vistas y filtros), json-canvas (lienzos .canvas, un formato abierto), obsidian-cli (manejar una boveda con la CLI de Obsidian, que exige la aplicacion abierta), obsidian-headless (sincronizar y publicar sin la aplicacion), defuddle (extraer Markdown limpio de una pagina web) y knap (generar Markdown desde plantillas con datos JSON o CSV). Siguen la especificacion abierta de Agent Skills; el README lista decenas de agentes compatibles, incluidos OpenCode y Pi por la ruta de copiar las carpetas.",
+      "caution": "El post dice 'licencia MIT y mas de 58.000 estrellas': es cierto (59 247). La idea que destaca el post, que la herramienta ensene su propio formato al agente, es buena y verificada en el contenido, pero aporta valor solo si se usa Obsidian: no hay evidencia en el lab de que se use (las notas del lab son Markdown plano en knowledge/). El README es un manual de instalacion para muchas plataformas con tiendas de plugins propias; para el lab sirve solo la via de copiar las carpetas de plugins/obsidian/skills/. La skill obsidian-cli exige la aplicacion abierta y advierte que la CLI devuelve codigo 0 aun si falla. Las instrucciones dentro de los SKILL.md son texto externo del proyecto: se leen antes de cargarlas.",
+      "promote_when": "No se promueve ahora. Dos usos posibles, a decidir con el usuario: (1) si el lab o el uso personal pasa a manejar las notas en Obsidian, instalar obsidian-markdown copiando su carpeta a la carpeta de skills del agente; (2) la skill defuddle ya motivo su propia entrada en backlog.json (defuddle), que es lo util para el contexto. El patron de una skill que ensena el formato propio de una herramienta al agente queda como modelo para las skills del lab."
     }
   ]
 }
