@@ -2,15 +2,15 @@
 
 **Este archivo se genera; no se edita a mano.** La fuente es `models.json` (en esta carpeta). Para actualizarlo despues de agregar o cambiar un modelo: `python -I 3-experimentos/modelos-locales/generar-readme.py`.
 
-Hay **24 modelos** anotados para el laboratorio (Windows, NVIDIA RTX 3060, 12 GB de VRAM). Para saber si un modelo ya se miro, buscar su nombre en esta pagina (Ctrl+F): si esta, el detalle completo (que dice la ficha, que falta verificar, que probar) esta en su entrada de `models.json`.
+Hay **25 modelos** anotados para el laboratorio (Windows, NVIDIA RTX 3060, 12 GB de VRAM). Para saber si un modelo ya se miro, buscar su nombre en esta pagina (Ctrl+F): si esta, el detalle completo (que dice la ficha, que falta verificar, que probar) esta en su entrada de `models.json`.
 
-Resumen: **12** para probar, **9** por investigar, **3** descartados.
+Resumen: **13** para probar, **9** por investigar, **3** descartados.
 
 **Como leer la tabla.** *Peso est.* son los GB de los parametros en BF16 (parametros × 2 bytes) segun la ficha del modelo: es una **estimacion, no esta medida en la 3060**, no cuenta activaciones ni contexto, y no refleja una cuantizacion ni que un MoE tenga los expertos en la RAM. "—" quiere decir que no hay cifra. Medir siempre con `nvidia-smi`. La VRAM es una sola y se comparte entre el modelo de lenguaje, la voz y cualquier otro que se cargue a la vez.
 
 Estados: **para probar** (`to_test`): los datos publicados dicen que entra y sirve; falta correrlo en el lab y medir; **por investigar** (`to_research`): hay una pista interesante pero faltan datos (formatos, memoria real, licencia o calidad en el idioma que se necesita); **descartados** (`not_for_lab`): investigado y descartado para el lab (el motivo esta en la entrada).
 
-## Para probar (12)
+## Para probar (13)
 
 | Modelo | Tipo | Peso est. (GB) | Licencia | Revisado |
 |---|---|---:|---|---|
@@ -26,6 +26,7 @@ Estados: **para probar** (`to_test`): los datos publicados dicen que entra y sir
 | [SmolVLM2 (256M, 500M y 2.2B) - video e imagen](https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct) | vision / multimodal | 0.3 | Apache-2.0 | 2026-11-19 |
 | [Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) | voz a voz | — | Apache-2.0 | 2026-12-03 |
 | [VoxCPM2 (2B)](https://github.com/OpenBMB/VoxCPM) | texto a voz | 4.6 | Apache-2.0 | 2026-12-17 |
+| [Muse Glimmer 1.5 (30B, denso)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | vision / multimodal | 59.6 | Apache-2.0 | 2026-12-21 |
 
 ## Por investigar (9)
 
