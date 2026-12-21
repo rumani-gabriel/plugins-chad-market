@@ -32,7 +32,7 @@
       "kind": "criterio",
       "tags": ["llm", "serving", "llama-cpp", "vllm", "sglang", "kv-cache", "windows"],
       "file": "knowledge/servir-modelos-locales.md",
-      "checked_at": "2026-11-16"
+      "checked_at": "2026-12-21"
     },
     {
       "id": "modelos-flash-engram",
