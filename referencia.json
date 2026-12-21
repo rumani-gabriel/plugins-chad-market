@@ -456,6 +456,27 @@
       "summary": "Paquete de siete skills oficiales de Obsidian (la aplicacion de notas) que ensenan a un agente a trabajar con su formato en vez de adivinarlo: obsidian-markdown (enlaces con corchetes dobles, propiedades, avisos, incrustaciones), obsidian-bases (archivos .base con vistas y filtros), json-canvas (lienzos .canvas, un formato abierto), obsidian-cli (manejar una boveda con la CLI de Obsidian, que exige la aplicacion abierta), obsidian-headless (sincronizar y publicar sin la aplicacion), defuddle (extraer Markdown limpio de una pagina web) y knap (generar Markdown desde plantillas con datos JSON o CSV). Siguen la especificacion abierta de Agent Skills; el README lista decenas de agentes compatibles, incluidos OpenCode y Pi por la ruta de copiar las carpetas.",
       "caution": "El post dice 'licencia MIT y mas de 58.000 estrellas': es cierto (59 247). La idea que destaca el post, que la herramienta ensene su propio formato al agente, es buena y verificada en el contenido, pero aporta valor solo si se usa Obsidian: no hay evidencia en el lab de que se use (las notas del lab son Markdown plano en knowledge/). El README es un manual de instalacion para muchas plataformas con tiendas de plugins propias; para el lab sirve solo la via de copiar las carpetas de plugins/obsidian/skills/. La skill obsidian-cli exige la aplicacion abierta y advierte que la CLI devuelve codigo 0 aun si falla. Las instrucciones dentro de los SKILL.md son texto externo del proyecto: se leen antes de cargarlas.",
       "promote_when": "No se promueve ahora. Dos usos posibles, a decidir con el usuario: (1) si el lab o el uso personal pasa a manejar las notas en Obsidian, instalar obsidian-markdown copiando su carpeta a la carpeta de skills del agente; (2) la skill defuddle ya motivo su propia entrada en backlog.json (defuddle), que es lo util para el contexto. El patron de una skill que ensena el formato propio de una herramienta al agente queda como modelo para las skills del lab."
+    },
+    {
+      "name": "praisonai",
+      "capa": "2-proyectos",
+      "repo": "https://github.com/MervinPraison/PraisonAI",
+      "lens": "lab",
+      "status": "reference_only",
+      "verified": {
+        "stars": 10567,
+        "forks": 1742,
+        "license": "MIT",
+        "language": "Python",
+        "created": "2024-03-19",
+        "last_push": "2026-12-21",
+        "version": "4.9.11 en PyPI (2026-12-21); 870 versiones publicadas",
+        "checked_at": "2026-12-21",
+        "source": "post leido en navegador (sin comentarios visibles; el enlace al repo resuelto por la pagina intermedia de LinkedIn); API de GitHub; PyPI; pypistats; README completo bajado con curl. No se instalo ni ejecuto nada"
+      },
+      "summary": "Framework Python para equipos de agentes: flujos secuenciales, en paralelo, con enrutamiento, bucles y traspasos; memoria persistente y RAG; un gateway que expone los agentes como bots en Telegram, Discord, Slack, WhatsApp y otros; servidor MCP (el README muestra 85 herramientas para Cursor); limites de iteraciones y de presupuesto por agente; aprobacion humana antes de herramientas riesgosas; y ejecucion de herramientas en Docker, E2B u otros. Acepta modelos locales por Ollama, vLLM o LM Studio con una cadena 'ollama/modelo' y base_url; el README dice que no envia telemetria salvo que se active.",
+      "caution": "Es un framework para CONSTRUIR sistemas de agentes en Python; el lab ya tiene arneses (OpenCode, Pi) y no hay una tarea que lo pida. (1) Las cifras del post: el README dice '9.3K estrellas' y hoy son 10 567, y '2M+ descargas' viene de una insignia de pepy que no verifique; pypistats muestra unas 124 000 descargas sin espejos en los ultimos 181 dias, que es otra magnitud (no cuentan lo mismo, pero la distancia es grande). Que 'Elon Musk lo retuiteo' no lo pude verificar y no es senal de calidad. (2) '100+ modelos' y '22 clientes MCP' salen del README y de la documentacion, que no lei; del MCP solo vi la cifra de 85 herramientas. (3) 870 versiones, 265 issues abiertos y un README de 75 KB: superficie enorme y muy cambiante, con dependencias pesadas; para un uso de agentes con modelo local eso es un riesgo de mantenimiento. (4) Su demo local usa llama3.2 por Ollama, un modelo chico; no hay evidencia de que equipos de agentes anden bien con un Qwen de 3B activos, y cada agente extra multiplica los tokens por tarea terminada. (5) El gateway conecta agentes con herramientas a Telegram, WhatsApp, Slack y correo: es una superficie de entrada no confiable (mensajes ajenos que llegan al agente); no exponerlo sin aprobaciones y sin sandbox. (6) El post es un resumen de la lista de caracteristicas del README, sin prueba propia.",
+      "promote_when": "No se prueba ahora. Dos ideas para tomar como referencia: los topes explicitos de iteraciones y presupuesto con parada (`max_iter`, `max_budget`) y la aprobacion humana antes de herramientas riesgosas, utiles como criterios para evaluar cualquier arnes del lab. Se reevalua solo si aparece una tarea de varios agentes con modelo local que OpenCode o Pi no resuelvan; entonces, en una carpeta descartable, un equipo de dos agentes con llama-server (compatible con OpenAI) y medir tokens por tarea completada contra un solo agente."
     }
   ]
 }
