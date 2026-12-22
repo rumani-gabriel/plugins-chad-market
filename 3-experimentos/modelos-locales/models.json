@@ -492,6 +492,57 @@
         "comparar calidad en espanol y con un PDF complejo (la queja del comentario) contra Qwen3.8-27B",
         "si el tokens/s es de un digito, descartar como modelo de trabajo y dejarlo solo para tareas de vision o video puntuales"
       ]
+    },
+    {
+      "name": "Qwen4-35B-A3B",
+      "repo": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "family": "Qwen4 (Alibaba). GGUF de terceros: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "modality": "texto + imagen (codificador de vision incluido)",
+      "status": "to_test",
+      "verified": {
+        "params": "35 B en total con 3 B activos (MoE); los safetensors suman 56.8 B de valores porque incluyen una tabla de n-gramas por capa ('engram') de 20.5 B de valores y el codificador de vision",
+        "license": "Apache-2.0, sin acceso restringido",
+        "created": "2026-12-03 (repo); pesos sin cambios desde el 2026-12-07, cuando solo se actualizo el modulo MTP",
+        "format": "safetensors BF16 de 113.6 GB; GGUF de terceros (Unsloth y otros); contexto nativo de 1,048,576 tokens",
+        "downloads": "475,674; 11,231 'me gusta'",
+        "checked_at": "2026-12-22",
+        "source": "API de Hugging Face y ficha del modelo; ficha del ajuste fino que lo usa (indica como correr los GGUF)"
+      },
+      "estimate_weights_gb": 113.6,
+      "what_it_does": "Modelo MoE de Alibaba de la familia Qwen4: atencion hibrida (lineal y dispersa), contexto de 1M, orientado a tareas largas de agente y programacion. La ficha dice que mejora la eficiencia de tokens: 'menos rondas por tarea y razonamiento mas conciso', con niveles de esfuerzo mejor separados.",
+      "why_for_the_lab": "Es el mismo tipo de modelo que ya corre el lab (MoE de 3 B activos con los expertos en RAM), asi que entra en el mismo llama-server con --n-cpu-moe, y la afirmacion de 'menos tokens por tarea' es justo la metrica que prioriza el lab. Es el sucesor natural de Qwen3.6-35B-A3B y el modelo base de varios ajustes finos populares.",
+      "runs_with": "llama.cpp con un build que soporte Qwen4 y la opcion --ple (segun la ficha de un ajuste fino, sin ese soporte no arranca); Ollama 0.40.21 o mas nuevo y LM Studio solo con un script que une cuantizacion y tabla. No verifique cual build de llama.cpp lo trae ni si anda en Windows con CUDA.",
+      "caveats": "Hay que bajar DOS cosas: la cuantizacion (Q4_K_M unos 22 GB) y la tabla de n-gramas, que vive en la RAM (11.5 GB la IQ4_NL, 21.8 GB la Q8_0); con 64 GB de RAM caben ambas, pero la tabla no esta en el modelo de una sola pieza. La eficiencia de tokens y toda la calidad son autoinformadas por Alibaba; no hay medicion propia ni en la 3060. Los 3 B activos y los expertos en RAM dan una velocidad que no esta medida con esta arquitectura nueva.",
+      "to_test": [
+        "con llama.cpp reciente y los GGUF de Unsloth (Q4_K_M mas la tabla IQ4_NL), correr con -ot per_layer_token_embd=CPU y --n-cpu-moe; anotar tok/s, VRAM y RAM",
+        "las mismas 5 tareas que Qwen3.6-35B-A3B y gpt-oss-20b con tokens de salida por tarea terminada, a esfuerzo 'low' y 'high'",
+        "si el soporte no esta en llama.cpp oficial, anotarlo y reintentar mas adelante"
+      ]
+    },
+    {
+      "name": "Qwen4-35B-A3B Fable-5 Coding Distilled (ajuste fino de terceros)",
+      "repo": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+      "family": "Ajuste fino de banyohavlusu23 sobre Qwen4-35B-A3B. El post habla de una conversion de otra persona (alecscash) a formato Basalt, que solo corre en GPU Blackwell y no es GGUF",
+      "modality": "texto (el GGUF no trae el proyector de vision)",
+      "status": "to_research",
+      "verified": {
+        "params": "35 B con 3 B activos; LoRA de rango 32 en BF16 fusionada",
+        "license": "Apache-2.0 declarada (la del modelo base); el origen de los datos de entrenamiento no es de la persona que lo publica, ver advertencias",
+        "created": "2026-12-08; actualizado el 2026-12-21",
+        "format": "GGUF de 13.7 GB (IQ2_XXS) a 39.6 GB (Q8_0), mas el adaptador LoRA; la conversion Basalt del post pesa 32.7 GiB (Q4_K_M) y 53.7 GB (Q8_0), muy por encima de un GGUF equivalente (22.0 y 39.6 GB)",
+        "downloads": "791,937 el GGUF original; 656 y 131 las dos conversiones Basalt",
+        "checked_at": "2026-12-22",
+        "source": "API de Hugging Face, fichas del GGUF original y de las dos conversiones Basalt, ficha del conjunto de datos y del repo del motor"
+      },
+      "estimate_weights_gb": 71.8,
+      "what_it_does": "Ajuste fino ligero de Qwen4-35B-A3B para que programe y depure 'al estilo de Fable 5', entrenado con 400 trayectorias durante 1 epoca (50 pasos de optimizador) a partir de un conjunto de datos de trazas de agente. Trae 7 cuantizaciones GGUF y el LoRA.",
+      "why_for_the_lab": "Solo como referencia de lo que circula: es la version popular del modelo base, pero con un ajuste tan chico es mas probable que cambie el estilo que la capacidad. Para el lab importa primero el modelo base (Qwen4-35B-A3B), y esto se compara despues contra el base con las mismas tareas.",
+      "runs_with": "GGUF por llama.cpp con --ple y la tabla de n-gramas aparte; para Ollama o LM Studio hay un script. La conversion del post usa el motor Basalt, que exige una GPU NVIDIA Blackwell (RTX 50 y similares): NO corre en la RTX 3060 del lab (Ampere) ni con llama.cpp u Ollama.",
+      "caveats": "(1) Lo del post no sirve para el lab: la conversion Basalt es solo para Blackwell y la propia ficha dice que 'no se ha medido' ni calidad ni velocidad, y que la prueba de calidad de imagen no se hizo. Es una conversion de formato, no un ajuste nuevo. (2) Ninguna de las fichas publica un benchmark: no hay forma de saber si programa mejor que el modelo base; 400 muestras en 50 pasos es un ajuste muy chico. (3) PROCEDENCIA: los datos son trazas de un modelo comercial ('Claude Fable 5 Agent Traces', licencia CC-BY-4.0, generadas por maquina). La licencia del conjunto de datos no reemplaza los terminos de uso del proveedor del modelo que las genero, que en general restringen entrenar otros modelos con sus salidas; no lo verifique contra esos terminos. Para uso comercial o de equipo, no confiar en este ajuste sin revisarlo. (4) El publicador pide donaciones en la ficha, y un comentario del post dice que el modelo 'supero a DeepSeek y a Claude' en tareas de ciberseguridad de una empresa: es una opinion sin datos. (5) Mismas advertencias del modelo base: tabla de n-gramas aparte y soporte de llama.cpp sin verificar.",
+      "to_test": [
+        "solo despues de medir el modelo base: mismas 5 tareas, mismos topes de tokens y esfuerzo, y comparar tokens por tarea terminada contra el base",
+        "descartar para trabajo de equipo mientras no se aclare la procedencia de los datos de entrenamiento"
+      ]
     }
   ]
 }

@@ -477,6 +477,27 @@
       "summary": "Framework Python para equipos de agentes: flujos secuenciales, en paralelo, con enrutamiento, bucles y traspasos; memoria persistente y RAG; un gateway que expone los agentes como bots en Telegram, Discord, Slack, WhatsApp y otros; servidor MCP (el README muestra 85 herramientas para Cursor); limites de iteraciones y de presupuesto por agente; aprobacion humana antes de herramientas riesgosas; y ejecucion de herramientas en Docker, E2B u otros. Acepta modelos locales por Ollama, vLLM o LM Studio con una cadena 'ollama/modelo' y base_url; el README dice que no envia telemetria salvo que se active.",
       "caution": "Es un framework para CONSTRUIR sistemas de agentes en Python; el lab ya tiene arneses (OpenCode, Pi) y no hay una tarea que lo pida. (1) Las cifras del post: el README dice '9.3K estrellas' y hoy son 10 567, y '2M+ descargas' viene de una insignia de pepy que no verifique; pypistats muestra unas 124 000 descargas sin espejos en los ultimos 181 dias, que es otra magnitud (no cuentan lo mismo, pero la distancia es grande). Que 'Elon Musk lo retuiteo' no lo pude verificar y no es senal de calidad. (2) '100+ modelos' y '22 clientes MCP' salen del README y de la documentacion, que no lei; del MCP solo vi la cifra de 85 herramientas. (3) 870 versiones, 265 issues abiertos y un README de 75 KB: superficie enorme y muy cambiante, con dependencias pesadas; para un uso de agentes con modelo local eso es un riesgo de mantenimiento. (4) Su demo local usa llama3.2 por Ollama, un modelo chico; no hay evidencia de que equipos de agentes anden bien con un Qwen de 3B activos, y cada agente extra multiplica los tokens por tarea terminada. (5) El gateway conecta agentes con herramientas a Telegram, WhatsApp, Slack y correo: es una superficie de entrada no confiable (mensajes ajenos que llegan al agente); no exponerlo sin aprobaciones y sin sandbox. (6) El post es un resumen de la lista de caracteristicas del README, sin prueba propia.",
       "promote_when": "No se prueba ahora. Dos ideas para tomar como referencia: los topes explicitos de iteraciones y presupuesto con parada (`max_iter`, `max_budget`) y la aprobacion humana antes de herramientas riesgosas, utiles como criterios para evaluar cualquier arnes del lab. Se reevalua solo si aparece una tarea de varios agentes con modelo local que OpenCode o Pi no resuelvan; entonces, en una carpeta descartable, un equipo de dos agentes con llama-server (compatible con OpenAI) y medir tokens por tarea completada contra un solo agente."
+    },
+    {
+      "name": "basalt",
+      "capa": "3-experimentos",
+      "repo": "https://github.com/jesdga95/basalt",
+      "lens": "lab",
+      "status": "reference_only",
+      "verified": {
+        "stars": 9366,
+        "forks": 1593,
+        "license": "MIT",
+        "language": "C++",
+        "created": "2026-10-06",
+        "last_push": "2026-12-22",
+        "version": "v0.9.0 (unica etiqueta de version)",
+        "checked_at": "2026-12-22",
+        "source": "post leido en navegador (21 comentarios); fichas de Hugging Face de las dos conversiones; API de GitHub y README del motor bajados con curl. No se instalo ni ejecuto nada"
+      },
+      "summary": "Motor de inferencia local para modelos Qwen3.8, Qwen4, DeepSeek-V4.1-Flash, Gemma 4, Muse Glimmer 1.5 y otros, hecho solo para GPU NVIDIA Blackwell (capacidad de computo 12.0 o 12.1: RTX 50, DGX Spark), en Linux y Windows. Manda a la RAM del sistema lo que no entra en la VRAM (los expertos de un MoE), sirve las API de OpenAI y de Anthropic, trae una interfaz web y su propio formato de modelo '.basalt', que se obtiene convirtiendo un GGUF.",
+      "caution": "Para el lab: (1) NO sirve con la RTX 3060 (Ampere): el README exige una GPU Blackwell, asi que aunque lo diga el post no es una opcion hoy; solo importaria si el lab cambia de tarjeta. (2) Los archivos '.basalt' no son GGUF y no los lee llama.cpp ni Ollama; las dos conversiones del post pesan bastante mas que el GGUF equivalente (32.7 GiB contra 22 GB en Q4_K_M, 53.7 GB contra 39.6 GB en Q8_0) y sus fichas dicen que no hay medicion de calidad ni de velocidad. (3) Proyecto de 2.5 meses con 646 issues abiertos, una sola version etiquetada y un pedido de 'computo Blackwell de repuesto para probar'; no hay datos de estabilidad. (4) Instalar un binario o compilar con CUDA 13 y Visual Studio en la maquina de trabajo no corresponde: si se prueba, en otra maquina. (5) Los comentarios del post no aportan datos: uno pregunta por que Q4_K_M y no NVFP4, otro pide medir tareas completas, otro repite una opinion sin datos.",
+      "promote_when": "Solo si el lab pasa a una GPU Blackwell. Entonces: instalar una version etiquetada en una maquina de prueba, servir el mismo modelo MoE que corre en llama-server (por ejemplo Qwen4-35B-A3B) y comparar tokens por segundo, VRAM y tokens por tarea terminada con la receta actual. Hasta entonces queda como referencia de que existe un motor que reparte los expertos con la RAM, para comparar con --n-cpu-moe de llama.cpp."
     }
   ]
 }
