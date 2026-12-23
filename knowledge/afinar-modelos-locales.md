@@ -1,7 +1,7 @@
 # Afinar (fine-tuning) modelos locales para tareas propias
 
 - Tipo: guía
-- Revisada: 2026-11-16
+- Revisada: 2026-12-23
 - Estado: a revisar (nada se ejecutó; las cifras de memoria son mínimos publicados por Unsloth)
 - Relacionadas: `servir-modelos-locales`, `contexto-en-agentes`, `simulacro-sin-nube`; `3-experimentos/modelos-locales/unsloth`; `3-experimentos/modelos-locales/llama-cpp`; `3-experimentos/modelos-locales/models.json`; `backlog.json` o `referencia.json`: `minimind`, `train-llm-from-scratch`
 
@@ -44,6 +44,7 @@ No conviene afinar para «que sepa más» (para eso, recuperación de datos) ni 
 3. **Afinar con QLoRA** un modelo denso de 8 a 14 B (`3-experimentos/modelos-locales/unsloth`), con el servidor de llama.cpp apagado: la VRAM es de uno u otro.
 4. **Comparar contra el base** con los 20 ejemplos apartados (la propia interfaz permite chatear con ambos), y recién entonces exportar a GGUF y servirlo con llama.cpp.
 5. **Guardar el resultado con fecha** en `3-experimentos/modelos-locales/models.json`: modelo base, datos usados, cuántos de 20 resuelve antes y después. Si no mejora o empeora otras tareas, descartarlo; el modelo base no se toca.
+6. **Para un modelo chico de una sola tarea (router, clasificador) hay otra opción (2026-12-23):** `grad` (`backlog.json`) trae recetas y un modo `--local` con `--qlora`, sin cuenta; no trae binario para Windows y el entrenamiento en su nube sube los datos. Mismo criterio: medir con los 20 ejemplos apartados y con tokens por tarea terminada, no con la pérdida de entrenamiento.
 
 ## Precauciones
 - **Datos de entrenamiento:** usá tus propios ejemplos o salidas de modelos de licencia abierta. Los términos de uso de varios proveedores de modelos alojados (Anthropic y OpenAI entre ellos) limitan usar sus salidas para entrenar modelos que compitan con ellos: leer los términos vigentes antes de usar esas salidas como datos.
