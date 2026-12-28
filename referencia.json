@@ -540,6 +540,28 @@
       "summary": "Receta paso a paso para servir Qwen2.5-7B-Instruct con vLLM en Kubernetes (k3s) sobre una sola GPU alquilada (RTX 3090 en Vast.ai, 0,378 dolares por hora): script de instalacion (k3s, Helm, NVIDIA GPU Operator), manifiestos de vLLM con cache de prefijo, panel de Grafana de 25 graficos, prueba de carga con `vllm bench serve` que se convierte en costo por millon de tokens, y autoescalado con KEDA segun la cola de pedidos. Pensado para quien aprende ingenieria de inferencia; los comandos estan comentados y trae las correcciones de los problemas que encontro el autor.",
       "caution": "Para el lab: es material de aprendizaje, no una herramienta. (1) Las cifras del post coinciden con las del repo (4 pedidos por segundo, unos 0,22 dolares por millon de tokens generados, a 8 por segundo se atrasa), pero son una sola corrida corta por nivel de carga, con prompts aleatorios (512 de entrada, 128 de salida), con el cliente dentro del propio pod (sin red) y con la imagen de vLLM sin fijar a una version: sirven como orden de magnitud para una 3090 con un modelo de 7 B, no para otra GPU ni otro modelo. El propio autor lo dice. (2) El costo por millon de tokens depende del precio horario de alquiler: en una GPU propia como la 3060 del lab no hay ese costo, y compararlo con una API remota exigiria sumar la luz y la amortizacion. (3) Exige una VM (no un contenedor) con Ubuntu 22.04 y una GPU de 24 GB o mas: no corre en la RTX 3060 de 12 GB. (4) El repo no declara licencia: no copiar archivos al lab; sirve de lectura. (5) Un repo de 11 dias con 16 estrellas, sin version ni terceros que lo hayan probado. (6) Que la segunda replica quede 'Pending' con una sola GPU es lo esperable en Kubernetes y no aporta una conclusion.",
       "promote_when": "No se prueba. Dos ideas para llevarse: (1) medir la capacidad de un servidor con una curva de pedidos por segundo contra latencia del primer token (p99) y buscar el punto donde se atrasa, en lugar de un solo tok/s, aplicable a `llama-server` solo si algun dia lo usan varias personas o agentes a la vez; (2) la formula de costo por millon de tokens = precio por hora / (tokens por segundo x 3600) x 1 000 000, para comparar con una API cuando haga falta. Para el lab alcanza con los `timings` de llama-server (ver knowledge/servir-modelos-locales.md, punto 7). Se reevalua solo si hay un caso de servir un modelo a varios usuarios en una GPU de 24 GB o mas."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "capa": "1-skills-plugins",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "lens": "lab",
+      "status": "reference_only",
+      "verified": {
+        "stars": 174429,
+        "forks": 18077,
+        "open_issues": 230,
+        "license": "MIT",
+        "language": "Python (solo biblioteca estandar en la skill principal)",
+        "created": "2025-11-30",
+        "last_push": "2026-12-27",
+        "version": "2.15.0 (plugin.json)",
+        "checked_at": "2026-12-28",
+        "source": "post leido en navegador (35 comentarios); API de GitHub; clon superficial en carpeta temporal: SKILL.md principal leido en parte, tablas CSV contadas e importaciones de los scripts buscadas. No se instalo ni ejecuto nada del repo"
+      },
+      "summary": "Skill de diseno de interfaces para agentes de codigo: tablas CSV locales (estilos, 194 paletas y perfiles por tipo de producto, 74 pares de tipografias, 141 pautas de experiencia de uso, 25 tipos de grafico y 23 tecnologias, entre ellas Jetpack Compose, Flutter, React Native y HTML con Tailwind) y un buscador en Python que devuelve solo las filas que coinciden. Con --design-system arma una propuesta de estilo, colores, tipografia y errores a evitar, que se puede guardar como Markdown para que el agente la reutilice.",
+      "caution": "(1) No hay prueba de que mejore el resultado: ni el post ni lo que lei del repo traen una comparacion con y sin la skill. De los comentarios visibles del post, la mayoria de los que opinan son negativos ('generico', 'inutil'); son opiniones, pero coinciden. (2) Las cifras del post son casi exactas (conte 194, 74, 25 y 141; las tecnologias son 23 y no 22), pero la propia skill aclara que de los 80 estilos solo 51 estan activos. (3) Contexto: el SKILL.md principal pesa 19 KB (unos 4 700 tokens estimados a 4 caracteres por token) cada vez que se activa, y sus dos archivos de referencia suman unos 10 000 mas si se leen. (4) El plugin instala SIETE skills, no una (marca, banners, presentaciones, logos y otras); la de diseno general genera imagenes con servicios externos y claves propias. Si se prueba, copiar solo la carpeta ui-ux-pro-max. (5) No encontre llamadas de red en los scripts principales de esa skill, pero no lei el codigo completo. (6) Las 174 mil estrellas no miden calidad de diseno.",
+      "promote_when": "Cuando el lab tenga una interfaz concreta para construir (por ejemplo la primera aplicacion Android, con la tabla de Jetpack Compose). Entonces: copiar solo la skill principal en una carpeta descartable y pedir la misma pantalla tres veces con el Qwen local en cada variante: sin skill, con esta skill y con una lista propia de 10 reglas. Comparar a ciegas, revisar contraste y tamano de toque, y anotar tokens por pantalla aceptada. Si no le gana a la lista de 10 reglas, se descarta."
     }
   ]
 }
