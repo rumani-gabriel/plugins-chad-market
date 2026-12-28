@@ -2,15 +2,15 @@
 
 **Este archivo se genera; no se edita a mano.** La fuente es `models.json` (en esta carpeta). Para actualizarlo despues de agregar o cambiar un modelo: `python -I 3-experimentos/modelos-locales/generar-readme.py`.
 
-Hay **27 modelos** anotados para el laboratorio (Windows, NVIDIA RTX 3060, 12 GB de VRAM). Para saber si un modelo ya se miro, buscar su nombre en esta pagina (Ctrl+F): si esta, el detalle completo (que dice la ficha, que falta verificar, que probar) esta en su entrada de `models.json`.
+Hay **28 modelos** anotados para el laboratorio (Windows, NVIDIA RTX 3060, 12 GB de VRAM). Para saber si un modelo ya se miro, buscar su nombre en esta pagina (Ctrl+F): si esta, el detalle completo (que dice la ficha, que falta verificar, que probar) esta en su entrada de `models.json`.
 
-Resumen: **14** para probar, **10** por investigar, **3** descartados.
+Resumen: **15** para probar, **10** por investigar, **3** descartados.
 
 **Como leer la tabla.** *Peso est.* son los GB de los parametros en BF16 (parametros × 2 bytes) segun la ficha del modelo: es una **estimacion, no esta medida en la 3060**, no cuenta activaciones ni contexto, y no refleja una cuantizacion ni que un MoE tenga los expertos en la RAM. "—" quiere decir que no hay cifra. Medir siempre con `nvidia-smi`. La VRAM es una sola y se comparte entre el modelo de lenguaje, la voz y cualquier otro que se cargue a la vez.
 
 Estados: **para probar** (`to_test`): los datos publicados dicen que entra y sirve; falta correrlo en el lab y medir; **por investigar** (`to_research`): hay una pista interesante pero faltan datos (formatos, memoria real, licencia o calidad en el idioma que se necesita); **descartados** (`not_for_lab`): investigado y descartado para el lab (el motivo esta en la entrada).
 
-## Para probar (14)
+## Para probar (15)
 
 | Modelo | Tipo | Peso est. (GB) | Licencia | Revisado |
 |---|---|---:|---|---|
@@ -27,7 +27,8 @@ Estados: **para probar** (`to_test`): los datos publicados dicen que entra y sir
 | [Haru-4B](https://huggingface.co/higurashi-ai/Haru-4B) | voz a voz | — | Apache-2.0 | 2026-12-03 |
 | [VoxCPM2 (2B)](https://github.com/OpenBMB/VoxCPM) | texto a voz | 4.6 | Apache-2.0 | 2026-12-17 |
 | [Muse Glimmer 1.5 (30B, denso)](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | vision / multimodal | 59.6 | Apache-2.0 | 2026-12-21 |
-| [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | vision / multimodal | 113.6 | Apache-2.0 | 2026-12-22 |
+| [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | vision / multimodal | 113.6 | Apache-2.0 | 2026-12-28 |
+| [Adaptadores de arnes para Qwen4-35B-A3B (Pi, OpenCode, DeepSeek Harness)](https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted) | texto | 113.6 | Apache-2.0 | 2026-12-28 |
 
 ## Por investigar (10)
 

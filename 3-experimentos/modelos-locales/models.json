@@ -505,18 +505,18 @@
         "created": "2026-12-03 (repo); pesos sin cambios desde el 2026-12-07, cuando solo se actualizo el modulo MTP",
         "format": "safetensors BF16 de 113.6 GB; GGUF de terceros (Unsloth y otros); contexto nativo de 1,048,576 tokens",
         "downloads": "475,674; 11,231 'me gusta'",
-        "checked_at": "2026-12-22",
-        "source": "API de Hugging Face y ficha del modelo; ficha del ajuste fino que lo usa (indica como correr los GGUF)"
+        "checked_at": "2026-12-28",
+        "source": "API de Hugging Face y ficha del modelo; ficha del ajuste fino que lo usa (indica como correr los GGUF); el 2026-12-28, ficha de ggml-org y PR e issues de llama.cpp"
       },
       "estimate_weights_gb": 113.6,
       "what_it_does": "Modelo MoE de Alibaba de la familia Qwen4: atencion hibrida (lineal y dispersa), contexto de 1M, orientado a tareas largas de agente y programacion. La ficha dice que mejora la eficiencia de tokens: 'menos rondas por tarea y razonamiento mas conciso', con niveles de esfuerzo mejor separados.",
       "why_for_the_lab": "Es el mismo tipo de modelo que ya corre el lab (MoE de 3 B activos con los expertos en RAM), asi que entra en el mismo llama-server con --n-cpu-moe, y la afirmacion de 'menos tokens por tarea' es justo la metrica que prioriza el lab. Es el sucesor natural de Qwen3.6-35B-A3B y el modelo base de varios ajustes finos populares.",
-      "runs_with": "llama.cpp con un build que soporte Qwen4 y la opcion --ple (segun la ficha de un ajuste fino, sin ese soporte no arranca); Ollama 0.40.21 o mas nuevo y LM Studio solo con un script que une cuantizacion y tabla. No verifique cual build de llama.cpp lo trae ni si anda en Windows con CUDA.",
-      "caveats": "Hay que bajar DOS cosas: la cuantizacion (Q4_K_M unos 22 GB) y la tabla de n-gramas, que vive en la RAM (11.5 GB la IQ4_NL, 21.8 GB la Q8_0); con 64 GB de RAM caben ambas, pero la tabla no esta en el modelo de una sola pieza. La eficiencia de tokens y toda la calidad son autoinformadas por Alibaba; no hay medicion propia ni en la 3060. Los 3 B activos y los expertos en RAM dan una velocidad que no esta medida con esta arquitectura nueva.",
+      "runs_with": "llama.cpp oficial: el soporte entro el 2026-12-03 (PR 33626), asi que sirve cualquier version posterior. GGUF listos de ggml-org (Q4_K_M de 32.9 GB con la tabla de n-gramas incluida en IQ4_NL) o de Unsloth. Segun la ficha de ggml-org, la tabla se lee del disco a medida que hace falta (--lazy-mode auto) y no queda fija en la RAM. Ollama 0.40.21 o mas nuevo y LM Studio, solo con un script segun la ficha de un ajuste fino. No probado en Windows con CUDA.",
+      "caveats": "Descarga total de unos 33 a 35 GB en Q4_K_M: unos 22 a 28 GB de modelo mas la tabla de n-gramas (11.5 GB la IQ4_NL, 21.8 GB la Q8_0); con 64 GB de RAM entra. Conviene un disco SSD si la tabla se lee a demanda. Hay errores abiertos en llama.cpp para este modelo, por ejemplo con CUDA y borrador MTP de profundidad 2 o mas (issue 33673): empezar sin MTP. La eficiencia de tokens y la calidad son autoinformadas por Alibaba; no hay medicion propia ni en la 3060, y la velocidad con los expertos en RAM no esta medida.",
       "to_test": [
         "con llama.cpp reciente y los GGUF de Unsloth (Q4_K_M mas la tabla IQ4_NL), correr con -ot per_layer_token_embd=CPU y --n-cpu-moe; anotar tok/s, VRAM y RAM",
         "las mismas 5 tareas que Qwen3.6-35B-A3B y gpt-oss-20b con tokens de salida por tarea terminada, a esfuerzo 'low' y 'high'",
-        "si el soporte no esta en llama.cpp oficial, anotarlo y reintentar mas adelante"
+        "probar despues los adaptadores por arnes (ver la entrada 'Adaptadores de arnes para Qwen4-35B-A3B'), siempre contra esta base sin adaptador"
       ]
     },
     {
@@ -538,10 +538,38 @@
       "what_it_does": "Ajuste fino ligero de Qwen4-35B-A3B para que programe y depure 'al estilo de Fable 5', entrenado con 400 trayectorias durante 1 epoca (50 pasos de optimizador) a partir de un conjunto de datos de trazas de agente. Trae 7 cuantizaciones GGUF y el LoRA.",
       "why_for_the_lab": "Solo como referencia de lo que circula: es la version popular del modelo base, pero con un ajuste tan chico es mas probable que cambie el estilo que la capacidad. Para el lab importa primero el modelo base (Qwen4-35B-A3B), y esto se compara despues contra el base con las mismas tareas.",
       "runs_with": "GGUF por llama.cpp con --ple y la tabla de n-gramas aparte; para Ollama o LM Studio hay un script. La conversion del post usa el motor Basalt, que exige una GPU NVIDIA Blackwell (RTX 50 y similares): NO corre en la RTX 3060 del lab (Ampere) ni con llama.cpp u Ollama.",
-      "caveats": "(1) Lo del post no sirve para el lab: la conversion Basalt es solo para Blackwell y la propia ficha dice que 'no se ha medido' ni calidad ni velocidad, y que la prueba de calidad de imagen no se hizo. Es una conversion de formato, no un ajuste nuevo. (2) Ninguna de las fichas publica un benchmark: no hay forma de saber si programa mejor que el modelo base; 400 muestras en 50 pasos es un ajuste muy chico. (3) PROCEDENCIA: los datos son trazas de un modelo comercial ('Claude Fable 5 Agent Traces', licencia CC-BY-4.0, generadas por maquina). La licencia del conjunto de datos no reemplaza los terminos de uso del proveedor del modelo que las genero, que en general restringen entrenar otros modelos con sus salidas; no lo verifique contra esos terminos. Para uso comercial o de equipo, no confiar en este ajuste sin revisarlo. (4) El publicador pide donaciones en la ficha, y un comentario del post dice que el modelo 'supero a DeepSeek y a Claude' en tareas de ciberseguridad de una empresa: es una opinion sin datos. (5) Mismas advertencias del modelo base: tabla de n-gramas aparte y soporte de llama.cpp sin verificar.",
+      "caveats": "(1) Lo del post no sirve para el lab: la conversion Basalt es solo para Blackwell y la propia ficha dice que 'no se ha medido' ni calidad ni velocidad, y que la prueba de calidad de imagen no se hizo. Es una conversion de formato, no un ajuste nuevo. (2) Ninguna de las fichas publica un benchmark: no hay forma de saber si programa mejor que el modelo base; 400 muestras en 50 pasos es un ajuste muy chico. (3) PROCEDENCIA: los datos son trazas de un modelo comercial ('Claude Fable 5 Agent Traces', licencia CC-BY-4.0, generadas por maquina). La licencia del conjunto de datos no reemplaza los terminos de uso del proveedor del modelo que las genero, que en general restringen entrenar otros modelos con sus salidas; no lo verifique contra esos terminos. Para uso comercial o de equipo, no confiar en este ajuste sin revisarlo. (4) El publicador pide donaciones en la ficha, y un comentario del post dice que el modelo 'supero a DeepSeek y a Claude' en tareas de ciberseguridad de una empresa: es una opinion sin datos. (5) Mismas advertencias del modelo base: tabla de n-gramas y descarga grande; el soporte de llama.cpp ya esta en la version oficial.",
       "to_test": [
         "solo despues de medir el modelo base: mismas 5 tareas, mismos topes de tokens y esfuerzo, y comparar tokens por tarea terminada contra el base",
         "descartar para trabajo de equipo mientras no se aclare la procedencia de los datos de entrenamiento"
+      ]
+    },
+    {
+      "name": "Adaptadores de arnes para Qwen4-35B-A3B (Pi, OpenCode, DeepSeek Harness)",
+      "repo": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted",
+      "family": "harness-hub, sobre Qwen4-35B-A3B. Uno por arnes: ...-pi-adapted, ...-opencode-adapted y ...-dsh-adapted (el del post), cada uno con su repo -GGUF. Tambien hay para Hermes y omp, y para otros modelos base (Qwen3.8-27B, Inkling-2-Mini)",
+      "modality": "texto; ajuste para agentes de codigo",
+      "status": "to_test",
+      "verified": {
+        "params": "LoRA de rango 32 sobre las 10 capas de atencion completa; los expertos quedan sin tocar",
+        "license": "Apache-2.0 los adaptadores; el conjunto de tareas de entrenamiento (UltraTerminal) declara licencia 'other', no revisada",
+        "created": "Pi 2026-12-18, OpenCode 2026-12-21, DeepSeek Harness 2026-12-25",
+        "format": "adaptador en GGUF F16 de 13.8 MB para usar con --lora sobre un GGUF base; tambien el modelo ya fusionado (Q8_0 de 60 GB; el de DeepSeek Harness ademas desde Q4_0 de 32 GB)",
+        "downloads": "GGUF: Pi 46,782; OpenCode 47,945; DeepSeek Harness 0 (recien publicado)",
+        "checked_at": "2026-12-28",
+        "source": "post leido en navegador; fichas de los tres adaptadores y del GGUF; articulo tecnico del equipo; API de Hugging Face; issues de llama.cpp. No se descargo ni ejecuto nada"
+      },
+      "estimate_weights_gb": 113.6,
+      "what_it_does": "Pesos chicos que se suman a Qwen4-35B-A3B para que resuelva las mismas tareas con menos tokens dentro de un arnes concreto. Se entrenaron con refuerzo dentro del propio arnes: premio si la tarea pasa la prueba, y un poco mas si uso menos tokens y menos herramientas. Tokens de salida por tarea resuelta, segun el equipo: Pi, 9 a 11 % menos en Terminal-Bench 2.1 y 19 a 33 % menos en SWE-bench Pro; OpenCode, 30 a 45 % y 24 a 34 %; DeepSeek Harness, 11 a 41 % y 10 a 36 %.",
+      "why_for_the_lab": "Ataca justo la metrica principal del lab, tokens por tarea terminada, y existe para los dos arneses que usa el lab (Pi y OpenCode). Pesa 13.8 MB y se prende o se apaga con una opcion de llama-server, asi que comparar con y sin adaptador sale barato una vez que el modelo base funciona.",
+      "runs_with": "llama.cpp oficial posterior al 2026-12-03: llama-server con el GGUF base Q4_K_M y --lora con el adaptador del arnes que se use, --n-cpu-moe para dejar los expertos en RAM y el nivel de esfuerzo en --chat-template-kwargs. No aplicar --lora sobre el GGUF ya fusionado.",
+      "caveats": "(1) Cifras del propio equipo, con el modelo sin cuantizar (BF16) en vLLM. Avisan que NO lo evaluaron en llama.cpp ni sobre bases cuantizadas, que es justo como lo usaria el lab. (2) La mejor version de cada adaptador se eligio con las mismas pruebas que se publican, lo que favorece el resultado. En Pi, un punto intermedio del entrenamiento perdia 12.8 puntos de acierto: el equilibrio es fragil. (3) El del post (DeepSeek Harness) es el mas flojo: baja el acierto de forma clara en dos de seis casos (-7.3 y -6.1 puntos). En Pi y OpenCode las diferencias de acierto entran en el margen de error, que es ancho (hasta unos 10 puntos). (4) Solo cuentan tokens de SALIDA y solo en tareas que ambos modelos resuelven; el lab tiene que medir tambien los de entrada. (5) Se evaluo con Pi 1.8.0 y OpenCode 2.2.7; la receta del lab fija Pi 1.5.2. Otra version cambia instrucciones y herramientas, y el efecto puede variar. (6) Hubo un error de llama.cpp al convertir LoRA de Qwen4 (issue 33843, cerrado el 2026-12-28). Afectaba a otras capas, asi que este adaptador deberia cargar, pero no esta comprobado.",
+      "to_test": [
+        "primero dejar andando Qwen4-35B-A3B base en Q4_K_M y medirlo (ver su entrada)",
+        "comprobar en el log de llama-server que --lora carga el adaptador de Pi sin errores",
+        "las mismas 5 tareas en Pi, 3 veces cada una, con y sin adaptador, esfuerzo 'high': tareas terminadas, tokens de entrada y salida, y llamadas a herramientas",
+        "repetir en OpenCode con su adaptador; sirve tambien para el paso 'Pi contra OpenCode' de INICIO.md",
+        "adoptar solo si termina las mismas tareas con al menos 15 % menos tokens totales"
       ]
     }
   ]
