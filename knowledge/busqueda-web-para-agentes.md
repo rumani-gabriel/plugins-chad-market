@@ -1,9 +1,9 @@
 # Búsqueda web para agentes: devolver contexto útil, no más texto
 
 - Tipo: criterio
-- Revisada: 2026-12-18
+- Revisada: 2026-12-28
 - Estado: vigente
-- Relacionadas: `contexto-en-agentes`, `2-proyectos/keenable-search`; `backlog.json`: `trafilatura`, `defuddle`
+- Relacionadas: `contexto-en-agentes`, `2-proyectos/keenable-search`; `backlog.json`: `trafilatura`, `defuddle`, `blood-browser`
 
 ## En una línea
 Los resultados de una búsqueda entran directo al contexto del modelo: más texto no es mejor. Un buen buscador para agentes devuelve extractos acotados y datos estructurados; hay que medirlo por tokens totales por tarea terminada, no por tokens por llamada.
@@ -25,3 +25,4 @@ Los resultados de una búsqueda entran directo al contexto del modelo: más text
 3. **Mirar la fecha de cada resultado** y desconfiar de los datos viejos.
 4. **Consultas sin datos sensibles** cuando el buscador es un servicio alojado: nada de nombres de objetivos de una prueba, claves, rutas ni datos de una organización.
 5. **Probar antes de adoptar** con 10 consultas reales del laboratorio, contra la lectura directa de páginas que ya hace el agente. Anotar por consulta: tokens devueltos, si respondió bien, cuántas llamadas extra hizo y la latencia.
+6. **Elegir la lectura más simple que alcance.** Si el texto ya viene en el HTML, `trafilatura` o `defuddle`; si la página se arma con JavaScript, hace falta un navegador (Playwright, o `blood-browser`, en backlog, documentación leída el 2026-12-28, sin probar). Con un navegador por MCP: habilitar solo las herramientas necesarias (cada descripción ocupa contexto), poner un tope de tamaño por lectura y limitar los sitios permitidos.
