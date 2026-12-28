@@ -562,6 +562,28 @@
       "summary": "Skill de diseno de interfaces para agentes de codigo: tablas CSV locales (estilos, 194 paletas y perfiles por tipo de producto, 74 pares de tipografias, 141 pautas de experiencia de uso, 25 tipos de grafico y 23 tecnologias, entre ellas Jetpack Compose, Flutter, React Native y HTML con Tailwind) y un buscador en Python que devuelve solo las filas que coinciden. Con --design-system arma una propuesta de estilo, colores, tipografia y errores a evitar, que se puede guardar como Markdown para que el agente la reutilice.",
       "caution": "(1) No hay prueba de que mejore el resultado: ni el post ni lo que lei del repo traen una comparacion con y sin la skill. De los comentarios visibles del post, la mayoria de los que opinan son negativos ('generico', 'inutil'); son opiniones, pero coinciden. (2) Las cifras del post son casi exactas (conte 194, 74, 25 y 141; las tecnologias son 23 y no 22), pero la propia skill aclara que de los 80 estilos solo 51 estan activos. (3) Contexto: el SKILL.md principal pesa 19 KB (unos 4 700 tokens estimados a 4 caracteres por token) cada vez que se activa, y sus dos archivos de referencia suman unos 10 000 mas si se leen. (4) El plugin instala SIETE skills, no una (marca, banners, presentaciones, logos y otras); la de diseno general genera imagenes con servicios externos y claves propias. Si se prueba, copiar solo la carpeta ui-ux-pro-max. (5) No encontre llamadas de red en los scripts principales de esa skill, pero no lei el codigo completo. (6) Las 174 mil estrellas no miden calidad de diseno.",
       "promote_when": "Cuando el lab tenga una interfaz concreta para construir (por ejemplo la primera aplicacion Android, con la tabla de Jetpack Compose). Entonces: copiar solo la skill principal en una carpeta descartable y pedir la misma pantalla tres veces con el Qwen local en cada variante: sin skill, con esta skill y con una lista propia de 10 reglas. Comparar a ciegas, revisar contraste y tamano de toque, y anotar tokens por pantalla aceptada. Si no le gana a la lista de 10 reglas, se descarta."
+    },
+    {
+      "name": "or-tools",
+      "capa": "2-proyectos",
+      "repo": "https://github.com/google/or-tools",
+      "lens": "both",
+      "status": "reference_only",
+      "verified": {
+        "stars": 16350,
+        "forks": 2785,
+        "open_issues": 188,
+        "license": "Apache-2.0",
+        "language": "C++ (con interfaces para Python, C# y Java)",
+        "created": "2015-02-21",
+        "last_push": "2026-12-28",
+        "version": "v9.15 (2026-01-12); en PyPI ortools 9.15.6755",
+        "checked_at": "2026-12-28",
+        "source": "post leido en navegador (15 comentarios); API de GitHub; README; PyPI y pypistats (unos 9,9 millones de descargas en el ultimo mes); documentacion oficial de rutas y de CP-SAT. No se instalo ni ejecuto nada"
+      },
+      "summary": "Biblioteca de Google para problemas de optimizacion con reglas: rutas de vehiculos, turnos, horarios, reparto de carga, seleccion de elementos con un tope. Se describen variables, restricciones y objetivo en codigo y un solver busca la mejor combinacion que cumple todo. Corre en CPU y sin red, y tiene paquete de Python listo para Windows (unos 24 MB, Python 3.9 o superior). No usa IA: sirve como complemento de un agente, que escribe las reglas mientras el solver decide.",
+      "caution": "(1) Optimo no siempre: la documentacion de Google dice que en rutas a veces devuelve soluciones buenas pero no optimas, porque el tiempo de calculo crece de forma exponencial. CP-SAT si informa si la solucion es OPTIMAL, FEASIBLE o si el problema es INFEASIBLE; hay que leer ese estado y no solo el resultado. (2) CP-SAT trabaja solo con enteros: los decimales se multiplican antes (por ejemplo segundos a milisegundos). (3) El riesgo se muda a las reglas: si el agente olvida o escribe mal una restriccion, el solver devuelve una respuesta impecable a la pregunta equivocada. (4) Para rutas reales hace falta aportar la matriz de distancias o tiempos; la biblioteca no trae mapas. (5) El caso de Paris recalculado en un segundo es un relato del post, sin datos ni codigo revisados. (6) Ultima version publicada en enero de 2026, aunque el repo recibe cambios a diario.",
+      "promote_when": "Cuando el lab tenga un problema concreto de elegir u ordenar con reglas. El primer candidato es el editor de video: el modelo local puntua cada fragmento y CP-SAT elige cuales entran en 60 segundos sin repetir tema y en orden. Prueba: 30 fragmentos con duracion y puntaje, el mismo pedido resuelto por el Qwen solo y por Qwen mas solver; contar reglas incumplidas, puntaje total y tokens. Si la regla se resuelve con ordenar y cortar, no hace falta el solver."
     }
   ]
 }
